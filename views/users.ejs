@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Head</title>
+    <link rel='stylesheet' href='/stylesheets/style.css'/>
+</head>
+<body>
+<h1>Welcome to the users page </h1>
+
+<% for( let i=0; i< users.length; i++){ %>
+
+    <p> <%= users[i].name %></p>
+
+<% } %>
+</body>
+</html>

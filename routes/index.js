@@ -2,8 +2,9 @@ const express = require('express');
 const router = express.Router();
 
 
+
 router.get('/', (req,res) =>{
-    res.send('Hello World!');
+    res.render('index', {title: 'Express'});
 });
 
 router.get('/example/b', function (req, res, next) {
@@ -44,14 +45,23 @@ router.get('/example/d', [cbD1, cbD2], function (req, res, next) {
     res.send('Hello from D! (cbD3)');
 });
 
-router.get('/:id', (req, res) =>{
-    console.log( req.params );
-    res.send('resonding with the infos for user with id: ' + req.params.id);
-});
+
 
 router.post('/', (req, res) => {
     console.log(req.body);
     res.send('Received a POST request');
+});
+
+router.get('/cookies', (req, res) => {
+    // Read cookies
+    let counter = req.cookies['visitCounter'];
+    console.log("Current counter value: " + counter);
+    if (isNaN(counter)) counter = 0;
+    counter ++;
+    console.log("New counter value: " + counter);
+    // Set cookie
+    res.cookie('visitCounter', counter, {maxAge: 2*60*60*1000});
+    res.send('Cookie was set to ' + counter);
 });
 
 module.exports = router;
