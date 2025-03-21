@@ -3,7 +3,7 @@ const req = require("express/lib/request");
 const router = express.Router();
 
 router.get('/', (req, res) => {
-    res.send('Hello World, From index.js router!');
+    res.render('index', { title: 'Express' });
 })
 
 router.get('/example/b', function (req, res, next) {
@@ -43,14 +43,20 @@ router.get('/example/d', [cbD1, cbD2], function (req, res, next) {
     res.send('Hello from D! (function cbD3)')
 })
 
-router.get('/:id', (req, res) => {
-    console.log(req.params);
-    res.send('Respond with the infos for the user with id ' + req.params.id);
-});
 
 router.post("/", (req, res) => {
     console.log(req.body);
     res.send("Received a Post request")
 })
+
+router.get('/cookies', (req, res) => {
+    let counter = req.cookies['visitCounter'];
+    console.log("Current counter value: " + counter);
+    if (isNaN(counter)) counter = 0;
+    counter ++;
+    console.log("New counter value: " + counter);
+    res.cookie('visitCounter', counter, { maxAge: 2*60*60*1000 });
+    res.send('Cookie was set to ' + counter);
+});
 
 module.exports = router;
