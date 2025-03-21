@@ -1,8 +1,9 @@
 const express = require ('express');
 const router = express.Router();
 
+
 router.get('/', (req, res) => {
-    res.send('Hello World from the index.js router');
+   res.render ('index', { title:'Express'});
 })
 
 router.get('/example/b', function (req, res, next) {
@@ -44,14 +45,19 @@ router.get('/example/d', [cbD1, cbD2], function (req, res, next) {
 })
 
 //test with a GET request ro Localhost:3000/13
-router.get('/:id', (req, res) => {
-    console.log(req.params);
-    res.send('responding with the infos for user with id: ' + req.params.id)
-});
-
 router.post('/', (req, res) => {
     console.log(req.body);
     res.send('Received a POST request');
+})
+
+router.get('/cookies', (req, res) => {
+   let counter = req.cookies['visitCounter'];
+   console.log('Current counter is ' + counter);
+   if (isNaN(counter)) counter = 0;
+   counter++;
+    console.log('New counter is:' + counter);
+   res.cookie('visitCounter', counter, { maxAge: 2*60*60*1000});
+    res.send('Counter is now at ' + counter);
 })
 
 module.exports = router;
