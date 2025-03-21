@@ -1,8 +1,8 @@
 const express = require('express');
 const router = express.Router();
+const userController = require('../controllers/userController.js')
 
-router.get('/', (req, res) => {
-    res.send('Hello World! From the users.js router')
-})
+router.get('/', userController.getUsers);
+router.get('/:id', userController.getUser);
 
 module.exports = router;
