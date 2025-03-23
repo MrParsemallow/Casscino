@@ -2,11 +2,12 @@
 <html>
 <head>
     <title> Users </title>
+    <link rel="stylesheet" href="/userstyle.css">
 </head>
 <body>
 <h1>Theses people sold their Souls: </h1>
 <% for(let i =0; i< users.length; i++) { %>
-<p> <%= users[i].name %> </p>
+<ul> <li><%= users[i].name %> </li></ul>
 <% }%>
 </body>
 </html>
