@@ -2,11 +2,23 @@
 <html>
 <head>
     <title> Users </title>
+    <link rel="stylesheet" href="/usersstyle.css">
 </head>
 <body>
 <h1>These people sold their Souls: </h1>
-<% for(let i =0; i< users.length; i++) { %>
-<p> <%= users[i].name %> </p>
-<% }%>
+
+<ul class ="user-list">
+    <% for(let i =0; i< users.length; i++) { %>
+
+    <li class ="<%= users[i].status === 'active' ? 'online-user' : 'offline-user'%>">
+
+        <%= users[i].name %> - <%= users[i].status %>
+
+    </li>
+
+    <% }%>
+
+</ul>
+
 </body>
 </html>
