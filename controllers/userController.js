@@ -7,7 +7,7 @@ function getUsers ( req, res, next){
 
 function getUser (req, res, next){
     let user = userModel.getUser(req.params.id);
-    res.json(user);
+    res.render('user',{ user});
 }
 
 module.exports ={

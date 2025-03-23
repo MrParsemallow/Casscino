@@ -15,6 +15,8 @@ app.use(cookieParser());
 
 app.use(express.static('public'));
 
+app.use(express.static( 'public' ));
+
 const bodyParser = require('body-parser');
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
@@ -25,6 +27,8 @@ const usersRouter = require('./routes/users');
 
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
+app.use('/user', usersRouter);
+
 
 app.get('/', (req, res) => {
     res.send('Hello Planet!');
