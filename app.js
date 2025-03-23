@@ -12,6 +12,9 @@ const cookieParser = require('cookie-parser');
 app.use(cookieParser());
 // req.body fix
 // must be above the router imports
+
+app.use(express.static('public'));
+
 const bodyParser = require('body-parser');
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
