@@ -1,15 +1,21 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>User Profile</title>
+    <link rel="stylesheet" href="/user.css">
 </head>
 <body>
-    <h1>Hello, <%= users[i].name %>!</h1>
+<div class="container">
+    <h1>Welcome, <%= user.name %>!</h1>
     <ul>
-        <li><strong>Name:</strong> <%= users[i].name %></li>
-        <li><strong>Surname:</strong> <%= users[i].surname %></li>
-        <li><strong>Age:</strong> <%= users[i].age %></li>
-        <li><strong>ID:</strong> <%= users[i].id %></li>
+        <li><strong>ID:</strong> <%= user.id %></li>
+        <li><strong>Email:</strong> <%= user.email %></li>
+        <li><strong>Balance:</strong> <%= user.balance %> <%= user.currency %></li>
+        <li><strong>Bonus Balance:</strong> <%= user.bonus_balance %> <%= user.currency %></li>
+        <li><strong>Status:</strong> <%= user.status %></li>
     </ul>
+</div>
 </body>
 </html>
