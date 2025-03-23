@@ -1,16 +1,16 @@
-const userModel = require('../models/userModel');
+const userModel = require('../models/userModels');
 
-function getUsers(req, res, next) {
+function getUsers ( req, res, next){
     let users = userModel.getUsers();
-    res.render('users', { users });
+   res.render('users',{ users});
 }
 
-function getUser(req, res, next) {
+function getUser (req, res, next){
     let user = userModel.getUser(req.params.id);
     res.json(user);
 }
 
-module.exports = {
+module.exports ={
     getUsers,
-    getUser,
-}
+    getUser
+};
