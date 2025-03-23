@@ -1,0 +1,135 @@
+Subject: [PATCH] lecture 3 - all we did
+---
+Index: app.js
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/app.js b/app.js
+--- a/app.js	(revision 5017fda330456692ae7709a9b00dfa839ba9b1d8)
++++ b/app.js	(revision 2eff5113fb38c2ea8e05b730e022b732d2e5f1ab)
+@@ -1,10 +1,19 @@
+ const express = require('express');
+ const app = express();
+ const port = 3000;
++const bodyParser = require('body-parser');
++app.use(bodyParser.json());
++app.use(bodyParser.urlencoded({ extended: true}));
++
++const indexRouter = require("./routes/index");
++const usersRouter = require("./routes/users");
++
++app.use("/", indexRouter);
++app.use("/users", usersRouter);
+ 
+ app.get('/', (req, res) => {
+-    res.render('Hello World!');
++    res.send('Hello World!');
+ });
+ app.listen(port, () => {
+-    console.log(`Example app listening at http ${port}`);
++    console.log(`Example app listening at http://localhost:${port}`);
+ })
+\ No newline at end of file
+Index: package-lock.json
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/package-lock.json b/package-lock.json
+--- a/package-lock.json	(revision 5017fda330456692ae7709a9b00dfa839ba9b1d8)
++++ b/package-lock.json	(revision 2eff5113fb38c2ea8e05b730e022b732d2e5f1ab)
+@@ -9,6 +9,7 @@
+       "version": "1.0.0",
+       "license": "ISC",
+       "dependencies": {
++        "body-parser": "^1.20.3",
+         "express": "^4.21.2"
+       }
+     },
+Index: routes/index.js
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/routes/index.js b/routes/index.js
+new file mode 100644
+--- /dev/null	(revision 2eff5113fb38c2ea8e05b730e022b732d2e5f1ab)
++++ b/routes/index.js	(revision 2eff5113fb38c2ea8e05b730e022b732d2e5f1ab)
+@@ -0,0 +1,56 @@
++const express = require('express');
++const req = require("express/lib/request");
++const router = express.Router();
++
++router.get('/', (req, res) => {
++    res.send('Hello World, From index.js router!');
++})
++
++router.get('/example/b', function (req, res, next) {
++    console.log('the response will be sent by the next function ...')
++    next()
++}, function (req, res, next) {
++    res.send('Hello from B!')
++});
++
++// an array of callback functions
++const cbC1 = function (req, res, next) {
++    console.log('cbC1')
++    next()
++}
++const cbC2 = function (req, res, next) {
++    console.log('cbC2')
++    next()
++}
++const cbC3 = function (req, res, next) {
++    res.send('Hello from C! (cbC3)')
++}
++router.get('/example/c', [cbC1, cbC2, cbC3])
++
++// a combination of independent functions and arrays of functions
++const cbD1 = function (req, res, next) {
++    console.log('cbD1')
++    next()
++};
++const cbD2 = function (req, res, next) {
++    console.log('cbD2')
++    next()
++};
++router.get('/example/d', [cbD1, cbD2], function (req, res, next) {
++    console.log('the response will be sent by the next function ...')
++    next()
++}, function cbD3 (req, res) {
++    res.send('Hello from D! (function cbD3)')
++})
++
++router.get('/:id', (req, res) => {
++    console.log(req.params);
++    res.send('Respond with the infos for the user with id ' + req.params.id);
++});
++
++router.post("/", (req, res) => {
++    console.log(req.body);
++    res.send("Received a Post request")
++})
++
++module.exports = router;
+\ No newline at end of file
+Index: routes/user.js
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/routes/user.js b/routes/user.js
+new file mode 100644
+--- /dev/null	(revision 2eff5113fb38c2ea8e05b730e022b732d2e5f1ab)
++++ b/routes/user.js	(revision 2eff5113fb38c2ea8e05b730e022b732d2e5f1ab)
+@@ -0,0 +1,8 @@
++const express = require('express');
++const router = express.Router();
++
++router.get('/', (req, res) => {
++    res.send('Hello World, From index.js router!');
++})
++
++module.exports = router;
+\ No newline at end of file
