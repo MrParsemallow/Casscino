@@ -1,8 +1,60 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+.background-container{
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    background-image: url('assets/PokerChips.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+}
 body {
-    font-family: Arial, sans-serif;
-    background-color: #f4f4f4;
+    display: flex;
+    align-content: center;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
     text-align: center;
+
+}
+
+#redBar{
+    height: 60px;
+    width: 100%;
+    background-color: #cc3333;
 }
 h1 {
-    color: blue;
+    color: whitesmoke;
+    font-size: 60px;
+    font-family: "Helvetica Neue";
+    font-weight: lighter;
+    margin-bottom: 20px;
+}
+
+.textBox{
+    font-size: 24px;
+    align-self: center;
+    flex-direction: column;
+    margin-top: 256px;
+
+}
+
+p{
+    align-self: center;
+}
+#base {
+    color: whitesmoke;
+    font-family: "Helvetica Neue";
+    font-weight: lighter;
+}
+footer{
+
+    position: absolute;
+    bottom: 10px;
+    width: 100%;
+    text-align: center;
 }

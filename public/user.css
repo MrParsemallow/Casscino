@@ -8,6 +8,10 @@ body {
     justify-content: center;
     align-items: center;
     min-height: 100vh;
+    background-image: url('assets/PokerChips.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
 }
 
 .container {
