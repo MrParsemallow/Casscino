@@ -1,7 +1,7 @@
 const db = require('../services/database.js').config;
 
 let getUsers = () => new Promise((resolve, reject) => {
-    db.query("SELECT * FROM users", function (err, users, fields) {
+    db.query("SELECT * FROM casino_users", function (err, users, fields) {
         if (err) {
             reject(err);
         } else {
@@ -10,12 +10,12 @@ let getUsers = () => new Promise((resolve, reject) => {
     })
 })
 
-let getUser = (id) => new Promise((resolve, reject) => {
-    db.query("SELECT * FROM users WHERE id = ?", [id] ,function (err, user, fields) {
+let getUser = (user_id) => new Promise((resolve, reject) => {
+    db.query("SELECT * FROM casino_users WHERE user_id = ?", [user_id] ,function (err, casino_users, fields) {
         if (err) {
             reject(err);
         } else {
-            resolve(user[0]);
+            resolve(casino_users[0]);
         }
     })
 })
