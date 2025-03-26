@@ -1,0 +1,8 @@
+/* Style for the "Back to Login" link */
+.back-to-login {
+    color: #aaa; /* Slightly darker than the default light color */
+}
+
+.back-to-login:hover {
+    color: black; /* White on hover for better visibility */
+}

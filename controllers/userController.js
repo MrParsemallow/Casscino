@@ -37,9 +37,22 @@ function deleteUser (req, res, next){
         })
 }
 
+function registerUser (req, res, next){
+    const {username, email, password, date_of_birth} = req.body;
+
+    userModel.registerUser(username, email, password, date_of_birth)
+    .then(()=> {
+        res.redirect('/login');
+    })
+    .catch( err => {
+        console.error("Register failed", err);
+        res.sendStatus(500)});
+}
+
 module.exports ={
     getUsers,
     getUser,
     addUser,
-    deleteUser
+    deleteUser,
+    registerUser
 };

@@ -43,9 +43,22 @@ let deleteUser = (id) => new Promise((resolve, reject) =>{
     })
 })
 
+let registerUser = (username, email, password, date_of_birth) => new Promise((resolve, reject) =>{
+    db.query("INSERT INTO casino_users (username, email, password, date_of_birth) VALUES (?, ?, ?, ?)",
+        [username, email, password, date_of_birth], (err, results) =>{
+        if(err){
+            reject(err);
+        }else{
+            resolve(results.insertId);
+        }
+        });
+
+});
+
 module.exports = {
     getUsers,
     getUser,
     addUser,
-    deleteUser
+    deleteUser,
+    registerUser
 }
