@@ -4,7 +4,9 @@ const users = [
         "name": "HighRoller99",
         "email": "highroller99@example.com",
         "balance": 1500.75,
-        "bonus_balance": 200.00,
+        "username":
+        "age":
+        ""
         "currency": "USD",
         "status": "active",
     },

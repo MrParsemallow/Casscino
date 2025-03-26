@@ -1,7 +1,7 @@
 const db = require('../services/database').config;
 
 let getUsers = () => new Promise((resolve, reject) =>{
-    db.query("SELECT * FROM users", (err, users, fields) =>{
+    db.query("SELECT * FROM casino_users", (err, users, fields) =>{
         if(err){
             reject(err);
         }else{
@@ -10,7 +10,19 @@ let getUsers = () => new Promise((resolve, reject) =>{
     })
 });
 
-function getUser(id){
+let getUser = (id) => new Promise((resolve, reject) =>{
+    db.query("SELECT * FROM casino_users WHERE user_id=?",[id], (err, user, fields) =>{
+
+        if(err){
+            reject(err);
+        }else{
+            resolve(user[0]);
+        }
+
+    })
+})
+
+/*function getUser(id){
     let user = users.find(user=> user.id === parseInt(id));
     if (typeof user !== 'undefined'){
         return user;
@@ -19,7 +31,7 @@ function getUser(id){
         return 'Error 404; User not found'
     }
 }
-
+*/
 module.exports = {
     getUsers,
     getUser
