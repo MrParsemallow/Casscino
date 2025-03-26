@@ -1,26 +1,51 @@
-const db = require('../services/database.js').config;
+const db = require('../services/database').config;
 
-let getUsers = () => new Promise((resolve, reject) => {
-    db.query("SELECT * FROM casino_users", function (err, users, fields) {
-        if (err) {
+let getUsers = () => new Promise((resolve, reject) =>{
+    db.query("SELECT * FROM casino_users", (err, users, fields) =>{
+        if(err){
             reject(err);
-        } else {
+        }else{
             resolve(users);
         }
     })
+});
+
+let getUser = (id) => new Promise((resolve, reject) =>{
+    db.query("SELECT * FROM casino_users WHERE id=?",[id], (err, user, fields) =>{
+
+        if(err){
+            reject(err);
+        }else{
+            resolve(user[0]);
+        }
+
+    })
 })
 
-let getUser = (id) => new Promise((resolve, reject) => {
-    db.query("SELECT * FROM casino_users WHERE id = ?", [id] ,function (err, casino_users, fields) {
-        if (err) {
+let addUser = (username, status, balance) => new Promise((resolve, reject) =>{
+    db.query("INSERT INTO casino_users (username, status, balance) VALUES (?, ?, ?)",
+        [username, status, balance], (err, results) =>{
+        if(err){
             reject(err);
-        } else {
-            resolve(casino_users[0]);
+        }else{
+            resolve(results.insertId);
+        }
+        });
+});
+
+let deleteUser = (id) => new Promise((resolve, reject) =>{
+    db.query("DELETE FROM casino_users WHERE id=?",[id], (err, results) =>{
+        if(err){
+            reject(err);
+        }else{
+            resolve(results);
         }
     })
 })
 
 module.exports = {
     getUsers,
-    getUser
+    getUser,
+    addUser,
+    deleteUser
 }

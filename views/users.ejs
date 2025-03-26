@@ -22,15 +22,15 @@
     <!-- Benutzer hinzufügen -->
     <div class="card p-3 mb-4">
         <h4>Add new User</h4>
-        <form action="/add-user" method="POST">
+        <form action="/users/add-user" method="POST">
             <div class="row">
                 <div class="col-md-4">
-                    <label for="userName" class="form-label">Name</label>
-                    <input type="text" class="form-control" id="userName" name="name" required>
+                    <label for="username" class="form-label">Name</label>
+                    <input type="text" class="form-control" id="username" name="username" required>
                 </div>
                 <div class="col-md-3">
-                    <label for="userStatus" class="form-label">Status</label>
-                    <select class="form-select" id="userStatus" name="status">
+                    <label for="status" class="form-label">Status</label>
+                    <select class="form-select" id="status" name="status">
                         <option value="active">Active</option>
                         <option value="inactive">Inactive</option>
                     </select>
@@ -54,13 +54,13 @@
             <th>Name</th>
             <th>Status</th>
             <th>Account Balance</th>
-            <th>Actionen</th>
+            <th>Actions</th>
         </tr>
         </thead>
         <tbody>
         <% users.forEach(user => { %>
             <tr>
-                <td><%= user.user_id %></td>
+                <td><%= user.id %></td>
                 <td><%= user.username %></td>
                 <td>
                     <% if (user.status === "active") { %>
@@ -71,7 +71,7 @@
                 </td>
                 <td>€<%= user.balance %></td>
                 <td>
-                    <form action="/delete-user/<%= user.id %>" method="POST" class="d-inline">
+                    <form action="/users/delete-user/<%= user.id %>" method="POST" class="d-inline">
                         <button class="btn btn-danger btn-sm"><i class="bi bi-trash"></i> Delete</button>
                     </form>
                 </td>
