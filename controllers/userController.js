@@ -1,8 +1,9 @@
 const userModel = require('../models/userModels');
 
 function getUsers ( req, res, next){
-    let users = userModel.getUsers();
-   res.render('users',{ users});
+    userModel.getUsers()
+        .then( users => res.render('users', {users}) )
+        .catch( err => res.sendStatus(500) );
 }
 
 function getUser (req, res, next){
