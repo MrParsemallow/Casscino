@@ -10,8 +10,8 @@ let getUsers = () => new Promise((resolve, reject) => {
     })
 })
 
-let getUser = (user_id) => new Promise((resolve, reject) => {
-    db.query("SELECT * FROM casino_users WHERE user_id = ?", [user_id] ,function (err, casino_users, fields) {
+let getUser = (id) => new Promise((resolve, reject) => {
+    db.query("SELECT * FROM casino_users WHERE id = ?", [id] ,function (err, casino_users, fields) {
         if (err) {
             reject(err);
         } else {

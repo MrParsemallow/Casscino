@@ -60,8 +60,8 @@
         <tbody>
         <% users.forEach(user => { %>
             <tr>
-                <td><%= user.id %></td>
-                <td><%= user.name %></td>
+                <td><%= user.user_id %></td>
+                <td><%= user.username %></td>
                 <td>
                     <% if (user.status === "active") { %>
                         <span class="badge bg-success"><i class="bi bi-check-circle"></i> Active</span>

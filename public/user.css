@@ -1,61 +1,87 @@
+:root {
+    --background-color: rgba(0, 0, 0, 0.4);
+    --border-color: rgba(255, 255, 255, 0.18);
+    --box-shadow-color: rgba(0, 0, 0, 0.37);
+    --hover-box-shadow-color: rgba(0, 0, 0, 0.5);
+    --navbar-bg-color: rgba(0, 0, 0, 0.8);
+    --text-color: #fff;
+    --highlight-color: #ffd700;
+    --btn-primary-hover: #007bff;
+    --btn-danger-hover: #dc3545;
+}
+
 body {
-    font-family: 'Inter', Arial, sans-serif;
-    background-color: #f9fafb;
-    color: #333;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
     background-image: url('assets/PokerChips.png');
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-position: center;
+    color: var(--text-color);
+    font-family: 'Arial', sans-serif;
 }
 
-.container {
-    background-color: #ffffff;
-    padding: 2rem;
+.glass-card {
+    background: var(--background-color);
+    border-radius: 16px;
+    padding: 20px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 8px 32px 0 var(--box-shadow-color);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 32px 0 var(--hover-box-shadow-color);
+}
+
+/* Navbar */
+.navbar {
+    background-color: var(--navbar-bg-color) !important;
+}
+
+.navbar-brand {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.nav-link {
+    font-size: 16px;
+    padding: 10px 15px;
+    transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+    color: var(--highlight-color);
+}
+
+/* Profile Picture */
+.profile-pic i {
+    color: var(--highlight-color);
+    transition: transform 0.3s ease;
+}
+
+.profile-pic i:hover {
+    transform: scale(1.1);
+}
+
+/* Buttons */
+.btn-outline-primary,
+.btn-outline-danger {
     border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-    width: 100%;
-    max-width: 400px;
-    transition: transform 0.2s ease;
+    transition: background-color 0.3s ease;
 }
 
-.container:hover {
-    transform: translateY(-4px);
+.btn-outline-primary:hover {
+    background-color: var(--btn-primary-hover);
+    color: var(--text-color);
 }
 
-h1 {
-    font-size: 1.8rem;
-    color: #1f2937;
-    margin-bottom: 1rem;
-    text-align: center;
+.btn-outline-danger:hover {
+    background-color: var(--btn-danger-hover);
+    color: var(--text-color);
 }
 
-ul {
-    list-style: none;
-    padding: 0;
+/* Responsive */
+@media (max-width: 768px) {
+    .glass-card {
+        margin-bottom: 20px;
+    }
 }
-
-li {
-    padding: 0.8rem 1rem;
-    border-bottom: 1px solid #e5e7eb;
-    font-size: 1rem;
-    display: flex;
-    justify-content: space-between;
-}
-
-li:last-child {
-    border-bottom: none;
-}
-
-strong {
-    font-weight: 600;
-    color: #111827;
-}
-
-
-
