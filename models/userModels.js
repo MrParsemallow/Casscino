@@ -10,17 +10,15 @@ let getUsers = () => new Promise((resolve, reject) => {
     })
 })
 
-
-
-function getUser(id){
-    let user = users.find(user=> user.id === parseInt(id));
-    if (typeof user !== 'undefined'){
-        return user;
-    }
-    else {
-        return 'Error 404; User not found'
-    }
-}
+let getUser = (id) => new Promise((resolve, reject) => {
+    db.query("SELECT * FROM users WHERE id = ?", [id] ,function (err, user, fields) {
+        if (err) {
+            reject(err);
+        } else {
+            resolve(user[0]);
+        }
+    })
+})
 
 module.exports = {
     getUsers,
