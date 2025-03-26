@@ -11,7 +11,7 @@ let getUsers = () => new Promise((resolve, reject) =>{
 });
 
 let getUser = (id) => new Promise((resolve, reject) =>{
-    db.query("SELECT * FROM casino_users WHERE user_id=?",[id], (err, user, fields) =>{
+    db.query("SELECT * FROM casino_users WHERE id=?",[id], (err, user, fields) =>{
 
         if(err){
             reject(err);
@@ -22,17 +22,30 @@ let getUser = (id) => new Promise((resolve, reject) =>{
     })
 })
 
-/*function getUser(id){
-    let user = users.find(user=> user.id === parseInt(id));
-    if (typeof user !== 'undefined'){
-        return user;
-    }
-    else {
-        return 'Error 404; User not found'
-    }
-}
-*/
+let addUser = (username, status, balance) => new Promise((resolve, reject) =>{
+    db.query("INSERT INTO casino_users (username, status, balance) VALUES (?, ?, ?)",
+        [username, status, balance], (err, results) =>{
+        if(err){
+            reject(err);
+        }else{
+            resolve(results.insertId);
+        }
+        });
+});
+
+let deleteUser = (id) => new Promise((resolve, reject) =>{
+    db.query("DELETE FROM casino_users WHERE id=?",[id], (err, results) =>{
+        if(err){
+            reject(err);
+        }else{
+            resolve(results);
+        }
+    })
+})
+
 module.exports = {
     getUsers,
-    getUser
+    getUser,
+    addUser,
+    deleteUser
 }
