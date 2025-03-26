@@ -10,11 +10,8 @@ const config = mysql.createConnection({
 });
 
 config.connect(function(err) {
-    if (err) {
-        throw err;
-    }else {
-        console.log('Connected');
-    }
+    if (err) throw err;
+    console.log("Connected!");
 });
 
-module.exports = {config};
+module.exports = {config}
