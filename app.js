@@ -32,6 +32,7 @@ app.use('/login', indexRouter);
 app.use('/register', usersRouter);
 app.use('/users', usersRouter);
 app.use('/user', usersRouter);
+//app.use('/edit-profile', usersRouter);
 
 app.get('/', (req, res) => {
     res.send('Hello Planet!');

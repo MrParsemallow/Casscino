@@ -55,10 +55,24 @@ let registerUser = (username, email, password, date_of_birth) => new Promise((re
 
 });
 
+let updateUser = (id, username, email, date_of_birth, country) => new Promise((resolve, reject) => {
+    db.query("UPDATE casino_users SET username=?, email=?, date_of_birth=?, country=? WHERE id=?",
+        [username, email, date_of_birth, country, id],
+        (err, results) => {
+            if (err) {
+                reject(err);
+            } else {
+                resolve(results);
+            }
+        });
+});
+
+
 module.exports = {
     getUsers,
     getUser,
     addUser,
     deleteUser,
-    registerUser
+    registerUser,
+    updateUser
 }
