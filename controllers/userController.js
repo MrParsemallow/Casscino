@@ -12,6 +12,12 @@ function getUser (req, res, next){
         .catch( err => res.sendStatus(500) );
 }
 
+function editUser (req, res, next){
+    userModel.getUser(req.params.id)
+        .then(user => res.render('usersedit', {user}))
+        .catch( err => res.sendStatus(500) );
+}
+
 function addUser (req, res, next){
     const { username, status, balance} = req.body;
 
@@ -37,6 +43,7 @@ function deleteUser (req, res, next){
         })
 }
 
+
 function registerUser (req, res, next){
     const {username, email, password, date_of_birth} = req.body;
 
@@ -49,10 +56,27 @@ function registerUser (req, res, next){
         res.sendStatus(500)});
 }
 
+function updateUser (req, res, next){
+    const { username, email, password, date_of_birth, firstname, lastname, country, vip_level, balance, id } = req.body;
+
+    console.log("Updating user with ID:", id);  // Log ID and other fields
+    console.log("Request body:", req.body);
+
+    userModel.updateUser(username, email, password, date_of_birth, firstname, lastname, country, vip_level, balance, id)
+    .then(()=> {
+        res.redirect('/users');
+    })
+    .catch( err => {
+        console.error("Error updating user", err);
+        res.status(500)});
+}
+
 module.exports ={
     getUsers,
     getUser,
     addUser,
     deleteUser,
-    registerUser
+    registerUser,
+    editUser,
+    updateUser
 };
