@@ -3,10 +3,11 @@
     padding: 0;
     box-sizing: border-box;
 }
-.background-container{
+#background-container{
     position: relative;
-    width: 100vw;
-    height: 100vh;
+    background-attachment: fixed;
+    width: 100%;
+    height: 100%;
     background-image: url('assets/PokerChips.png');
     background-repeat: no-repeat;
     background-size: cover;
@@ -19,41 +20,50 @@ body {
     justify-content: center;
     align-items: center;
     text-align: center;
-
 }
 
-#redBar{
-    height: 60px;
-    width: 100%;
-    background-color: #cc3333;
+#head{
+    margin-top: 5%;
+    color: whitesmoke;
 }
+
 h1 {
     color: whitesmoke;
     font-size: 60px;
     font-family: "Helvetica Neue";
-    font-weight: lighter;
-    margin-bottom: 20px;
-}
-
-.textBox{
-    font-size: 24px;
-    align-self: center;
-    flex-direction: column;
-    margin-top: 256px;
-
+    font-weight: bold;
+    margin-bottom: 10%;
 }
 
 p{
     align-self: center;
 }
-#base {
-    color: whitesmoke;
+#textBox{
     font-family: "Helvetica Neue";
+    color: whitesmoke;
+    align-self: center;
+    flex-direction: column;
+    margin-top: 5%;
+    margin-left: 15%;
+    margin-right: 15%;
+}
+
+#button-container{
+    margin-top: 5%;
+    margin-bottom: 10%;
+}
+.light {
+    font-family: "Helvetica Neue";
+    font-size: 16px;
     font-weight: lighter;
 }
-footer{
+.base {
+    font-size: 24px;
 
+}
+footer{
     position: absolute;
+    color: whitesmoke;
     bottom: 10px;
     width: 100%;
     text-align: center;
