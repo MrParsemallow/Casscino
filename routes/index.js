@@ -8,11 +8,11 @@ router.get('/', (req, res) => {
 })
 
 router.get('/login', (req, res) => {
-    res.render ('login');
+    res.render ('shared/login');
 })
 
 router.get('/register', (req, res) => {
-    res.render ('register');
+    res.render ('shared/register');
 })
 router.post('/register', userController.registerUser);
 

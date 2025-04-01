@@ -2,19 +2,19 @@ const userModel = require('../models/userModels');
 
 function getUsers ( req, res, next){
     userModel.getUsers()
-        .then( users => res.render('users', {users}) )
+        .then( users => res.render('admin/users', {users}) )
         .catch( err => res.sendStatus(500) );
 }
 
 function getUser (req, res, next){
     userModel.getUser(req.params.id)
-        .then(user => res.render('user', {user}))
+        .then(user => res.render('user/profile', {user}))
         .catch( err => res.sendStatus(500) );
 }
 
 function editUser (req, res, next){
     userModel.getUser(req.params.id)
-        .then(user => res.render('usersedit', {user}))
+        .then(user => res.render('admin/editUser', {user}))
         .catch( err => res.sendStatus(500) );
 }
 
