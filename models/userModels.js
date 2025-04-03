@@ -14,6 +14,20 @@ let getUser = (id) => new Promise((resolve, reject) =>{
     })
 })
 
+let editUser = (id, username, email, date_of_birth, country) => new Promise((resolve, reject) => {
+    db.query("UPDATE casino_users SET username=?, email=?, date_of_birth=?, country=? WHERE id=?",
+        [username, email, date_of_birth, country, id],
+        (err, results) => {
+            if (err) {
+                reject(err);
+            } else {
+                resolve(results);
+            }
+        });
+});
+
+
+
 let registerUser = (username, email, password, date_of_birth) => new Promise((resolve, reject) =>{
     db.query("INSERT INTO casino_users (username, email, password, date_of_birth) VALUES (?, ?, ?, ?)",
         [username, email, password, date_of_birth], (err, results) =>{
@@ -29,5 +43,6 @@ let registerUser = (username, email, password, date_of_birth) => new Promise((re
 
 module.exports = {
     getUser,
+    editUser,
     registerUser
 }
