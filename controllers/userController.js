@@ -28,7 +28,7 @@ function editUserForm(req, res, next) {
             if (!user) {
                 return res.status(404).send("User not found");
             }
-            res.render('edit-profile', { user });
+            res.render('user/edit-profile', { user });
         })
         .catch(err => {
             console.error("Error fetching user for edit:", err);
@@ -39,7 +39,7 @@ function editUserForm(req, res, next) {
 function editUser(req, res, next) {
     const { username, email, date_of_birth, country } = req.body;
 
-    userModel.updateUser(req.params.id, username, email, date_of_birth, country)
+    userModel.editUser(req.params.id, username, email, date_of_birth, country)
         .then(() => res.redirect('/user/' + req.params.id))  // Redirect to updated profile
         .catch(err => {
             console.error("Error updating user:", err);
