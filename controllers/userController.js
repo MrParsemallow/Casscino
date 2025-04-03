@@ -51,9 +51,6 @@ function editUser(req, res, next) {
 module.exports ={
     getUser,
     registerUser,
-    registerUser,
     editUser,
-    registerUser,
-    editUserForm,
-    editUser
+    editUserForm
 };
