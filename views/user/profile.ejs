@@ -44,7 +44,11 @@
         <div class="col-lg-4">
             <div class="glass-card text-center">
                 <div class="profile-pic mb-3">
-                    <i class="bi bi-person-circle text-primary" style="font-size: 100px;"></i>
+                    <% if (1) { %>
+                        <img src="/uploads/<%= user.id %>.jpg" alt="Profile Picture" style="width: 100px; height: 100px; border-radius: 50%;">
+                    <% } else { %>
+                        <i class="bi bi-person-circle text-primary" style="font-size: 100px;"></i>
+                    <% } %>
                 </div>
                 <h2><%= user.username %></h2>
             </div>
