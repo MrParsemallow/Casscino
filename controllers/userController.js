@@ -57,14 +57,15 @@ function registerUser (req, res, next){
 }
 
 function updateUser (req, res, next){
-    const { username, email, password, date_of_birth, firstname, lastname, country, vip_level, balance, id } = req.body;
+    const { username, email, password, date_of_birth, firstname, lastname, country, vip_level, balance} = req.body;
+    const {id} = req.params;
 
     console.log("Updating user with ID:", id);  // Log ID and other fields
     console.log("Request body:", req.body);
 
     userModel.updateUser(username, email, password, date_of_birth, firstname, lastname, country, vip_level, balance, id)
     .then(()=> {
-        res.redirect('/users');
+        res.redirect('/users/edit-user/'+ req.params.id);
     })
     .catch( err => {
         console.error("Error updating user", err);

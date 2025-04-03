@@ -65,7 +65,7 @@ let registerUser = (username, email, password, date_of_birth) => new Promise((re
 
 });
 
-let updateUser = (id, username, email, password, date_of_birth, firstname, lastname, country, vip_level, balance) => new Promise((resolve, reject) =>{
+let updateUser = (username, email, password, date_of_birth, firstname, lastname, country, vip_level, balance, id) => new Promise((resolve, reject) =>{
     db.query("UPDATE casino_users SET username = ?, email = ?, password = ?, date_of_birth = ?, firstname = ?, lastname = ?, country = ?, vip_level = ?, balance = ? WHERE id = ?",
         [username, email, password, date_of_birth, firstname, lastname, country,vip_level, balance, id], (err, results) =>{
         if(err){
