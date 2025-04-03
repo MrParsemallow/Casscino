@@ -22,6 +22,16 @@ let getUser = (id) => new Promise((resolve, reject) =>{
     })
 })
 
+let editUser = (id) => new Promise((resolve, reject) =>{
+    db.query("SELECT * FROM casino_users WHERE id=?",[id], (err, user, fields) =>{
+        if(err){
+            reject(err);
+        }else {
+            resolve(user[0]);
+        }
+    })
+})
+
 let addUser = (username, status, balance) => new Promise((resolve, reject) =>{
     db.query("INSERT INTO casino_users (username, status, balance) VALUES (?, ?, ?)",
         [username, status, balance], (err, results) =>{
@@ -55,10 +65,28 @@ let registerUser = (username, email, password, date_of_birth) => new Promise((re
 
 });
 
-module.exports = {
+let updateUser = (username, email, password, date_of_birth, firstname, lastname, country, vip_level, balance, id) => new Promise((resolve, reject) =>{
+    db.query("UPDATE casino_users SET username = ?, email = ?, password = ?, date_of_birth = ?, firstname = ?, lastname = ?, country = ?, vip_level = ?, balance = ? WHERE id = ?",
+        [username, email, password, date_of_birth, firstname, lastname, country,vip_level, balance, id], (err, results) =>{
+        if(err){
+            reject(err);
+        }else{
+            if(results.affectedRows > 0){
+                resolve(results);
+            }else{
+                reject(new Error("No rows were updated"));
+            }
+
+        }
+        });
+});
+
+module.exports = { 
     getUsers,
     getUser,
     addUser,
     deleteUser,
-    registerUser
+    registerUser,
+    editUser,
+    updateUser
 }

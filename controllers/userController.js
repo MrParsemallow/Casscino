@@ -2,13 +2,19 @@ const userModel = require('../models/userModels');
 
 function getUsers ( req, res, next){
     userModel.getUsers()
-        .then( users => res.render('users', {users}) )
+        .then( users => res.render('admin/users', {users}) )
         .catch( err => res.sendStatus(500) );
 }
 
 function getUser (req, res, next){
     userModel.getUser(req.params.id)
-        .then(user => res.render('user', {user}))
+        .then(user => res.render('user/profile', {user}))
+        .catch( err => res.sendStatus(500) );
+}
+
+function editUser (req, res, next){
+    userModel.getUser(req.params.id)
+        .then(user => res.render('admin/editUser', {user}))
         .catch( err => res.sendStatus(500) );
 }
 
@@ -37,6 +43,7 @@ function deleteUser (req, res, next){
         })
 }
 
+
 function registerUser (req, res, next){
     const {username, email, password, date_of_birth} = req.body;
 
@@ -49,10 +56,28 @@ function registerUser (req, res, next){
         res.sendStatus(500)});
 }
 
+function updateUser (req, res, next){
+    const { username, email, password, date_of_birth, firstname, lastname, country, vip_level, balance} = req.body;
+    const {id} = req.params;
+
+    console.log("Updating user with ID:", id);  // Log ID and other fields
+    console.log("Request body:", req.body);
+
+    userModel.updateUser(username, email, password, date_of_birth, firstname, lastname, country, vip_level, balance, id)
+    .then(()=> {
+        res.redirect('/users/edit-user/'+ req.params.id);
+    })
+    .catch( err => {
+        console.error("Error updating user", err);
+        res.status(500)});
+}
+
 module.exports ={
     getUsers,
     getUser,
     addUser,
     deleteUser,
-    registerUser
+    registerUser,
+    editUser,
+    updateUser
 };
