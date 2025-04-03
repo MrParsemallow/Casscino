@@ -7,6 +7,7 @@ const db = require('./services/database.js');
 const path = require('path');
 const ejs = require('ejs');
 
+const adminRouter = require('./routes/admin');
 
 
 app.set('views', path.join(__dirname, 'views'));
@@ -32,6 +33,7 @@ app.use('/login', indexRouter);
 app.use('/register', usersRouter);
 app.use('/users', usersRouter);
 app.use('/user', usersRouter);
+app.use('/admin', adminRouter);
 
 app.get('/', (req, res) => {
     res.send('Hello Planet!');
