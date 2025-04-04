@@ -66,7 +66,7 @@ async function uploadProfilePicture(req, res) {
                 });
             }
 
-            res.redirect(`/users/${req.params.id}`); // Redirect back to the profile
+            res.redirect(`/user/${req.params.id}`); // Redirect back to the profile
         });
     } catch (err) {
         res.status(500).send(err);
