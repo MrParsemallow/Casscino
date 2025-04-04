@@ -10,7 +10,7 @@ const config = mysql.createConnection({
     port: 8007,
     user: process.env.DB_USERNAME,
     password: process.env.DB_PASSWORD,
-    database: 'cc241008'
+    database: 'cc241036'
 });
 
 // connect to the database using the config
