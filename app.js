@@ -39,7 +39,6 @@ const usersRouter = require('./routes/users');
 app.use('/', indexRouter);
 app.use('/login', indexRouter);
 app.use('/register', usersRouter);
-app.use('/users', usersRouter);
 app.use('/user', usersRouter);
 app.use('/admin', adminRouter);
 //app.use('/edit-profile', usersRouter);
