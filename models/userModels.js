@@ -1,5 +1,5 @@
 const db = require('../services/database').config;
-const bcrypt = require('bcrypt')
+
 
 
 let getUser = (id) => new Promise((resolve, reject) =>{
@@ -24,7 +24,6 @@ let editUser = (id, username, email, date_of_birth, country) => new Promise((res
             }
         });
 });
-
 
 
 let registerUser = (username, email, password, date_of_birth, country) => new Promise((resolve, reject) =>{
