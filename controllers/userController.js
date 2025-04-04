@@ -1,58 +1,83 @@
 const userModel = require('../models/userModels');
 
-function getUsers ( req, res, next){
-    userModel.getUsers()
-        .then( users => res.render('users', {users}) )
-        .catch( err => res.sendStatus(500) );
-}
+
 
 function getUser (req, res, next){
-    userModel.getUser(req.params.id)
-        .then(user => res.render('user', {user}))
-        .catch( err => res.sendStatus(500) );
-}
-
-function addUser (req, res, next){
-    const { username, status, balance} = req.body;
-
-    userModel.addUser(username, status, balance)
-        .then(()=> {
-            res.redirect('/users');
-        })
-        .catch( err => {
-            console.error("Error adding user", err);
-            res.sendStatus(500)});
-}
-
-function deleteUser (req, res, next){
-    const userid = req.params.id;
-
-    userModel.deleteUser(userid)
-        .then(() => {
-            res.redirect('/users');
-        })
-        .catch(err => {
-            console.error("Error deleting user", err);
-            res.status(500).json({error: "Internal error"});
-        })
+    userModel.getUser(req.params.id) //retrieve the user’s details from the database
+        .then(user => res.render('user/profile', {user})) //If successful, it renders the user view, passing the retrieved user object.
+        .catch( err => res.sendStatus(500) ); // Else, 500 Internal Server Error
 }
 
 function registerUser (req, res, next){
-    const {username, email, password, date_of_birth} = req.body;
-
-    userModel.registerUser(username, email, password, date_of_birth)
-    .then(()=> {
-        res.redirect('/login');
-    })
-    .catch( err => {
-        console.error("Register failed", err);
-        res.sendStatus(500)});
+    const {username, email, password, date_of_birth} = req.body; //Extracts username... from the request body (req.body).
+    userModel.registerUser(username, email, password, date_of_birth)// Calls userM.re... to store the user in the database.
+        .then(() => {
+            res.redirect('/login');
+        })
+        .catch(err => {
+            console.error("Register failed", err);
+            res.sendStatus(500)
+        });
 }
 
+function editUserForm(req, res, next) {
+    userModel.getUser(req.params.id)
+        .then(user => {
+            if (!user) {
+                return res.status(404).send("User not found");
+            }
+            res.render('user/edit-profile', { user });
+        })
+        .catch(err => {
+            console.error("Error fetching user for edit:", err);
+            res.sendStatus(500);
+        });
+}
+
+function editUser(req, res, next) {
+    const { username, email, date_of_birth, country } = req.body;
+    userModel.editUser(req.params.id, username, email, date_of_birth, country)
+        .then(() => res.redirect('/user/' + req.params.id))  // Redirect to updated profile
+        .catch(err => {
+            console.error("Error updating user:", err);
+            res.sendStatus(500);
+        });
+}
+
+const path = require('path');
+async function uploadProfilePicture(req, res) {
+    try {
+        if (!req.files || !req.files.picture) {
+            return res.status(400).send({
+                status: false,
+                message: 'No file uploaded'
+            });
+        }
+
+        let picture = req.files.picture;
+        let filePath = path.join(__dirname, '../uploads', `${req.params.id}.jpg`);
+
+        picture.mv(filePath, function (err) {
+            if (err) {
+                return res.status(500).send({
+                    status: false,
+                    message: 'File upload failed',
+                    error: err
+                });
+            }
+
+            res.redirect(`/users/${req.params.id}`); // Redirect back to the profile
+        });
+    } catch (err) {
+        res.status(500).send(err);
+    }
+}
+
+
 module.exports ={
-    getUsers,
     getUser,
-    addUser,
-    deleteUser,
-    registerUser
+    registerUser,
+    editUser,
+    editUserForm,
+    uploadProfilePicture
 };

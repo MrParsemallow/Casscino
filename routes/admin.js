@@ -1,0 +1,13 @@
+const express = require ('express');
+const router = express.Router();
+const adminController = require('../controllers/adminController');
+
+
+router.get('/edit-user/:id',adminController.editUser);
+router.get('/', adminController.getUsers);
+
+router.post('/add-user', adminController.addUser);
+router.post('/delete-user/:id', adminController.deleteUser);
+router.post('/edit-user/:id', adminController.updateUser);
+
+module.exports = router;
