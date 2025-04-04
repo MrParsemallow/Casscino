@@ -4,7 +4,7 @@ const userController = require('../controllers/userController');
 
 const authenticationService = require('../services/authentication.js')
 
-
+// prevent unauthorized access to user routes
 router.use(authenticationService.authenticateJWT)
 
 

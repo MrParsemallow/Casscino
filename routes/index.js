@@ -9,25 +9,31 @@ router.get('/', (req, res) => {
    res.render ('index', { title:'Express'});
 })
 
-// router.get('/login', (req, res) => {
-//     res.render ('shared/login');
-// })
 
 router.route('/login')
     .get((req,res,next) => {
         res.render('shared/login')
     })
     .post((req,res, next) => {
-        adminModels.getUsers()
+        adminModels.getAdmins()
             .then((users) => {
-                // req.body => comes from the login.ejs that form posts username & password
-                // users => comes from the userModel
-                // res => is needed for sending the response from the authenticationService
-                authenticationService.authenticateUser(req.body, users, res)
+                // promise to check if user is admin, if not reject promise and the user table will be searched
+                return authenticationService.authenticateAdmin(req.body, users, res)
             })
             .catch((err) => {
-                res.sendStatus(500)
-            })
+                // not found in admin table, search in user table
+                adminModels.getUsers()
+                    .then((users) => {
+                        // req.body => comes from the login.ejs that form posts username & password
+                        // users => comes from the userModel
+                        // res => is needed for sending the response from the authenticationService
+                        authenticationService.authenticateUser(req.body, users, res)
+                    })
+                    .catch((err) => {
+                        res.sendStatus(500)
+                    })
+            });
+
     })
 
 router.get('/register', (req, res) => {
@@ -47,6 +53,7 @@ router.get('/cookies', (req, res) => {
 })
 
 router.get('/logout', (req, res) =>{
+    // remove accessToken and set maxAge to 0, redirect to landing page
     res.cookie('accessToken', '', {maxAge: 0});
     res.redirect('/')
 })
