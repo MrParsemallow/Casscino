@@ -25,22 +25,11 @@ let editUser = (id, username, email, date_of_birth, country) => new Promise((res
         });
 });
 
-let getLoginUser = (username, password) => new Promise((resolve, reject) =>{
-    db.query("SELECT * FROM casino_users WHERE username=?, password=?",[username,password],
-        (err, results) => {
-            if (err){
-                reject(err);
-            }
-            else{
-                resolve(results)
-            }
-        });
 
-})
 
-let registerUser = (username, email, password, date_of_birth) => new Promise((resolve, reject) =>{
-    db.query("INSERT INTO casino_users (username, email, password, date_of_birth) VALUES (?, ?, ?, ?)",
-        [username, email, password, date_of_birth], (err, results) =>{
+let registerUser = (username, email, password, date_of_birth, country) => new Promise((resolve, reject) =>{
+    db.query("INSERT INTO casino_users (username, email, password, date_of_birth, country) VALUES (?, ?, ?, ?)",
+        [username, email, password, date_of_birth, country], (err, results) =>{
             if(err){
                 reject(err);
             }else{
