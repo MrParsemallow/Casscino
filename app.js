@@ -2,13 +2,14 @@ const express = require('express');
 const app = express();
 const port = 3000;
 const cors = require('cors');
-const fileUpload = require('express-fileupload');
-
-// For File upload
+require('dotenv').config();
+// const fileUpload = require('express-fileupload');
+//
+// // For File upload
 app.use(cors());
-app.use(fileUpload({
-    createParentPath: true
-}));
+// app.use(fileUpload({
+//     createParentPath: true
+// }));
 
 const db = require('./services/database.js');
 

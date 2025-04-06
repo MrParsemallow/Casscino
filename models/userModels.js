@@ -40,9 +40,17 @@ let registerUser = (username, email, password, date_of_birth) => new Promise((re
 
 });
 
+let saveProfilePicture = (id, imageUrl) => new Promise((resolve, reject) => {
+    db.query("UPDATE casino_users SET profile_picture=? WHERE id=?", [imageUrl, id], (err, results) => {
+        if (err) reject(err);
+        else resolve(results);
+    });
+});
+
 
 module.exports = {
     getUser,
     editUser,
-    registerUser
+    registerUser,
+    saveProfilePicture
 }
