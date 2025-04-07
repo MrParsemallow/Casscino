@@ -1,5 +1,16 @@
 const db = require('../services/database').config;
 
+let getAdmins = () => new Promise((resolve, reject) => {
+        db.query("SELECT * FROM casino_admin", (err, users, fields) =>{
+            if(err){
+                reject(err);
+            }
+            else{
+                resolve(users);
+            }
+        })
+});
+
 let getUsers = () => new Promise((resolve, reject) =>{
     db.query("SELECT * FROM casino_users", (err, users, fields) =>{
         if(err){
@@ -60,6 +71,7 @@ let updateUser = (username, email, password, date_of_birth, firstname, lastname,
 });
 module.exports = {
     getUsers,
+    getAdmins,
     addUser,
     deleteUser,
     editUser,

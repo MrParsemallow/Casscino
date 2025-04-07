@@ -1,7 +1,10 @@
 const express = require ('express');
 const router = express.Router();
 const adminController = require('../controllers/adminController');
+const authenticationService = require('../services/authentication.js')
 
+// prevent users from accessing admin routes
+router.use(authenticationService.authenticateJWTForAdmin)
 
 router.get('/edit-user/:id',adminController.editUser);
 router.get('/', adminController.getUsers);
