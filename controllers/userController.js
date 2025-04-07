@@ -9,8 +9,8 @@ function getUser (req, res, next){
 }
 
 function registerUser (req, res, next){
-    const {username, email, password, date_of_birth} = req.body; //Extracts username... from the request body (req.body).
-    userModel.registerUser(username, email, password, date_of_birth)// Calls userM.re... to store the user in the database.
+    const {username, email, password, date_of_birth, country} = req.body; //Extracts username... from the request body (req.body).
+    userModel.registerUser(username, email, password, date_of_birth, country)// Calls userM.re... to store the user in the database.
         .then(() => {
             res.redirect('/login');
         })
@@ -66,7 +66,7 @@ async function uploadProfilePicture(req, res) {
                 });
             }
 
-            res.redirect(`/users/${req.params.id}`); // Redirect back to the profile
+            res.redirect(`/user/${req.params.id}`); // Redirect back to the profile
         });
     } catch (err) {
         res.status(500).send(err);
