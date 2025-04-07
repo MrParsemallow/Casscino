@@ -2,10 +2,18 @@ const express = require ('express');
 const router = express.Router();
 const userController = require('../controllers/userController');
 
-router.get('/', userController.getUsers);
-router.get('/:id', userController.getUser);
+const authenticationService = require('../services/authentication.js')
 
-router.post('/add-user', userController.addUser);
-router.post('/delete-user/:id', userController.deleteUser);
+// prevent unauthorized access to user routes
+router.use(authenticationService.authenticateJWT)
+
+
+router.get('/:id', userController.getUser);
+router.get('/edit-user/:id',userController.editUser);
+router.get('/edit-profile/:id', userController.editUserForm);
+
+router.post('/edit-profile/:id', userController.editUser);
+router.post('/:id/picture', userController.uploadProfilePicture);
+
 
 module.exports = router;
