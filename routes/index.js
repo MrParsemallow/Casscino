@@ -2,7 +2,8 @@ const express = require ('express');
 const userController = require('../controllers/userController');
 const adminController = require('../controllers/adminController');
 const router = express.Router();
-const authenticationService = require('../services/authentication.js')
+const authenticationService = require('../services/authentication');
+const userModel = require('../models/userModels');
 const adminModels = require('../models/adminModels.js')
 
 router.get('/', (req, res) => {

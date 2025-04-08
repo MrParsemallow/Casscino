@@ -11,7 +11,7 @@
 }
 
 body {
-    background-image: url('assets/PokerChips.png');
+    background-image: url('../assets/PokerChips.png');
     background-repeat: no-repeat;
     background-size: cover;
     background-position: center;

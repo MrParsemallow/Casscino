@@ -1,3 +1,4 @@
+const bcrypt = require("bcrypt");
 const db = require('../services/database').config;
 
 
@@ -26,9 +27,10 @@ let editUser = (id, username, email, date_of_birth, country) => new Promise((res
 });
 
 
-let registerUser = (username, email, password, date_of_birth) => new Promise((resolve, reject) =>{
-    db.query("INSERT INTO casino_users (username, email, password, date_of_birth) VALUES (?, ?, ?, ?)",
-        [username, email, password, date_of_birth], (err, results) =>{
+let registerUser = (username, email, password, date_of_birth, country) => new Promise((resolve, reject) =>{
+    const hash = bcrypt.hashSync(password, 10);
+    db.query("INSERT INTO casino_users (username, email, password, date_of_birth, country) VALUES (?, ?, ?, ?, ?)",
+        [username, email, hash, date_of_birth, country], (err, results) =>{
             if(err){
                 reject(err);
             }else{
