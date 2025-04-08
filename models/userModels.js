@@ -14,9 +14,9 @@ let getUser = (id) => new Promise((resolve, reject) =>{
     })
 })
 
-let editUser = (id, username, email, date_of_birth, country) => new Promise((resolve, reject) => {
-    db.query("UPDATE casino_users SET username=?, email=?, date_of_birth=?, country=? WHERE id=?",
-        [username, email, date_of_birth, country, id],
+let editUser = (id, username, firstname, lastname, email, date_of_birth, country) => new Promise((resolve, reject) => {
+    db.query("UPDATE casino_users SET username=?, firstname=?, lastname=?, email=?, date_of_birth=?, country=? WHERE id=?",
+        [username, firstname, lastname, email, date_of_birth, country, id],
         (err, results) => {
             if (err) {
                 reject(err);
@@ -40,11 +40,19 @@ let registerUser = (username, email, password, date_of_birth, country) => new Pr
 
 });
 
+let saveProfilePicture = (id, imageUrl) => new Promise((resolve, reject) => {
+    db.query("UPDATE casino_users SET profile_picture=? WHERE id=?", [imageUrl, id], (err, results) => {
+        if (err) reject(err);
+        else resolve(results);
+    });
+});
+
 
 
 
 module.exports = {
     getUser,
     editUser,
-    registerUser
+    registerUser,
+    saveProfilePicture
 }

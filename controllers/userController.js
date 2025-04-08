@@ -1,4 +1,7 @@
 const userModel = require('../models/userModels');
+const multer = require('multer');
+const storage = require('../services/cloudinaryStorage');
+const upload = multer({ storage });
 
 
 
@@ -35,8 +38,8 @@ function editUserForm(req, res, next) {
 }
 
 function editUser(req, res, next) {
-    const { username, email, date_of_birth, country } = req.body;
-    userModel.editUser(req.params.id, username, email, date_of_birth, country)
+    const { username, firstname, lastname, email, date_of_birth, country } = req.body;
+    userModel.editUser(req.params.id, username, firstname, lastname, email, date_of_birth, country)
         .then(() => res.redirect('/user/' + req.params.id))  // Redirect to updated profile
         .catch(err => {
             console.error("Error updating user:", err);
@@ -44,34 +47,21 @@ function editUser(req, res, next) {
         });
 }
 
-const path = require('path');
-async function uploadProfilePicture(req, res) {
+
+async function uploadProfilePicture(req, res, next) {
     try {
-        if (!req.files || !req.files.picture) {
-            return res.status(400).send({
-                status: false,
-                message: 'No file uploaded'
-            });
-        }
+        const imageUrl = req.file.path;
+        const publicId = req.file.filename;
+        const userId = req.params.id;
 
-        let picture = req.files.picture;
-        let filePath = path.join(__dirname, '../uploads', `${req.params.id}.jpg`);
-
-        picture.mv(filePath, function (err) {
-            if (err) {
-                return res.status(500).send({
-                    status: false,
-                    message: 'File upload failed',
-                    error: err
-                });
-            }
-
-            res.redirect(`/user/${req.params.id}`); // Redirect back to the profile
-        });
+        await userModel.saveProfilePicture(userId, imageUrl, publicId);
+        res.redirect(`/user/${userId}`);
     } catch (err) {
-        res.status(500).send(err);
+        console.error(err);
+        res.status(500).send('Upload failed');
     }
 }
+
 
 
 module.exports ={
@@ -79,5 +69,6 @@ module.exports ={
     registerUser,
     editUser,
     editUserForm,
-    uploadProfilePicture
+    uploadProfilePicture,
+    upload
 };
