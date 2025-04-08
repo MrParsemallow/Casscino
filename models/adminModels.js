@@ -69,6 +69,7 @@ let updateUser = (username, email, password, date_of_birth, firstname, lastname,
             }
         });
 });
+
 module.exports = {
     getUsers,
     getAdmins,
