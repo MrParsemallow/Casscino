@@ -1,14 +1,13 @@
 const userModel = require('../models/userModels');
 
 
-
-function getUser (req, res, next){
+function getUser(req, res, next) {
     userModel.getUser(req.params.id) //retrieve the user’s details from the database
         .then(user => res.render('user/profile', {user})) //If successful, it renders the user view, passing the retrieved user object.
-        .catch( err => res.sendStatus(500) ); // Else, 500 Internal Server Error
+        .catch(err => res.sendStatus(500)); // Else, 500 Internal Server Error
 }
 
-function registerUser (req, res, next){
+function registerUser(req, res, next) {
     const {username, email, password, date_of_birth, country} = req.body; //Extracts username... from the request body (req.body).
     userModel.registerUser(username, email, password, date_of_birth, country)// Calls userM.re... to store the user in the database.
         .then(() => {
@@ -26,7 +25,7 @@ function editUserForm(req, res, next) {
             if (!user) {
                 return res.status(404).send("User not found");
             }
-            res.render('user/edit-profile', { user });
+            res.render('user/edit-profile', {user});
         })
         .catch(err => {
             console.error("Error fetching user for edit:", err);
@@ -35,7 +34,7 @@ function editUserForm(req, res, next) {
 }
 
 function editUser(req, res, next) {
-    const { username, email, date_of_birth, country } = req.body;
+    const {username, email, date_of_birth, country} = req.body;
     userModel.editUser(req.params.id, username, email, date_of_birth, country)
         .then(() => res.redirect('/user/' + req.params.id))  // Redirect to updated profile
         .catch(err => {
@@ -45,6 +44,7 @@ function editUser(req, res, next) {
 }
 
 const path = require('path');
+
 async function uploadProfilePicture(req, res) {
     try {
         if (!req.files || !req.files.picture) {
@@ -74,7 +74,7 @@ async function uploadProfilePicture(req, res) {
 }
 
 
-module.exports ={
+module.exports = {
     getUser,
     registerUser,
     editUser,
