@@ -39,7 +39,7 @@ function editUserForm(req, res, next) {
 
 function editUser(req, res, next) {
     const { username, firstname, lastname, email, date_of_birth, country } = req.body;
-    userModel.editUser(req.params.id, username, email, date_of_birth, country, firstname, lastname)
+    userModel.editUser(req.params.id, username, firstname, lastname, email, date_of_birth, country)
         .then(() => res.redirect('/user/' + req.params.id))  // Redirect to updated profile
         .catch(err => {
             console.error("Error updating user:", err);

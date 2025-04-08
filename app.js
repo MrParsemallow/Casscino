@@ -3,13 +3,9 @@ const app = express();
 const port = 3000;
 const cors = require('cors');
 require('dotenv').config();
-// const fileUpload = require('express-fileupload');
-//
-// // For File upload
+
 app.use(cors());
-// app.use(fileUpload({
-//     createParentPath: true
-// }));
+
 
 const db = require('./services/database.js');
 
@@ -30,7 +26,7 @@ app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
 
 app.use(express.static('public'));
-app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
+
 
 // router imports
 const indexRouter = require('./routes/index');

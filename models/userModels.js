@@ -13,9 +13,9 @@ let getUser = (id) => new Promise((resolve, reject) =>{
     })
 })
 
-let editUser = (id, username, email, date_of_birth, country) => new Promise((resolve, reject) => {
-    db.query("UPDATE casino_users SET username=?, email=?, date_of_birth=?, country=? WHERE id=?",
-        [username, email, date_of_birth, country, id],
+let editUser = (id, username, firstname, lastname, email, date_of_birth, country) => new Promise((resolve, reject) => {
+    db.query("UPDATE casino_users SET username=?, firstname=?, lastname=?, email=?, date_of_birth=?, country=? WHERE id=?",
+        [username, firstname, lastname, email, date_of_birth, country, id],
         (err, results) => {
             if (err) {
                 reject(err);
