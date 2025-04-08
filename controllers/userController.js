@@ -12,8 +12,8 @@ function getUser (req, res, next){
 }
 
 function registerUser (req, res, next){
-    const {username, email, password, date_of_birth} = req.body; //Extracts username... from the request body (req.body).
-    userModel.registerUser(username, email, password, date_of_birth)// Calls userM.re... to store the user in the database.
+    const {username, email, password, date_of_birth, country} = req.body; //Extracts username... from the request body (req.body).
+    userModel.registerUser(username, email, password, date_of_birth, country)// Calls userM.re... to store the user in the database.
         .then(() => {
             res.redirect('/login');
         })
@@ -47,7 +47,7 @@ function editUser(req, res, next) {
         });
 }
 
-
+const path = require('path');
 async function uploadProfilePicture(req, res) {
     try {
         const imageUrl = req.file.path; // from Cloudinary

@@ -3,6 +3,10 @@ const router = express.Router();
 const { upload, ...userController } = require('../controllers/userController');
 const userModel = require("../models/userModels");
 
+const authenticationService = require('../services/authentication.js')
+
+// prevent unauthorized access to user routes
+router.use(authenticationService.authenticateJWT)
 
 
 router.get('/:id', userController.getUser);
