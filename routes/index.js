@@ -12,30 +12,31 @@ router.get('/', (req, res) => {
 
 
 router.route('/login')
-    .get((req,res,next) => {
-        res.render('shared/login')
+    .get((req, res, next) => {
+        res.render('shared/login', { error: req.query.error === 'true' });
     })
-    .post((req,res, next) => {
-        adminModels.getAdmins()
-            .then((users) => {
-                // promise to check if user is admin, if not reject promise and the user table will be searched
-                return authenticationService.authenticateAdmin(req.body, users, res)
-            })
-            .catch((err) => {
-                // not found in admin table, search in user table
-                adminModels.getUsers()
-                    .then((users) => {
-                        // req.body => comes from the login.ejs that form posts username & password
-                        // users => comes from the userModel
-                        // res => is needed for sending the response from the authenticationService
-                        authenticationService.authenticateUser(req.body, users, res)
-                    })
-                    .catch((err) => {
-                        res.sendStatus(500)
-                    })
-            });
+    .post(async (req, res, next) => {
+        try {
+            const adminUsers = await adminModels.getAdmins();
 
-    })
+            // Try authenticating as admin
+            return await authenticationService.authenticateAdmin(req.body, adminUsers, res);
+
+        } catch (adminErr) {
+            // If not in admin table, try normal users
+            try {
+                const users = await adminModels.getUsers();
+
+                // Authenticate as normal user
+                return await authenticationService.authenticateUser(req.body, users, res);
+
+            } catch (userErr) {
+                // Something went wrong with user lookup or auth
+                return res.sendStatus(500);
+            }
+        }
+    });
+
 
 router.get('/register', (req, res) => {
     res.render ('shared/register');
