@@ -1,0 +1,25 @@
+.drop-zone {
+    border: 2px dashed var(--highlight-color);
+    border-radius: 16px;
+    padding: 40px;
+    text-align: center;
+    color: var(--text-color);
+    background-color: var(--background-color);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+    cursor: pointer;
+}
+
+.drop-zone.dragover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: #fff;
+}
+
+.drop-zone img {
+    width: 120px;
+    height: 120px;
+    margin-top: 10px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid var(--highlight-color);
+}
+

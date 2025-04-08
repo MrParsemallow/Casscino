@@ -11,7 +11,7 @@
 }
 
 body {
-    background-image: url('assets/PokerChipsGreen.png');
+    background-image: url('/assets/PokerChips.png');
     background-repeat: no-repeat;
     background-size: cover;
     background-position: center;
@@ -22,13 +22,14 @@ body {
 
 .glass-card {
     background: var(--background-color);
-    border-radius: 16px;
+    border-radius: 8px;
     padding: 20px;
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     border: 1px solid var(--border-color);
     box-shadow: 0 8px 32px 0 var(--box-shadow-color);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
+
 }
 
 .glass-card:hover {
