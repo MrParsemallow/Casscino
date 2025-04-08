@@ -11,8 +11,8 @@ function getUser(req, res, next) {
 }
 
 function registerUser(req, res, next) {
-    const {username, email, password, date_of_birth, country} = req.body; //Extracts username... from the request body (req.body).
-    userModel.registerUser(username, email, password, date_of_birth, country)// Calls userM.re... to store the user in the database.
+    const {username, email, password, date_of_birth, country, firstname, lastname} = req.body; //Extracts username... from the request body (req.body).
+    userModel.registerUser(username, email, password, date_of_birth, country, firstname, lastname)// Calls userM.re... to store the user in the database.
         .then(() => {
             res.redirect('/login');
         })

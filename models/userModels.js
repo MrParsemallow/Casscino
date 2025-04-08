@@ -27,10 +27,10 @@ let editUser = (id, username, firstname, lastname, email, date_of_birth, country
 });
 
 
-let registerUser = (username, email, password, date_of_birth, country) => new Promise(async (resolve, reject) =>{
+let registerUser = (username, email, password, date_of_birth, country, firstname, lastname) => new Promise(async (resolve, reject) =>{
     const hash =  await bcrypt.hashSync(password, 10);
-    db.query("INSERT INTO casino_users (username, email, password, date_of_birth, country) VALUES (?, ?, ?, ?, ?)",
-        [username, email, hash, date_of_birth, country], (err, results) =>{
+    db.query("INSERT INTO casino_users (username, email, password, date_of_birth, country, firstname, lastname) VALUES (?, ?, ?, ?, ?, ?, ?)",
+        [username, email, hash, date_of_birth, country, firstname, lastname], (err, results) =>{
             if(err){
                 reject(err);
             }else{
