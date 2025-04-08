@@ -48,18 +48,20 @@ function editUser(req, res, next) {
 }
 
 
-async function uploadProfilePicture(req, res) {
+async function uploadProfilePicture(req, res, next) {
     try {
-        const imageUrl = req.file.path; // from Cloudinary
+        const imageUrl = req.file.path;
+        const publicId = req.file.filename;
         const userId = req.params.id;
 
-        await userModel.saveProfilePicture(userId, imageUrl);
+        await userModel.saveProfilePicture(userId, imageUrl, publicId);
         res.redirect(`/user/${userId}`);
     } catch (err) {
         console.error(err);
         res.status(500).send('Upload failed');
     }
 }
+
 
 
 module.exports ={
@@ -69,5 +71,4 @@ module.exports ={
     editUserForm,
     uploadProfilePicture,
     upload
-
 };

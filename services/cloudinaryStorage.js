@@ -8,7 +8,7 @@ const storage = new CloudinaryStorage({
     params: {
         folder: 'user-profile-pics',
         allowed_formats: ['jpg', 'png', 'jpeg'],
-        // public_id: (req, file) => `${req.params.id}-avatar`,
+        // public_id: (req, file) => `user_${req.params.id}`
     }
 });
 
