@@ -1,6 +1,20 @@
 @font-face {
-    font-family: "Helvetica Neue";
-    src: url("../fonts/HelveticaNeue.ttc")
-    format("truetype");
+    font-family: "HelveticaNeue-Light";
+    src: url("/fonts/helveticaneue-light.otf")
+    format("opentype");
+    font-weight: normal;
+}
+
+@font-face {
+    font-family: "HelveticaNeue-BlackCond";
+    src: url("/fonts/helveticaneue-blackcond.otf")
+    format("opentype");
+    font-weight: normal;
+}
+
+@font-face {
+    font-family: "HelveticaNeue-Extended";
+    src: url("/fonts/helveticaneue-extended.otf")
+    format("opentype");
     font-weight: normal;
 }
