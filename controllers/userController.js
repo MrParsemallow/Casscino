@@ -1,7 +1,7 @@
 const userModel = require('../models/userModels');
-const multer = require('multer');
-const storage = require('../services/cloudinaryStorage');
-const upload = multer({ storage });
+const cloudinary = require('../services/cloudinary');
+const userController = require("./userController");
+const upload = require("../services/multer");
 
 
 
@@ -39,7 +39,7 @@ function editUserForm(req, res, next) {
 
 function editUser(req, res, next) {
     const { username, firstname, lastname, email, date_of_birth, country } = req.body;
-    userModel.editUser(req.params.id, username, email, date_of_birth, country, firstname, lastname)
+    userModel.editUser(req.params.id, username, firstname, lastname, email, date_of_birth, country)
         .then(() => res.redirect('/user/' + req.params.id))  // Redirect to updated profile
         .catch(err => {
             console.error("Error updating user:", err);
@@ -47,19 +47,47 @@ function editUser(req, res, next) {
         });
 }
 
-const path = require('path');
-async function uploadProfilePicture(req, res) {
+
+async function uploadImage (req, res) {
     try {
-        const imageUrl = req.file.path; // from Cloudinary
+        // Check if a file was uploaded by Multer with CloudinaryStorage
+        if (!req.file) {
+            console.log("No file uploaded.");
+            return res.status(400).redirect('/user/' + req.params.id + '?error=No file selected');
+        }
+
+        // The file is already uploaded to Cloudinary by the storage engine.
+        // The URL is typically in req.file.path or req.file.secure_url
+        // Log req.file to be sure of the property name from @fluidjs/multer-cloudinary
+        console.log("Uploaded file details:", req.file);
+
+        const imageUrl = req.file.path; // Or req.file.secure_url depending on the storage engine's output
         const userId = req.params.id;
 
+
+
+        if (!imageUrl) {
+            console.error("Cloudinary URL not found in req.file");
+            return res.status(500).send('Upload succeeded but failed to get URL.');
+        }
+
+        // Save the Cloudinary URL to the user's record in the database
         await userModel.saveProfilePicture(userId, imageUrl);
-        res.redirect(`/user/${userId}`);
+
+        console.log(`Profile picture updated for user ${userId}`);
+
+        // Redirect back to the user's profile page
+        res.redirect('/user/' + userId);
+
+
     } catch (err) {
-        console.error(err);
-        res.status(500).send('Upload failed');
+        console.error("Error uploading profile picture or saving to DB:", err);
+        // Redirect back with a generic error message, or render an error page
+        res.status(500).redirect('/user/' + req.params.id + '?error=Upload failed');
+        // Or: res.status(500).send('Server error during image upload.');
     }
 }
+
 
 
 module.exports ={
@@ -67,7 +95,5 @@ module.exports ={
     registerUser,
     editUser,
     editUserForm,
-    uploadProfilePicture,
-    upload
-
+    uploadImage
 };
