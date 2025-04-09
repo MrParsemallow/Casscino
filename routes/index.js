@@ -10,7 +10,9 @@ router.get('/', (req, res) => {
    res.render ('index', { title:'Express'});
 })
 
-
+router.get('/chat', (req, res) => {
+    res.render('user/chat')
+})
 router.route('/login')
     .get((req, res, next) => {
         res.render('shared/login', { error: req.query.error === 'true' });

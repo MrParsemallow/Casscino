@@ -3,6 +3,7 @@ const app = express();
 const port = 3000;
 const cors = require('cors');
 require('dotenv').config();
+const ws = require('./services/websocket')
 
 app.use(cors());
 
