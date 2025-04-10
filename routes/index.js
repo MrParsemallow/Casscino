@@ -13,6 +13,11 @@ router.get('/', (req, res) => {
 router.get('/chat', (req, res) => {
     res.render('user/chat')
 })
+
+router.get('/blackjack', (req, res) => {
+    res.render('games/blackjack')
+})
+
 router.route('/login')
     .get((req, res, next) => {
         res.render('shared/login', { error: req.query.error === 'true' });
