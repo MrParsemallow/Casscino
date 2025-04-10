@@ -4,57 +4,44 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Blackjack - Retro</title>
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="/style/blackjack.css" />
     <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 </head>
 <body>
-<div class="retro-container">
-    <div class="retro-header">
-        <div class="monitor">
-            <p>-HEAD-<br>OFFICE</p>
-        </div>
-    </div>
 
-    <div class="chips">
-        <span class="label">BALANCE:</span> <span id="balance">1000</span>
-        <input id="bet-amount" type="number" min="10" step="10" value="100" />
-        <button onclick="placeBet()">Place Bet</button>
+<div class="retro-container">
+    <div id="status" class="status">Place your bet!</div>
+
+    <div class="dealer-section">
+        <div id="dealer-hand" class="hand"></div>
+        <div class="label dealer-label">DEALER (<span id="dealer-score">0</span>)</div>
     </div>
 
     <div class="board">
         <div class="player-section">
             <div class="avatar">
-                <img src="assets/avatar-you.png" alt="Your Avatar">
-                <div class="label">YOU</div>
-            </div>
+                <img src="/assets/avatar-you.png" alt="Your Avatar">
+                <div class="label">YOU (<span id="player-score">0</span>)</div> </div>
             <div id="player-hand" class="hand"></div>
         </div>
 
-        <div class="dealer-section">
-            <div id="dealer-hand" class="hand"></div>
-            <div class="computer">
-                <button id="hit-btn">HIT</button>
-                <button id="stand-btn">STAND</button>
-                <button id="double-btn">DOUBLE</button>
-            </div>
-        </div>
+    </div>
 
-        <div class="opponent-section">
-            <div class="avatar">
-                <img src="assets/avatar-opponent.png" alt="Opponent Avatar">
-                <div class="label">PSYCHOLOGIST</div>
-            </div>
-            <div id="opponent-hand" class="hand"></div>
-        </div>
+    <div class="computer">
+        <button id="hit-btn" disabled>HIT</button> <button id="stand-btn" disabled>STAND</button> <button id="double-btn" disabled>DOUBLE</button>
     </div>
 
     <div class="controls">
-        <button id="restart-btn" onclick="placeBet()">RESTART</button>
+        <button id="restart-btn">NEW ROUND</button>
     </div>
 
-    <div id="status" class="status"></div>
-</div>
+    <div class="chips">
+        <span class="label">BALANCE:</span> <span id="balance">1000</span>
+        <input id="bet-amount" type="number" min="10" step="10" value="100" />
+        <button id="place-bet-btn">Place Bet</button> </div>
 
-<script src="script.js"></script>
+ </div>
+
+<script src="/scripts/blackjack.js"></script>
 </body>
 </html>
