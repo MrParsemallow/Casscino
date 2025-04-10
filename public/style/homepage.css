@@ -138,14 +138,17 @@ p{
     flex-direction: row;
     margin: 5%;
 }
-/*.PPS01{*/
-/*    width: 30%;*/
-/*}*/
+.PPS01{
+    /*Optimal Ratio: 0.6887:1 = */
+    width: 180px;
+    height: 261px;
+}
 
 .light {
     font-family: "Helvetica Neue";
     font-size: 16px;
     font-weight: lighter;
+    margin: 0;
 }
 
 #carousel{
