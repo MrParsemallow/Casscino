@@ -10,6 +10,13 @@ router.get('/', (req, res) => {
    res.render ('index', { title:'Express'});
 })
 
+router.get('/chat', (req, res) => {
+    res.render('user/chat')
+})
+
+router.get('/blackjack', (req, res) => {
+    res.render('games/blackjack')
+})
 
 router.route('/login')
     .get((req, res, next) => {

@@ -1,7 +1,4 @@
 const userModel = require('../models/userModels');
-const cloudinary = require('../services/cloudinary');
-const userController = require("./userController");
-const upload = require("../services/multer");
 
 
 function getUser(req, res, next) {
