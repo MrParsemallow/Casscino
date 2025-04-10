@@ -128,6 +128,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function setStatus(message) {
         statusDiv.textContent = message;
+
     }
 
     function updateButtonStates(canBet, canPlay) {
@@ -190,7 +191,7 @@ document.addEventListener('DOMContentLoaded', () => {
             setStatus(message + " You're low on funds!");
             // Optionally disable betting if truly out
             if (balance <= 0) {
-                setStatus(message + " Game Over! You're out of money.");
+                setStatus(message + " Game Over! You're out of money.",);
                 updateButtonStates(false, false); // Disable everything
             }
         }

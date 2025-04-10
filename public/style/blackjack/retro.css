@@ -1,0 +1,439 @@
+/* style/blackjack/retro.css */
+
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+:root {
+    --retro-bg: #0a0f0a; /* Very dark green/black background */
+    --retro-fg: #00ffcc; /* Neon-ish green foreground/text */
+    --retro-accent: #ffaa00; /* Amber/Orange accent */
+    --retro-red: #ff4444; /* Retro red for suits/buttons */
+    --retro-border: #335533; /* Darker green border */
+    --retro-shadow: #000;
+    --card-bg: #f0f0f0; /* Slightly off-white for cards */
+    --card-border: #222; /* Dark border for cards */
+}
+
+body {
+    font-family: 'Press Start 2P', cursive;
+    background: url(https://public-files.gumroad.com/6l5nr9v5q90dq7pt7pm7yj71d7tu) no-repeat center center fixed;
+    background-size: cover;
+    color: var(--retro-fg); /* Default text color */
+    margin: 0;
+    padding: 20px; /* Add padding around the body */
+    text-align: center;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative; /* Needed for pseudo-element */
+    overflow: hidden; /* Hide scanlines overflow */
+}
+
+/* --- CRT Scanlines Effect --- */
+body::before {
+    content: " ";
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    z-index: 2; /* Make sure it's above background but below content */
+    background-size: 100% 4px, 6px 100%; /* Adjust scanline thickness and color band width */
+    pointer-events: none; /* Make sure it doesn't interfere with clicks */
+    /* Optional: Add subtle animation */
+    /* animation: scanlineAnim 15s linear infinite; */
+}
+/* === SCANLINE EFFECT === */
+.scanlines {
+    pointer-events: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: linear-gradient(rgba(0,0,0,1) 50%, transparent 50%);
+    background-size: 100% 5px;
+    z-index: 9999;
+    mix-blend-mode: overlay;
+    opacity: 0.15;
+}
+
+/* Optional Scanline Animation */
+@keyframes scanlineAnim {
+    0% { background-position: 0 0; }
+    100% { background-position: 0 100%; }
+}
+
+
+.container {
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    background: rgba(10, 10, 10, 0.8); /* Darker, slightly green transparent background */
+    border-radius: 10px; /* Slightly less round */
+    border: 3px solid #ff00ff;
+    box-shadow: 0 0 20px #00ffff, inset 0 0 15px #ff00ff; /* Outer glow + inner shadow */
+    max-width: 95%;
+    width: 850px;
+    z-index: 3; /* Ensure container is above scanlines */
+    position: relative; /* Needed for potential inner effects */
+    /* Optional: Subtle screen curvature */
+    /* transform: perspective(1000px) rotateX(1deg); */
+}
+
+/* --- Typography & General Elements --- */
+h1 {
+    color: var(--retro-fg);
+    text-shadow: 0 0 5px var(--retro-fg), 0 0 10px var(--retro-fg); /* Glowing title */
+    margin-bottom: 15px;
+    font-size: 1.8em; /* Adjust size as needed */
+    animation: flicker 5s infinite alternate;
+}
+
+h2 {
+    color: var(--retro-accent); /* Use accent color for section headers */
+    font-size: 1.1em;
+    margin-bottom: 8px;
+    text-shadow: 1px 1px 0 var(--retro-shadow);
+}
+
+.balance {
+    font-size: 1em;
+    color: var(--retro-fg);
+    text-shadow: 1px 1px 0 var(--retro-shadow);
+}
+
+/* --- Game Area & Hands --- */
+.game-area {
+    display: grid;
+    grid-template-areas:
+        "dealer"
+        "player"
+        "status"; /* Define grid areas for clarity */
+    gap: 20px;
+    width: 100%;
+}
+
+.dealer-section { grid-area: dealer; }
+.player-section { grid-area: player; }
+#status { grid-area: status; } /* Assign status to its grid area */
+
+.player-section,
+.dealer-section {
+    background-color: rgba(0, 40, 20, 0.6); /* Dark green felt look */
+    padding: 15px;
+    border-radius: 5px;
+    border: 2px solid var(--retro-border);
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.4); /* Inner shadow for depth */
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Center content */
+}
+
+.hand {
+    display: flex;
+    flex-wrap: wrap; /* Allow cards to wrap */
+    gap: 8px; /* Slightly more gap */
+    justify-content: center;
+    align-items: center;
+    min-height: 105px; /* Ensure space for cards */
+    width: 100%;
+    padding: 10px 5px;
+    border-radius: 4px;
+    /* Removed background/border - now on section */
+}
+
+/* --- Card Styling --- */
+.card {
+    width: 70px; /* Keep size from base CSS */
+    height: 100px;
+    border-radius: 4px; /* Slightly less round */
+    font-size: 1.5em; /* Base font size from general CSS */
+    font-weight: normal; /* Use font's default weight */
+    box-shadow: 2px 2px 3px rgba(0, 0, 0, 0.6); /* Darker shadow */
+    border: 2px solid var(--card-border); /* Thicker border */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px;
+    background-color: var(--card-bg);
+    color: var(--card-border); /* Default black/dark text */
+    font-family: 'Press Start 2P', cursive; /* Ensure pixel font */
+    image-rendering: pixelated; /* Helps if using img for suits/ranks */
+    position: relative; /* For potential future pseudo-elements */
+}
+
+.card .rank {
+    font-size: 1.1em; /* Adjust for pixel font */
+    line-height: 1;
+    align-self: flex-start; /* Position top-left */
+    margin: 0; /* Reset margin */
+    padding-left: 3px;
+}
+
+.card .suit {
+    font-size: 1.8em; /* Adjust suit size */
+    line-height: 1;
+    /* Center suit */
+}
+
+.card.red {
+    color: var(--retro-red); /* Use retro red color */
+}
+
+.card.hidden {
+    background-color: #333; /* Fallback color */
+    /* IMPORTANT: Make sure this path is correct relative to your CSS file */
+    /* If retro.css is in /style/blackjack/, and assets are in /assets/, use ../../assets/ */
+    /*background-image: url('/assets/cards/BACK.png'); !* Use the path from general CSS for consistency *!*/
+    background-size: cover;
+    background-position: center;
+    border-color: #555;
+    color: transparent; /* Hide text/numbers */
+}
+/* Remove content from hidden card pseudo elements if they exist */
+.card.hidden .rank, .card.hidden .suit {
+    display: none;
+}
+
+
+/* --- Controls, Betting, Actions --- */
+.controls {
+    display: flex;
+    flex-wrap: wrap; /* Allow wrapping on smaller screens */
+    justify-content: space-around;
+    align-items: center;
+    gap: 15px; /* Add gap between control groups */
+    margin-top: 15px; /* Add space above controls */
+    padding: 15px;
+    background-color: rgba(10, 20, 10, 0.6); /* Match section background */
+    border-radius: 5px;
+    border: 2px solid var(--retro-border);
+}
+
+.betting, .actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap; /* Allow buttons to wrap */
+    justify-content: center;
+}
+
+.betting label {
+    font-size: 0.9em;
+    color: var(--retro-accent);
+}
+
+.betting input[type="number"] {
+    font-family: 'Press Start 2P', cursive;
+    width: 70px;
+    padding: 8px;
+    font-size: 0.9em;
+    border: 2px solid var(--retro-border);
+    background: #111;
+    color: var(--retro-fg);
+    text-align: center;
+    border-radius: 3px;
+    box-shadow: inset 1px 1px 3px rgba(0,0,0,0.5);
+}
+/* Remove spinner arrows */
+.betting input[type=number]::-webkit-inner-spin-button,
+.betting input[type=number]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+.betting input[type=number] {
+    -moz-appearance: textfield;
+}
+
+/* --- Button Styling --- */
+.betting button,
+.actions button {
+    font-family: 'Press Start 2P', cursive;
+    padding: 10px 15px;
+    font-size: 0.8em; /* Slightly smaller text */
+    margin: 0; /* Remove margin from general CSS */
+    border: none;
+    cursor: pointer;
+    background-color: #444; /* Dark grey */
+    color: white;
+    border: 2px solid #666; /* Lighter grey border */
+    box-shadow: 2px 2px 0 #000; /* Chunky shadow */
+    text-transform: uppercase;
+    transition: background-color 0.15s ease, box-shadow 0.15s ease, color 0.15s ease, transform 0.1s ease;
+    border-radius: 3px;
+    min-width: 80px;
+    text-align: center;
+}
+
+.betting button:hover:not(:disabled),
+.actions button:hover:not(:disabled) {
+    background-color: var(--retro-fg); /* Use foreground green on hover */
+    color: black;
+    box-shadow: 0 0 8px var(--retro-fg); /* Glow effect */
+    border-color: var(--retro-fg);
+    transform: translateY(-1px); /* Slight lift */
+}
+
+.betting button:active:not(:disabled),
+.actions button:active:not(:disabled) {
+    transform: translateY(1px); /* Press down */
+    box-shadow: 1px 1px 0 #000;
+}
+
+.betting button:disabled,
+.actions button:disabled {
+    background-color: #2a2a2a; /* Darker disabled state */
+    color: #555;
+    cursor: not-allowed;
+    box-shadow: 1px 1px 0 #000; /* Keep some shadow */
+    border-color: #444;
+}
+
+/* Specific button overrides if needed */
+#place-bet-btn {
+    background-color: #006400; /* Dark Green */
+    border-color: #008000;
+}
+#place-bet-btn:hover:not(:disabled) {
+    background-color: #32CD32; /* Lime Green */
+    border-color: #32CD32;
+    box-shadow: 0 0 8px #32CD32;
+}
+
+#restart-btn {
+    background-color: #900;
+    border-color: #c00;
+}
+#restart-btn:hover:not(:disabled) {
+    background-color: #ff4d4d;
+    border-color: #ff4d4d;
+    box-shadow: 0 0 8px #ff4d4d;
+}
+
+
+/* --- Status Message --- */
+#status { /* Select using ID */
+    font-size: 1em; /* Slightly larger status */
+    margin-top: 0; /* Remove default margin if any, rely on grid gap */
+    background: rgba(0, 0, 0, 0.8);
+    padding: 12px 20px;
+    border-radius: 5px;
+    min-height: 20px;
+    color: var(--retro-fg); /* Match monitor color */
+    border: 2px solid var(--retro-border);
+    box-shadow: inset 0 0 8px rgba(0,0,0,0.5), 0 0 8px rgba(0, 255, 170, 0.3); /* Inner shadow + subtle outer glow */
+    text-align: center;
+    text-shadow: 1px 1px 0 var(--retro-shadow);
+}
+
+/* --- Avatar --- */
+.avatar-container {
+    margin-bottom: 10px; /* Space below avatar */
+    width: 100%;
+    display: flex;
+    justify-content: start;
+}
+.avatar {
+    width: 64px; /* Keep size power of 2 if possible for pixel look */
+    height: 64px;
+    image-rendering: pixelated;
+    border: 3px solid var(--retro-border); /* Theme border */
+    border-radius: 5px;
+    background-color: #222; /* Dark background */
+    box-shadow: 2px 2px 3px rgba(0, 0, 0, 0.6);
+}
+
+
+
+/* === STATUS TEXT === */
+.status-message {
+    background: rgba(0, 0, 0, 0.7);
+    color: #00ffcc;
+    font-size: 14px;
+    padding: 10px 20px;
+    border-radius: 6px;
+    border: 2px solid #003f4f;
+    box-shadow: 0 0 8px rgba(0, 255, 204, 0.3);
+    margin-top: 10px;
+}
+
+/* === ANIMATIONS === */
+@keyframes flicker {
+    0% { opacity: 1; text-shadow: 0 0 5px #00ffcc; }
+    50% { opacity: 0.85; text-shadow: 0 0 10px #00ffff; }
+    100% { opacity: 1; text-shadow: 0 0 5px #00ffcc; }
+}
+
+
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 700px) {
+    body {
+        padding: 10px; /* Less padding on small screens */
+    }
+    .container {
+        padding: 15px;
+        gap: 15px;
+        width: 98%;
+    }
+    h1 { font-size: 1.5em; }
+    h2 { font-size: 1em; }
+
+    .game-area {
+        /* Stack sections vertically */
+        grid-template-areas:
+            "dealer"
+            "player"
+            "status"; /* Explicitly keep this order */
+        gap: 15px;
+    }
+    /* No need to reorder dealer, grid handles layout */
+
+    .card {
+        width: 55px;  /* Slightly smaller cards */
+        height: 80px;
+        border-width: 1px;
+    }
+    .card .rank { font-size: 0.9em; padding-left: 2px;}
+    .card .suit { font-size: 1.5em; }
+    .hand { min-height: 90px; gap: 5px; }
+
+    .controls {
+        padding: 10px;
+        gap: 10px;
+    }
+    .betting, .actions {
+        gap: 8px;
+        justify-content: center; /* Ensure buttons center when wrapping */
+        width: 100%; /* Take full width to allow centering */
+    }
+
+    .betting button,
+    .actions button {
+        font-size: 0.7em;
+        padding: 8px 10px;
+        min-width: 70px;
+    }
+
+    .betting input[type="number"] {
+        width: 60px;
+        font-size: 0.8em;
+        padding: 6px;
+    }
+
+    #status {
+        font-size: 0.9em;
+        padding: 10px 15px;
+    }
+
+    .avatar {
+        width: 50px;
+        height: 50px;
+    }
+}
