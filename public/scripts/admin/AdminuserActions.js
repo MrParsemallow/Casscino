@@ -1,3 +1,17 @@
+// JavaScript login handler
+fetch('/api/admin', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ username, password })
+})
+    .then(res => res.json())
+    .then(data => {
+        localStorage.setItem('jwt', data.token);
+        window.location.href = data.redirectUrl;
+    });
+
+
+
 document.addEventListener('DOMContentLoaded', function () {
     const deleteButtons = document.querySelectorAll('.delete-form button');
 
@@ -22,3 +36,4 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 });
+
