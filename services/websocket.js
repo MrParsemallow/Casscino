@@ -1,5 +1,6 @@
 const WebSocket = require('ws')
 
+// Establish websocket server, tell on which port this server will run
 const wss = new WebSocket.Server({ port: 8080 })
 
 wss.on('connection', ws => {
