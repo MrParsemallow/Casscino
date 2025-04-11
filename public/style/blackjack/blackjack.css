@@ -1,0 +1,198 @@
+/* public/stylesheets/blackjack.css */
+
+body {
+    font-family: sans-serif;
+    background-color: #f0f0f0;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.container {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    width: 80%;
+    max-width: 960px;
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.controls {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 15px;
+    background-color: #eee;
+    border-radius: 5px;
+}
+
+.balance {
+    font-size: 1.1em;
+    color: #555;
+}
+
+.betting label {
+    margin-right: 10px;
+    font-weight: bold;
+}
+
+.betting input[type="number"] {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    width: 80px;
+}
+
+.betting button,
+.actions button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px;
+    background-color: #5cb85c;
+    color: white;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.3s ease;
+    margin: 0 5px;
+}
+
+.betting button:hover,
+.actions button:hover {
+    background-color: #4cae4c;
+}
+
+.actions button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+.game-area {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+.player-section,
+.dealer-section {
+    background-color: #f9f9f9;
+    padding: 15px;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+}
+
+.player-section h2,
+.dealer-section h2 {
+    margin-top: 0;
+    color: #cdcdcd;
+    margin-bottom: 10px;
+}
+
+.hand {
+    display: flex;
+    gap: 10px;
+}
+
+.card {
+    border: 1px solid #000;
+    border-radius: 5px;
+    padding: 10px;
+    width: 70px;
+    height: 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.5em;
+    background-color: #fff;
+    box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+    animation: popIn 0.4s ease-out;
+}
+
+.rank {
+    font-size: 1.2em;
+    align-self: flex-start;
+    margin-bottom: auto;
+}
+
+.suit {
+    font-size: 2em;
+}
+
+.card.red {
+    color: red;
+}
+
+.card.hidden {
+    background-color: #333;
+    color: #333; /* Hide text */
+    /*background-image: url('/assets/cards/BACK.png'); !* Optional: Add a card back image *!*/
+    background-size: cover;
+    border-color: #555;
+}
+
+.status-message {
+    text-align: center;
+    margin-top: 20px;
+    padding: 15px;
+    background-color: #e6f7e6;
+    border: 1px solid #d3e9d3;
+    border-radius: 5px;
+    color: #38761d;
+    font-weight: bold;
+}
+/* --- Avatar --- */
+.avatar-container {
+    margin-bottom: 10px; /* Space below avatar */
+    width: 100%;
+    display: flex;
+    justify-content: start;
+}
+.avatar {
+    width: 64px; /* Keep size power of 2 if possible for pixel look */
+    height: 64px;
+    image-rendering: pixelated;
+
+    border-radius: 5px;
+    background-color: #222; /* Dark background */
+    box-shadow: 2px 2px 3px rgba(0, 0, 0, 0.6);
+    object-fit: cover;
+}
+.player-header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    margin-bottom: 10px;
+
+}
+
+.player-header h2 {
+    margin: 0 auto;
+    position: absolute;
+    left: 0;
+    right: 0;
+    text-align: center;
+}
+
+.avatar-container {
+    position: relative;
+    z-index: 1;
+}
+
+/* === ANIMATIONS === */
+
+
+@keyframes popIn {
+    0% { transform: scale(0.8) rotate(-5deg); opacity: 0; }
+    100% { transform: scale(1) rotate(0); opacity: 1; }
+}
