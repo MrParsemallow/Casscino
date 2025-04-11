@@ -22,7 +22,6 @@ body {
 .navbar{
     z-index: 1;
     width: 100%;
-    max-height: 7%;
     position: fixed;
     background-color: #7F1919;
 }
@@ -46,8 +45,8 @@ body {
     background-color: #551018;
 }
 .user-profile {
-    width: 131px;
-    height: 51px;
+    /*width: 131px;*/
+    /*height: 51px;*/
     border-radius: 15px;
     cursor: pointer;
     transition: 0.3s ease;
@@ -62,6 +61,7 @@ body {
 
 }
 .container a{
+    height: 7vh;
     text-decoration: none;
 
 }
@@ -74,8 +74,8 @@ body {
 }
 
 .user-profile-inner {
-    width: 127px;
-    height: 47px;
+    /*width: 127px;*/
+    /*height: 47px;*/
     border-radius: 13px;
     background-color: #551018;
     display: flex;
@@ -93,7 +93,7 @@ body {
 }
 
 .icon{
-    width: 4%;
+    width: 5%;
 }
 
 
@@ -126,7 +126,7 @@ p{
     color: whitesmoke;
     align-self: center;
     /*flex-direction: column;*/
-    font-size: 24px;
+    font-size: 2vw;
     margin-top: 5%;
     margin-left: 15%;
     margin-right: 15%;
