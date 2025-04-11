@@ -1,6 +1,9 @@
 const express = require ('express');
 const router = express.Router();
+// const { upload, ...userController } = require('../controllers/userController');
+// const userModel = require("../models/userModels");
 const userController = require('../controllers/userController');
+const upload = require('../services/multer');
 
 const authenticationService = require('../services/authentication.js')
 
@@ -13,7 +16,10 @@ router.get('/edit-user/:id',userController.editUser);
 router.get('/edit-profile/:id', userController.editUserForm);
 
 router.post('/edit-profile/:id', userController.editUser);
-router.post('/:id/picture', userController.uploadProfilePicture);
+
+
+router.post("/:id/upload", upload.single("image"), userController.uploadImage);
+
 
 
 module.exports = router;

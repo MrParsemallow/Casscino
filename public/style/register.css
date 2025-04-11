@@ -1,8 +1,41 @@
 /* Style for the "Back to Login" link */
+body {
+    background: linear-gradient(135deg, #141e30, #243b55);
+}
+
+.card {
+    border: none;
+}
+
+input.form-control:focus {
+    box-shadow: 0 0 0 0.2rem rgba(25, 135, 84, 0.25);
+    border-color: #198754;
+}
 .back-to-login {
-    color: #aaa; /* Slightly darker than the default light color */
+    color: #6c757d;
+    text-decoration: none;
+    position: relative;
+    display: inline-flex;          /* 👈 make it align with inline content */
+    align-items: center;           /* 👈 vertical centering */
+    gap: 8px;                      /* 👈 optional spacing between arrow and text */
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+.back-to-login::before {
+    content: '←';
+    font-size: 1.5rem;             /* 👈 arrow size */
+    font-weight: bold;
+    color: #198754;
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: transform 0.3s ease, opacity 0.3s ease;
 }
 
 .back-to-login:hover {
-    color: black; /* White on hover for better visibility */
+    color: #198754;
+}
+
+.back-to-login:hover::before {
+    opacity: 1;
+    transform: translateX(0);     /* 👈 slide in */
 }

@@ -15,6 +15,17 @@
 </head>
 <body>
 
+<nav class="navbar navbar-dark bg-dark px-4 mb-4 rounded shadow">
+    <div class="container-fluid">
+        <span class="navbar-brand mb-0 h1">Admin Dashboard</span>
+        <form action="/logout"  class="d-flex">
+            <button class="btn btn-outline-danger" type="submit">
+                <i class="bi bi-box-arrow-right"></i> Logout
+            </button>
+        </form>
+    </div>
+</nav>
+
 <div class="container mt-5">
     <h2 class="text-center mb-4">User Overview</h2>
 
@@ -70,9 +81,12 @@
                 </td>
                 <td>€<%= user.balance %></td>
                 <td>
-                    <a href="/admin/edit-user/<%= user.id %>" class="btn btn-warning btn-sm"><i class="bi bi-pencil"></i> Change</a>
-                    <form action="/admin/delete-user/<%= user.id %>" method="POST" class="d-inline">
-                        <button class="btn btn-danger btn-sm"><i class="bi bi-trash"></i> Delete</button>
+                    <a href="/admin/edit-user/<%= user.id %>" class="btn btn-warning btn-sm"><i
+                                class="bi bi-pencil"></i> Change</a>
+                    <form id="delete-form-<%= user.id %>" action="/admin/delete-user/<%= user.id %>" method="POST" class="d-inline delete-form">
+                        <button type="button" class="btn btn-danger btn-sm" data-user-id="<%= user.id %>">
+                            <i class="bi bi-trash"></i> Delete
+                        </button>
                     </form>
                 </td>
             </tr>
@@ -80,6 +94,8 @@
         </tbody>
     </table>
 </div>
-
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<!-- <script src="/scripts/authTokenHandler.js"></script>-->
+<script src="/scripts/admin/AdminuserActions.js"></script>
 </body>
 </html>
