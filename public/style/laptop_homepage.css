@@ -5,6 +5,7 @@
     padding: 0;
     box-sizing: border-box;
 }
+
 body {
     width: 100%;
     display: flex;
@@ -14,20 +15,34 @@ body {
     align-items: center;
     text-align: center;
 }
-.content{
+
+#background-container {
+    position: relative;
+    background-attachment: fixed;
+    width: 100%;
+    height: 100%;
+    background-color: #7F1919;
+    background-image: url('../assets/SuitPattern.png');
+    background-repeat: repeat-y;
+    background-size: cover;
+    background-position: center;
+}
+
+.content {
     display: flex;
     flex-direction: column;
 }
+
 /*.container{*/
 /*}*/
-.btn{
+.btn {
     background-color: goldenrod;
     width: 16vw;
     height: 3vw;
     font-size: 1.5vw;
 }
 
-.btn:hover{
+.btn:hover {
     background-color: darkgoldenrod;
 }
 
@@ -35,7 +50,7 @@ body {
     z-index: 1;
     width: 100%;
     height: 7vw;
-    position:fixed ;
+    position: fixed;
     max-height: 7%;
     display: flex;
     background-color: #7F1919;
@@ -63,16 +78,16 @@ body {
     align-self: start;
 }
 
-.navbar-brand:hover{
-   color: whitesmoke;
+.navbar-brand:hover {
+    color: whitesmoke;
 }
 
-#interactive{
+#interactive {
     width: 18vw;
     display: flex;
     justify-content: space-between;
     align-content: space-between;
-    margin-right:3vw;
+    margin-right: 3vw;
 }
 
 .user-profile {
@@ -88,7 +103,7 @@ body {
     justify-content: center;
 }
 
-.user-profile p{
+.user-profile p {
     margin: 0;
 }
 
@@ -111,46 +126,38 @@ body {
     color: #fff;
     font-weight: 600;
 }
+
 .user-profile-inner svg {
     width: 1vw;
     fill: #fff;
 }
+
 .user-profile-inner p {
     font-size: 1vw;
     fill: #fff;
 }
 
-#SignUp{
+#SignUp {
     background-color: goldenrod;
 }
-#Button{
+
+#Button {
     text-decoration: none;
 }
-#nav02{
+
+#nav02 {
     z-index: 1;
     width: 100%;
     height: 4vw;
     max-height: 4vw;
     position: fixed;
-    top:7%;
+    top: 7%;
     display: flex;
     justify-content: space-around;
     background-color: #551018;
 }
 
-#background-container{
-    position: relative;
-    background-attachment: fixed;
-    width: 100%;
-    height: 100%;
-    background-color: #7F1919;
-    background-image: url('../assets/SuitPattern.png');
-    background-repeat: repeat-y;
-    background-size: cover;
-    background-position: center;
-}
-
-.signUpBonus{
+.signUpBonus {
     width: 85%;
     flex-shrink: 0;
     position: sticky;
@@ -160,11 +167,11 @@ body {
     box-shadow: 0px 4px 32.8px 40px rgba(0, 0, 0, 0.21);
 }
 
-p{
+p {
     align-self: center;
 }
 
-#textBox{
+#textBox {
     font-family: "HelveticaNeue-Extended";
     color: whitesmoke;
     align-self: center;
@@ -176,18 +183,19 @@ p{
     margin-bottom: 5%;
 }
 
-#PP{
+#PP {
     display: flex;
     justify-content: space-evenly;
     flex-direction: row;
     margin: 5%;
 }
 
-.PPS01{
+.PPS01 {
     /*Optimal Ratio: 0.6887:1 = */
     width: 350px;
     height: 510px;
 }
+
 .light {
     font-family: "Helvetica Neue";
     font-size: 1vw;
@@ -195,22 +203,26 @@ p{
     margin: 0;
 }
 
-#carousel{
+#carousel {
     display: flex;
     justify-content: center;
 }
+
 .card {
     display: flex;
     transition: 0.4s ease-out;
     left: 0px;
 }
+
 .card:not(:first-child) {
     margin-left: -50px;
 }
+
 .card:hover {
     transform: translateY(-20px);
     transition: 0.4s ease-out;
 }
+
 .card:hover ~ .card {
     left: 50px;
     transition: 0.4s ease-out;
@@ -225,9 +237,10 @@ p{
     font-size: 2vw;
     text-align: left;
 }
+
 /*#carouselTxt{*/
 /*}*/
-footer{
+footer {
     background-color: #7F1919;
     color: whitesmoke;
     width: 100%;
@@ -241,15 +254,15 @@ footer{
     Media queries for desktop
    ========================================================================== */
 
-@media screen and (max-width: 2522px){
-    #textBox{
+@media screen and (max-width: 2522px) {
+    #textBox {
         font-size: 2vw;
         margin-left: 15%;
         margin-right: 15%;
         margin-bottom: 5%;
     }
 
-    .btn{
+    .btn {
         background-color: goldenrod;
         width: 18vw;
         height: 5vw;
@@ -259,12 +272,13 @@ footer{
     }
 
 
-    .PPS01{
+    .PPS01 {
         /*Optimal Ratio: 0.6887:1 = */
         width: 331px;
         height: 480px;
     }
-    .gameTypeTxt{
+
+    .gameTypeTxt {
         margin-left: 15%;
         margin-top: 5%;
         font-size: 2vw;
@@ -273,30 +287,33 @@ footer{
 
 }
 
-@media screen and (max-width: 2050px){
-    #nav02{
+@media screen and (max-width: 2050px) {
+    #nav02 {
         z-index: 1;
         width: 100%;
         height: 5vw;
         max-height: 5vw;
         position: fixed;
-        top:6%;
+        top: 6%;
         display: flex;
         justify-content: space-around;
         background-color: #551018;
     }
-    #textBox{
+
+    #textBox {
         font-size: 2.2vw;
         margin-left: 15%;
         margin-right: 15%;
         margin-bottom: 5%;
     }
-    .PPS01{
+
+    .PPS01 {
         /*Optimal Ratio: 0.6887:1 = */
         width: 309px;
         height: 450px;
     }
-    .gameTypeTxt{
+
+    .gameTypeTxt {
         margin-left: 10%;
         font-size: 2.2vw;
         text-align: left;
@@ -304,22 +321,29 @@ footer{
 
 }
 
-@media screen and (max-width: 1565px){
-    #textBox{
+@media screen and (max-width: 1565px) {
+    #textBox {
         font-size: 3vw;
         margin-top: 5%;
         margin-right: 15%;
         margin-bottom: 5%;
     }
+
     .PPS01 {
         /*Optimal Ratio: 0.6887:1 = */
         width: 296px;
         height: 430px;
     }
-    .gameTypeTxt{
+
+    .gameTypeTxt {
         margin-left: 15%;
         margin-top: 5%;
         font-size: 2.6vw;
         text-align: left;
     }
 }
+
+
+
+
+
