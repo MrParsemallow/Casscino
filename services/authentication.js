@@ -16,7 +16,7 @@ async function authenticateAdmin({username, password}, admins, res){
         if (admin && await checkPassword(password, admin.password)){
             const accessToken = jwt.sign({id: admin.id, name: admin.name, role:"admin" }, ACCESS_TOKEN_SECRET_ADMIN, {expiresIn: '7d'})
             console.log(accessToken);
-            res.json({token: accessToken, redirectUrl: `/admin`, role: "admin"
+            res.json({token: accessToken, redirectUrl: `/admin`
             });
         }
         else{
@@ -34,7 +34,7 @@ async function authenticateUser({username, password}, users, res){
         // Generate an access token
         const accessToken = jwt.sign({id: user.id, name: user.name, role: "user" }, ACCESS_TOKEN_SECRET, {expiresIn: '7d'})
         console.log(" user pw checked");
-        res.json({token: accessToken, redirectUrl: `/user/${user.id}`, role: "user"
+        res.json({token: accessToken, redirectUrl: `/user/${user.id}`
         });
 
     }

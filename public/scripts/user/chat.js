@@ -1,4 +1,4 @@
-const ws = new WebSocket('ws://localhost:8080');
+const ws = new WebSocket('ws:192.168.7.174:8080');
 ws.onopen = function () {
     console.log('websocket is connected ...')
     ws.send('connected')
