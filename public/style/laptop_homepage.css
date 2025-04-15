@@ -6,6 +6,9 @@
     box-sizing: border-box;
 }
 
+a{
+    text-decoration: none;
+}
 body {
     width: 100%;
     display: flex;
@@ -73,7 +76,7 @@ body {
 .navbar-brand {
     margin-left: 3vw;
     font-size: 2vw;
-    font-family: HelveticaNeue-Extended;
+    font-family: HelveticaNeue-BoldExt;
     color: whitesmoke;
     align-self: start;
 }
@@ -89,11 +92,10 @@ body {
     align-content: space-between;
     margin-right: 3vw;
 }
-
 .user-profile {
     width: 7vw;
     height: 2vw;
-    border-radius: 15%;
+    border-radius: 40%;
     cursor: pointer;
     transition: 0.3s ease;
     background: linear-gradient(to bottom right, gold 0%, rgba(46, 142, 255, 0) 30%);
@@ -114,7 +116,7 @@ body {
     outline: none;
 }
 
-.user-profile-inner {
+.user-profile-inner{
     width: 8vw;
     height: 2.4vw;
     border-radius: 40px;
@@ -197,7 +199,7 @@ p {
 }
 
 .light {
-    font-family: "Helvetica Neue";
+    font-family: HelveticaNeue-Thin;
     font-size: 1vw;
     font-weight: lighter;
     margin: 0;
