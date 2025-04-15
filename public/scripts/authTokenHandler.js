@@ -24,8 +24,5 @@
         }
     }
 
-    // Optional: make token accessible globally
-    window.getToken = function (role = 'user') {
-        return localStorage.getItem(`${role}_jwt`);
-    };
+
 })();
