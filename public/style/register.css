@@ -1,41 +1,165 @@
-/* Style for the "Back to Login" link */
-body {
-    background: linear-gradient(135deg, #141e30, #243b55);
-}
+@import "fonts.css";
 
-.card {
-    border: none;
-}
-
-input.form-control:focus {
-    box-shadow: 0 0 0 0.2rem rgba(25, 135, 84, 0.25);
-    border-color: #198754;
-}
-.back-to-login {
-    color: #6c757d;
-    text-decoration: none;
+#background-container {
     position: relative;
-    display: inline-flex;          /* 👈 make it align with inline content */
-    align-items: center;           /* 👈 vertical centering */
-    gap: 8px;                      /* 👈 optional spacing between arrow and text */
-    font-weight: 500;
-    transition: color 0.3s ease;
-}
-.back-to-login::before {
-    content: '←';
-    font-size: 1.5rem;             /* 👈 arrow size */
-    font-weight: bold;
-    color: #198754;
-    opacity: 0;
-    transform: translateX(-10px);
-    transition: transform 0.3s ease, opacity 0.3s ease;
+    background-attachment: fixed;
+    width: 100%;
+    height: 100%;
+    justify-content: center;
+    align-items: center;
+    background-color: #7F1919;
+    background-image: url("../assets/SuitPattern.png");
+    background-repeat: repeat-y;
+    background-size: cover;
+    background-position: center;
 }
 
-.back-to-login:hover {
-    color: #198754;
+a{
+    color: #0a0f0a;
+    text-decoration: none;
 }
 
-.back-to-login:hover::before {
-    opacity: 1;
-    transform: translateX(0);     /* 👈 slide in */
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
 }
+
+.registerCard {
+    width: 100%;
+    height: 90%;
+    border-radius: 3vw;
+    background-color: whitesmoke;
+}
+
+.registerHeader {
+    font-family: HelveticaNeue-Extended;
+    font-size: 4vh;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 15%;
+    border-radius: 3vw 3vw 0 0;
+    background-color: rgba(252, 142, 142, 0.89);
+    padding-left: 10%;
+    padding-right: 10%;
+    padding-top: 1.5vh ;
+    margin-bottom: 5vh;
+}
+
+.registerForm {
+    padding: 10%;
+    padding-top: 0;
+}
+
+form{
+    display: flex;
+    flex-direction: column;
+}
+
+.input-container {
+    font-family: HelveticaNeue-Medium;
+    position: relative;
+    /*margin-top: 1vh;*/
+    margin-bottom: 2vh;
+    width: 100%;
+}
+.col-6 input {
+    font-size: 30px;
+}
+
+
+.input-container input {
+    font-family: HelveticaNeue-Light;
+    padding-left: 10px;
+    font-size: 30px;
+    width: 100%;
+}
+
+/*input.form-control:focus {*/
+/*    box-shadow: 0 0 0 0.2rem rgba(25, 135, 84, 0.25);*/
+/*    border-color: #198754;*/
+/*}*/
+
+
+.registerBtn {
+    width: 55%;
+    background-color: #4cae4c;
+    align-self: center;
+    font-family: HelveticaNeue-Condensed;
+    --bs-btn-color: #fff;
+    --bs-btn-padding-x: 0.75rem;
+    --bs-btn-padding-y: 0.375rem;
+    --bs-btn-font-size: 2rem;
+    --bs-btn-border-radius: var(--bs-border-radius);
+    --bs-btn-box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 1px 1px rgba(0, 0, 0, 0.075);
+    --bs-btn-disabled-opacity: 0.65;
+    --bs-btn-focus-box-shadow: 0 0 0 0.25rem rgba(var(--bs-btn-focus-shadow-rgb), .5);
+    padding: var(--bs-btn-padding-y) var(--bs-btn-padding-x);
+    font-size: var(--bs-btn-font-size);
+    font-weight: var(--bs-btn-font-weight);
+    line-height: var(--bs-btn-line-height);
+    color: var(--bs-btn-color);
+    text-align: center;
+    text-decoration: none;
+    vertical-align: middle;
+    cursor: pointer;
+    user-select: none;
+    border: var(--bs-btn-border-width) solid var(--bs-btn-border-color);
+    border-radius: var(--bs-btn-border-radius);
+    transition: color .15s ease-in-out, background-color .15s ease-in-out, border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+}
+
+.registerBtn:hover {
+    background-color: #41911a;
+}
+
+.loginSect{
+    border-top: 2px solid #8f8e8e;
+    padding-top: 2vh;
+    font-family: HelveticaNeue-Extended;
+    font-size: 1.8vh;
+    flex-direction: column;
+    display: flex;
+    margin-top: 5vh;
+    align-content: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.loginBtn{
+    /*width: 40%;*/
+    background-color: goldenrod;
+    width: 80%;
+    align-self: center;
+    font-family: HelveticaNeue-Condensed;
+    --bs-btn-color: #fff;
+    --bs-btn-padding-x: 0.75rem;
+    --bs-btn-padding-y: 0.375rem;
+    --bs-btn-font-size: 2rem;
+    --bs-btn-border-radius: var(--bs-border-radius);
+    --bs-btn-box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 1px 1px rgba(0, 0, 0, 0.075);
+    --bs-btn-disabled-opacity: 0.65;
+    --bs-btn-focus-box-shadow: 0 0 0 0.25rem rgba(var(--bs-btn-focus-shadow-rgb), .5);
+    padding: var(--bs-btn-padding-y) var(--bs-btn-padding-x);
+    font-size: var(--bs-btn-font-size);
+    font-weight: var(--bs-btn-font-weight);
+    line-height: var(--bs-btn-line-height);
+    color: var(--bs-btn-color);
+    text-align: center;
+    text-decoration: none;
+    vertical-align: middle;
+    cursor: pointer;
+    user-select: none;
+    border: var(--bs-btn-border-width) solid var(--bs-btn-border-color);
+    border-radius: var(--bs-btn-border-radius);
+    transition: color .15s ease-in-out, background-color .15s ease-in-out, border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+}
+
+.loginBtn:hover {
+    background-color: darkgoldenrod;
+}
+

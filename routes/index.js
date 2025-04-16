@@ -67,4 +67,7 @@ router.get('/logout', (req, res) =>{
     res.redirect('/')
 })
 
+router.get('/games/overview', (req, res) =>{
+    res.render ('games/overview')
+})
 module.exports = router;

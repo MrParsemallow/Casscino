@@ -1,4 +1,5 @@
 const userModel = require('../models/userModels');
+const adminModel = require("../models/adminModels");
 
 
 function getUser(req, res, next) {
@@ -40,6 +41,21 @@ function editUser(req, res, next) {
         .catch(err => {
             console.error("Error updating user:", err);
             res.sendStatus(500);
+        });
+}
+
+function deleteUser(req, res, next) {
+    const userid = req.params.id;
+
+    userModel.deleteUser(userid)
+        .then(() => {
+            // Redirect back to the home after deletion
+            res.redirect('/');
+        })
+        .catch(err => {
+            // Log the error and respond with a JSON error message
+            console.error("Error deleting user", err);
+            res.status(500).json({error: "Internal error"});
         });
 }
 
@@ -91,5 +107,6 @@ module.exports = {
     registerUser,
     editUser,
     editUserForm,
-    uploadImage
+    uploadImage,
+    deleteUser
 };
