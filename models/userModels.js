@@ -40,6 +40,16 @@ let registerUser = (username, email, password, date_of_birth, country, firstname
 
 });
 
+let deleteUser = (id) => new Promise((resolve, reject) =>{
+    db.query("DELETE FROM casino_users WHERE id=?",[id], (err, results) =>{
+        if(err){
+            reject(err);
+        }else{
+            resolve(results);
+        }
+    })
+})
+
 let saveProfilePicture = (id, imageUrl) => new Promise((resolve, reject) => {
     db.query("UPDATE casino_users SET profile_picture=? WHERE id=?", [imageUrl, id], (err, results) => {
         if (err) reject(err);
@@ -54,5 +64,6 @@ module.exports = {
     getUser,
     editUser,
     registerUser,
+    deleteUser,
     saveProfilePicture
 }
