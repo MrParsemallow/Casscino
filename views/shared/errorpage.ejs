@@ -1,29 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>404 - You Busted!</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/style/errorpage.css" />
+    <title><%= code %> - Casino Crash</title>
+
 </head>
 <body>
-<div class="container">
-    <h1>404: You Busted!</h1>
-    <p>Uh oh... Lady Luck just left the table. The page you’re looking for has folded and walked away.</p>
-
-    <ul>
-        <li>The link got shuffled out of the deck</li>
-        <li>The page is taking a permanent smoke break</li>
-        <li>Someone went all-in and lost it</li>
-        <li>It never existed — like your lucky streak</li>
-    </ul>
-
-    <p>What now?</p>
-    <a href="javascript:history.back()">Back to the casino floor</a>
-    <a href="/">Try your luck on the homepage</a>
-    <a href="/support">Call the pit boss</a>
-
-    <div class="footer">
-        🎤 Pro Tip: When in doubt, blame the dealer.
-    </div>
-</div>
+<h1> <%= code %></h1>
+<p><%= message %></p>
+<div class="slot">🎰 💣 💸</div>
+<p><span class="emoji">😵‍💫</span> Oops! You just bet on a broken link!</p>
+<p>The page you're looking for has cashed out or maybe hit the wrong jackpot.</p>
+<a class="chip" href="/">🎲 Try Your Luck Again</a>
 </body>
 </html>

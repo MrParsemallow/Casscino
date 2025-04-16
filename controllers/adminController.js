@@ -13,7 +13,7 @@ function getUsers(req, res, next) {
         .catch(err => {
             // Send 500 error if something goes wrong
 
-            res.sendStatus(500)
+            res.redirect('/error?code=500&message=Internal+Server+Error')
         });
 }
 
@@ -28,7 +28,7 @@ function editUser(req, res, next) {
         )
         .catch(err =>
             // Send 500 error if something goes wrong
-            res.sendStatus(500)
+            res.redirect('/error?code=500&message=Internal+Server+Error')
         );
 }
 
@@ -46,7 +46,7 @@ function addUser(req, res, next) {
         .catch(err => {
             // Log the error and send 500 error
             console.error("Error adding user", err);
-            res.sendStatus(500);
+            res.redirect('/error?code=500&message=Internal+Server+Error')
         });
 }
 
@@ -104,7 +104,7 @@ function updateUser(req, res, next) {
         .catch(err => {
             // Log the error and send a 500 error
             console.error("Error updating user", err);
-            res.status(500);
+            res.redirect('/error?code=500&message=Internal+Server+Error')
         });
 }
 

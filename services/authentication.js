@@ -50,7 +50,7 @@ function authenticateJWT(req, res, next){
     if(token){
         jwt.verify(token, ACCESS_TOKEN_SECRET, (err, user) => {
             if (err){
-                return res.sendStatus(403);
+                return res.redirect('/forbidden');
             }
             req.user = user;
             next();
@@ -69,7 +69,7 @@ function authenticateJWTForAdmin(req, res, next){
     if(token){
         jwt.verify(token, ACCESS_TOKEN_SECRET_ADMIN, (err, user) => {
             if (err){
-                return res.sendStatus(403);
+                return res.redirect('/forbidden');
             }
             req.user = user;
             next();

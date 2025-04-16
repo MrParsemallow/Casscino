@@ -18,6 +18,13 @@ router.get('/blackjack', (req, res) => {
     res.render('games/blackjack')
 })
 
+router.get('/error', (req, res) => {
+    res.render('shared/errorpage')
+})
+router.get('/forbidden', (req, res) => {
+    res.render('shared/forbidden')
+})
+
 router.route('/login')
     .get((req, res, next) => {
         res.render('shared/login', { error: req.query.error === 'true' });
