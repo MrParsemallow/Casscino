@@ -32,6 +32,16 @@ document.addEventListener('DOMContentLoaded', () => {
     const doubleBtn = document.getElementById('double-btn');
     const restartBtn = document.getElementById('restart-btn');
 
+    // --- Sounds ---
+    const sounds = {
+        deal: new Audio('./assets/audio/deal.mp3'),
+        card: new Audio('./assets/audio/card_flip.mp3'),
+        win: new Audio('./assets/audio/win.mp3'),
+        lose: new Audio('./assets/audio/lose.mp3'),
+        click: new Audio('./assets/audio/click.mp3'),
+        blackjack: new Audio('./assets/audio/blackjack.mp3')
+    };
+
     // --- Core Functions ---
 
     function createDeck() {
@@ -110,6 +120,7 @@ document.addEventListener('DOMContentLoaded', () => {
         dealerHand.forEach((card, index) => {
             // Hide the first card unless revealDealer is true
             dealerHandDiv.appendChild(renderCard(card, index === 0 && !revealDealer));
+            playSound('card')
         });
 
         // Show dealer score only if revealed
@@ -154,6 +165,7 @@ document.addEventListener('DOMContentLoaded', () => {
             } else {
                 // Player wins with Blackjack (usually pays 3:2)
                 endRound("Blackjack! You win!", 1.5); // 1.5 for 3:2 payout
+                playSound('blackjack');
             }
             return true; // Game ended
         }
@@ -164,6 +176,7 @@ document.addEventListener('DOMContentLoaded', () => {
             // Dealer Blackjack (player did not have one)
             renderHands(true); // Reveal dealer hand
             endRound("Dealer has Blackjack. You lose.", -1); // -1 for loss
+            playSound("lose")
             return true; // Game ended
         }
 
@@ -242,10 +255,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
         playerHand.push(deck.pop());
         renderHands(false); // Don't reveal dealer yet
+        // playSound('card');
 
         const playerValue = calculateHandValue(playerHand);
         if (playerValue > 21) {
             endRound("Bust! You lose.", -1); // -1 for loss
+            playSound("lose")
         } else {
             // Player can no longer double after hitting
             doubleBtn.disabled = true;
@@ -277,6 +292,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const playerValue = calculateHandValue(playerHand);
         if (playerValue > 21) {
             endRound(`Bust on double down! You lose ${currentBet}.`, -1);
+            playSound('lose');
         } else {
             // Player must stand after doubling down
             updateButtonStates(false, false); // Disable player actions
@@ -303,6 +319,7 @@ document.addEventListener('DOMContentLoaded', () => {
             // Check if dealer busts during the loop
             if (dealerValue > 21) {
                 endRound("Dealer busts! You win!", 1); // 1 for standard win
+                playSound('win');
                 return; // Exit the function
             }
         }
@@ -313,8 +330,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (playerValue > dealerValue) {
             endRound("You win!", 1);
+            playSound('win')
         } else if (playerValue < dealerValue) {
             endRound("Dealer wins.", -1);
+            playSound('lose')
         } else {
             endRound("Push!", 0);
         }
@@ -345,4 +364,13 @@ document.addEventListener('DOMContentLoaded', () => {
     updateBalanceDisplay();
     setStatus("Place your bet to start the game!");
     updateButtonStates(true, false); // Start with betting enabled
+
+    // --- Sound Effects ---
+    function playSound(name) {
+        if (sounds[name]) {
+            sounds[name].currentTime = 0;
+            sounds[name].play().catch(e => console.log(`Sound error: ${e.message}`));
+        }
+    }
 });
+
