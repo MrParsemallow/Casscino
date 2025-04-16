@@ -1,0 +1,52 @@
+root{
+
+}
+
+/* Ensure layout takes full height */
+body, html {
+    height: 100%;
+    overflow: hidden; /* Prevent body scroll */
+}
+.chat-container {
+    display: flex;
+    height: 100vh; /* Full viewport height */
+}
+.room-list {
+    flex-shrink: 0;
+    overflow-y: auto; /* Scroll if rooms exceed height */
+    border-right: 1px solid #dee2e6; /* Separator */
+    background-color: #f8f9fa; /* Light background for sidebar */
+}
+.chat-area {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; /* Take remaining space */
+    height: 100%; /* Needed for inner flex elements */
+}
+.messages {
+    flex-grow: 1; /* Takes up available space */
+    overflow-y: auto; /* Enables scrolling for messages */
+    padding: 1rem;
+}
+.message-input-area {
+    flex-shrink: 0; /* Prevents shrinking */
+    padding: 1rem;
+    background-color: #f8f9fa; /* Light background for input */
+    border-top: 1px solid #dee2e6; /* Separator */
+}
+.list-group-item {
+    cursor: pointer;
+}
+.list-group-item.active {
+    z-index: 2; /* Keep active item background on top */
+}
+.message {
+    margin-bottom: 0.75rem;
+}
+.message strong {
+    margin-right: 0.5rem;
+    color: #0d6efd; /* Bootstrap primary color for username */
+}
+/* Add styles for user's own messages if needed */
+/* .message.my-message { text-align: right; } */
+/* .message.my-message strong { color: green; } */
