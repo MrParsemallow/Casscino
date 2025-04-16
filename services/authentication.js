@@ -43,23 +43,23 @@ async function authenticateUser({username, password}, users, res){
     }
 }
 
-function authenticateJWT(req, res, next){
-    // save the value of the accessToken cookie into a variable
-    const token = req.cookies['accessToken'];
-
-    if(token){
-        jwt.verify(token, ACCESS_TOKEN_SECRET, (err, user) => {
-            if (err){
-                return res.sendStatus(403);
-            }
-            req.user = user;
-            next();
-        });
+function authenticateJWT(req, res, next) {
+    const authHeader = req.headers.authorization;
+    if (!authHeader || !authHeader.startsWith('Bearer ')) {
+        return res.status(401).send('No token provided');
     }
-    else{
-        res.sendStatus(401)
+
+    const token = authHeader.split(' ')[1];
+
+    try {
+        const decoded = jwt.verify(token, process.env.ACCESS_TOKEN_SECRET);
+        req.user = decoded;
+        next();
+    } catch {
+        return res.status(403).send('Invalid token');
     }
 }
+
 
 // jwt authentication for admins
 function authenticateJWTForAdmin(req, res, next){
