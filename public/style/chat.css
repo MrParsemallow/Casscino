@@ -1,52 +1,81 @@
-root{
-
+:root {
+    --color-background-main: #1e1e1e;
+    --color-background-sidebar: #551018;
+    --color-border: #444;
+    --color-text: #e0e0e0;
+    --color-text-secondary: #aaa;
+    --color-primary: goldenrod;
+    --color-primary-hover: darkgoldenrod;
+    --color-accent: #0d6efd;
 }
 
 /* Ensure layout takes full height */
 body, html {
     height: 100%;
-    overflow: hidden; /* Prevent body scroll */
+    overflow: hidden;
+    background-color: var(--color-background-main);
+    color: var(--color-text);
 }
+
 .chat-container {
     display: flex;
-    height: 100vh; /* Full viewport height */
+    height: 100vh;
 }
+
 .room-list {
     flex-shrink: 0;
-    overflow-y: auto; /* Scroll if rooms exceed height */
-    border-right: 1px solid #dee2e6; /* Separator */
-    background-color: #f8f9fa; /* Light background for sidebar */
+    overflow-y: auto;
+    border-right: 1px solid var(--color-border);
+    background-color: var(--color-background-sidebar);
+    color: var(--color-text);
 }
+
 .chat-area {
     display: flex;
     flex-direction: column;
-    flex-grow: 1; /* Take remaining space */
-    height: 100%; /* Needed for inner flex elements */
+    flex-grow: 1;
+    height: 100%;
+    background-color: var(--color-background-main);
+    color: var(--color-text);
 }
+
 .messages {
-    flex-grow: 1; /* Takes up available space */
-    overflow-y: auto; /* Enables scrolling for messages */
+    flex-grow: 1;
+    overflow-y: auto;
     padding: 1rem;
 }
+
 .message-input-area {
-    flex-shrink: 0; /* Prevents shrinking */
+    flex-shrink: 0;
     padding: 1rem;
-    background-color: #f8f9fa; /* Light background for input */
-    border-top: 1px solid #dee2e6; /* Separator */
+    background-color: var(--color-background-sidebar);
+    border-top: 1px solid var(--color-border);
 }
+
 .list-group-item {
     cursor: pointer;
+    background-color: transparent;
+    color: var(--color-text);
 }
+
 .list-group-item.active {
-    z-index: 2; /* Keep active item background on top */
+    z-index: 2;
+    background-color: var(--color-primary);
+    color: #000;
 }
+
 .message {
     margin-bottom: 0.75rem;
 }
+
 .message strong {
     margin-right: 0.5rem;
-    color: #0d6efd; /* Bootstrap primary color for username */
+    color: var(--color-accent);
 }
-/* Add styles for user's own messages if needed */
-/* .message.my-message { text-align: right; } */
-/* .message.my-message strong { color: green; } */
+
+
+.ResMessage {
+    text-align: right;
+    background-color: var(--color-text-secondary);
+}
+

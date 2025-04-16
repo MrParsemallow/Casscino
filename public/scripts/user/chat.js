@@ -22,14 +22,6 @@ function sendMyMessage() {
     }
     ws.send(JSON.stringify(message))
 }
-//creates a new paragraph, and displays recieved/sent message
-// function addTextMessage(message){
-//     let tag = document.createElement("p");
-//     let text = document.createTextNode(message);
-//     tag.appendChild(text);
-//     let element = document.getElementById("messages");
-//     element.appendChild(tag);
-// }
 
 function addTextMessage(message) {
     let tag = document.createElement("p");
@@ -41,3 +33,31 @@ function join() {
     let room = document.getElementById("room").value;
     ws.send(JSON.stringify({joinRoom: room}));
 }
+
+// Handles room change
+
+let currentRoom = 'global';
+
+document.querySelectorAll('#roomList .list-group-item').forEach(item => {
+    item.addEventListener('click', function (e) {
+        e.preventDefault();
+        const selectedRoom = this.getAttribute('data-room');
+
+        if (selectedRoom === currentRoom) return;
+
+        // Update UI: make clicked room active
+        document.querySelectorAll('#roomList .list-group-item').forEach(i => i.classList.remove('active'));
+        this.classList.add('active');
+
+        // Update the current room
+        currentRoom = selectedRoom;
+        document.getElementById("currentRoomName").textContent = selectedRoom.charAt(0).toUpperCase() + selectedRoom.slice(1);
+        document.getElementById("room").value = selectedRoom;
+
+        // Join the new room
+        ws.send(JSON.stringify({ joinRoom: selectedRoom }));
+
+        // Clear chat messages
+        document.getElementById("messages").innerHTML = '';
+    });
+});
