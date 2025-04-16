@@ -8,20 +8,20 @@ const ACCESS_TOKEN_SECRET_ADMIN = process.env.ACCESS_TOKEN_SECRET_ADMIN;
 // authenticate function for admin login
 async function authenticateAdmin({username, password}, admins, res){
 
-        const admin = admins.find(a =>{
-            return a.username === username
+    const admin = admins.find(a =>{
+        return a.username === username
 
-        })
-        console.log(" admin checked");
-        if (admin && await checkPassword(password, admin.password)){
-            const accessToken = jwt.sign({id: admin.id, name: admin.name, role:"admin" }, ACCESS_TOKEN_SECRET_ADMIN, {expiresIn: '7d'})
-            console.log(accessToken);
-            res.json({token: accessToken, redirectUrl: `/admin`
-            });
-        }
-        else{
-            throw new Error("Not an admin");
-        }
+    })
+    console.log(" admin checked");
+    if (admin && await checkPassword(password, admin.password)){
+        const accessToken = jwt.sign({id: admin.id, name: admin.name }, ACCESS_TOKEN_SECRET_ADMIN, {expiresIn: '7d'})
+        console.log(" pw checked");
+        res.cookie('accessToken', accessToken);
+        res.redirect('/admin')
+    }
+    else{
+        throw new Error("Not an admin");
+    }
 
 }
 
@@ -32,10 +32,10 @@ async function authenticateUser({username, password}, users, res){
     console.log(" user checked");
     if(user && await checkPassword(password, user.password)){
         // Generate an access token
-        const accessToken = jwt.sign({id: user.id, name: user.name, role: "user" }, ACCESS_TOKEN_SECRET, {expiresIn: '7d'})
+        const accessToken = jwt.sign({id: user.id, name: user.name }, ACCESS_TOKEN_SECRET, {expiresIn: '7d'})
         console.log(" user pw checked");
-        res.json({token: accessToken, redirectUrl: `/user/${user.id}`
-        });
+        res.cookie('accessToken', accessToken);
+        res.redirect('/user/' + user.id)
 
     }
     else{
@@ -43,46 +43,40 @@ async function authenticateUser({username, password}, users, res){
     }
 }
 
-function authenticateJWT(req, res, next) {
-    const authHeader = req.headers.authorization;
-    if (!authHeader || !authHeader.startsWith('Bearer ')) {
-        return res.status(401).send('No token provided');
+function authenticateJWT(req, res, next){
+    // save the value of the accessToken cookie into a variable
+    const token = req.cookies['accessToken'];
+
+    if(token){
+        jwt.verify(token, ACCESS_TOKEN_SECRET, (err, user) => {
+            if (err){
+                return res.sendStatus(403);
+            }
+            req.user = user;
+            next();
+        });
     }
-
-    const token = authHeader.split(' ')[1];
-
-    try {
-        const decoded = jwt.verify(token, process.env.ACCESS_TOKEN_SECRET);
-        req.user = decoded;
-        next();
-    } catch {
-        return res.status(403).send('Invalid token');
+    else{
+        res.sendStatus(401)
     }
 }
 
-
 // jwt authentication for admins
 function authenticateJWTForAdmin(req, res, next){
+    // save the value of the accessToken cookie into a variable
+    const token = req.cookies['accessToken'];
 
-    const authHeader = req.headers.authorization;
-
-    if (!authHeader || !authHeader.startsWith("Bearer ")) {
-        return res.status(401).json({ message: "No token provided" });
+    if(token){
+        jwt.verify(token, ACCESS_TOKEN_SECRET_ADMIN, (err, user) => {
+            if (err){
+                return res.sendStatus(403);
+            }
+            req.user = user;
+            next();
+        });
     }
-
-    const token = authHeader.split(" ")[1];
-
-    try {
-        const decoded = jwt.verify(token, ACCESS_TOKEN_SECRET_ADMIN);
-
-        if (decoded.role !== "admin") {
-            return res.status(403).json({ message: "Admin access required" });
-        }
-
-        req.user = decoded;
-        next();
-    } catch (err) {
-        return res.status(403).json({ message: "Invalid token" });
+    else{
+        res.sendStatus(401)
     }
 }
 
