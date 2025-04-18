@@ -12,11 +12,14 @@
 <body>
 <nav id="nav01">
     <div class="container">
-
-        <a class="navbar-brand" href="/">CaSSCino</a>
-
         <div id="interactive">
-            <img src="/assets/questionmark_.png" alt="About us" id="about-us">
+            <div id="openMenu" class="menu-button">
+                <p>☰</p>
+            </div>
+            <a class="navbar-brand" href="/">CaSSCino</a>
+        </div>
+        <div id="interactive">
+            <!--            <img src="/assets/questionmark_.png" alt="About us" id="about-us">-->
             <div aria-label="User Sign Up Button" tabindex="0" role="button" class="user-profile">
                 <a class="user-profile-inner" href="/register" id="signup-User">
                     <p>Sign Up</p>
@@ -43,7 +46,7 @@
                 <form action="/login" method="POST">
                     <div class="input-container">
                         <input type="text" id="input" name="username" required="">
-                        <label for="input" class="label" >Username</label>
+                        <label for="input" class="label">Username</label>
                         <div class="underline"></div>
                     </div>
 
@@ -64,6 +67,9 @@
     </div>
 </div>
 <div id="menu">
+    <div class="menu-button" id="closeMenu">
+        <p>☰</p>
+    </div>
     <div id="user-display">
         <img id="profile-picture-place-holder" src="/assets/userPlaceholder.png" alt="placehodler">
         <div aria-label="User Login Button" tabindex="0" role="button" class="user-profile">
@@ -165,9 +171,10 @@
 </div>
 
 <footer>
-    <div><p class="light"> Made by : Florian Golubic | Lukas Pesendorfer | Laurens Türk |
+    <div cass="light">
+        <p> Made by : Florian Golubic | Lukas Pesendorfer | Laurens Türk |
             Samuel Wartha | Jona Zeichen </p>
-        <p class="light"> Contact information | Privacy policy | Terms of use | Guidelines</p>
+        <p> Contact information | Privacy policy | Terms of use | Guidelines</p>
     </div>
 </footer>
 <script src="scripts/shared/login.js"></script>

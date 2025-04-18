@@ -1,7 +1,10 @@
 const loginButton = document.getElementById('login-User');
-const signupButton = document.getElementById('signup-User')
 const loginOverlay = document.getElementById('loginOverlay');
 const closeLogin = document.getElementById('closeLogin');
+const menu = document.getElementById('menu');
+const openMenu = document.getElementById('openMenu');
+const closeMenu = document.getElementById('closeMenu');
+// const closeMenu =document.getElementById('homepage-container');
 
 loginButton.addEventListener('click', () => {
     loginOverlay.style.display = 'flex';
@@ -13,7 +16,23 @@ closeLogin.addEventListener('click', () => {
 
 });
 
+openMenu.addEventListener('click', () => {
+        console.log('open menu')
+        menu.style.display ='flex'
+})
 
+closeMenu.addEventListener('click', () => {
+    console.log('close menu')
+    menu.style.display ='none'
+})
+
+
+
+
+// closeMenu.addEventListener('click', () => {
+//     menu.style.display = 'none';
+//
+// });
 
 // window.addEventListener('click', (event) => {
 //     if (event.target === loginOverlay || registerOverlay) {

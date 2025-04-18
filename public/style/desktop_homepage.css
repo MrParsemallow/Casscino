@@ -20,7 +20,7 @@ a {
 }
 
 #background-container {
-    flex:1;
+    flex: 1;
     background-attachment: fixed;
     height: 100%;
     background-color: #7F1919;
@@ -32,9 +32,8 @@ a {
 
 #nav01 {
     width: 100vw;
-    height: 7vh;
+    height: clamp(50px, 7vw, 110px);
     position: fixed;
-    max-height: 7%;
     display: flex;
     background-color: #7F1919;
     z-index: 1000;
@@ -42,12 +41,13 @@ a {
 }
 
 .container {
-    width: 100%;
+    width: 100vw;
+    height: clamp(50px, 7vw, 100px);
     display: flex;
     margin-left: 3vw;
     margin-right: 3vw;
     flex-direction: row;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     justify-content: space-between;
     align-content: space-around;
     align-items: center;
@@ -55,11 +55,11 @@ a {
 }
 
 .navbar-brand {
-    margin-left: 3vw;
-    font-size: 2vw;
+    font-size: clamp(24px, 5vw, 80px);
     font-family: HelveticaNeue-BoldExt;
     color: whitesmoke;
     align-self: start;
+    align-self: center;
 }
 
 .navbar-brand:hover {
@@ -67,23 +67,26 @@ a {
 }
 
 #interactive {
-    width: 23vw;
+    width: clamp(200px, 23vw, 1000px);
+    height: clamp(50px, 7vw, 110px);
     display: flex;
-    justify-content: space-between;
+    flex-direction: row;
     align-content: space-between;
+    justify-content: space-around;
+    align-items: center;
     margin-right: 3vw;
 }
 
-#about-us{
+#about-us {
     /*margin-right: 1vw;*/
     /*padding-right: 1vw;*/
-    height: 2vw;
+    /*height: 2vw;*/
     /*border-right: solid goldenrod;*/
 }
 
 .user-profile {
-    width: 7vw;
-    height: 2vw;
+    width: clamp(120px, 7vw, 200px);
+    height: clamp(40px, 3.3vh, 100px);
     border-radius: 40%;
     cursor: pointer;
     transition: 0.3s ease;
@@ -107,26 +110,27 @@ a {
 }
 
 .user-profile-inner {
-    width: 8vw;
-    height: 2.4vw;
+    width: clamp(120px, 7vw, 200px);
+    height: clamp(40px, 3.3vh, 100px);
     border-radius: 40px;
     background-color: #551018;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 15px;
+    gap: clamp(15px, 2vw, 70px);
     color: #fff;
-    font-weight: 600;
+    transition: 0.3s ease;
+    /*font-weight: 600;*/
+    font-size: clamp(20px, 2vw, 32px);
 }
 
 .user-profile-inner svg {
-    width: 1vw;
+    width: clamp(50px, 7vw, 200px);
     fill: #fff;
 }
 
 .user-profile-inner p {
-    font-size: 1vw;
-    fill: #fff;
+
 }
 
 #signup-User {
@@ -139,8 +143,7 @@ a {
 }
 
 #homepage-container {
-    margin-top: 7vh;
-    /*height: 100vh;*/
+    margin-top: clamp(50px ,7vw, 110px);
     background-color: #ffffff;
     display: flex;
     flex-direction: row;
@@ -156,19 +159,72 @@ a {
     background-color: #981f1f;
     box-shadow: -8px -20px 40px 4px black;
     z-index: 1;
-    align-items: center;
+    align-items: start;
 }
+
+.menu-button{
+    display: none;
+}
+
+@media (max-width: 2025px) {
+    #menu {
+        display: none; /* Hide the menu */
+        position: fixed;
+        width: clamp(350px,40vw,550px);/* Full width when shown */
+        height: 100%;
+        top:0;
+        left:0;
+        box-shadow: none; /* Adjust as needed */
+        z-index: 1001; /* Above other content */
+        animation: slideIn 0.3s ease-in-out forwards; /* Add animation */
+    }
+
+    .menu-button {
+        display: flex;
+        width: clamp(120px, 7vw, 200px);
+        font-size: clamp(40px, 4vw, 80px);
+        top: 10px; /* Adjust as needed */
+        left: 10px; /* Adjust as needed */
+        color: white;
+        padding-right: 50px;
+        cursor: pointer;
+        z-index: 2; /* Above the menu */
+    }
+
+    #closeMenu{
+        margin-left: 100px;
+    }
+
+    #homepage-container {
+        margin-left: 0; /* Reset margin */
+        width: 100%; /* Take full width */
+    }
+}
+
+@keyframes slideIn {
+    from { left: -30%; }
+    to { left: 0; }
+}
+
+@keyframes slideOut {
+    from { left: 0; }
+    to { left: -30%; }
+}
+
 
 #user-display {
     padding: 10%;
-    height: 400px;
-    width: 400px;
+    height: clamp(350px ,15vw ,450px);
+    width: clamp(350px ,15vw ,450px);
     display: flex;
     flex-direction: column;
     margin-top: 11vh;
+    margin-bottom: 1vw;
     align-items: center;
     background-color: #751e1e;
     border-radius: 10%;
+    align-self: center;
+    justify-content: center;
 }
 
 #profile-picture-place-holder {
@@ -180,7 +236,7 @@ a {
 }
 
 .break {
-    margin: 2vh;
+    margin-top: 85px;
     width: 85%;
     height: 0.3vh;
     background-color: beige;
@@ -189,11 +245,13 @@ a {
     align-self: center;
 }
 
-#pages{
-    width: 100%;
+#pages {
+    margin-top: 70px;
+    width: clamp(350px,40vw,550px);
 }
 
-#tabs{
+#tabs {
+    margin-left: 120px;
     display: flex;
     flex-direction: column;
     width: 100%;
@@ -201,26 +259,24 @@ a {
 }
 
 .tab {
-    margin: 0.5vw;
-    width: 100%;
+    margin: 15px;
     display: flex;
     flex-direction: row;
-    margin-left: 3vw;
-   align-items: center;
+    align-items: center;
+    font-size: 30px;
 }
 
-.icon{
-    width: 4vw;
+.icon {
+    width: clamp(40px, 6vw, 100px);
 }
 
 .tab-text {
     font-family: HelveticaNeue-Extended;
     color: beige;
-    font-size: 30px;
     transition: 0.4s ease-out;
 }
 
-.tab-text:hover{
+.tab-text:hover {
     text-decoration: underline;
     transform: translateY(-20px);
     transition: 0.4s ease-out;
@@ -249,7 +305,7 @@ a {
     align-items: center;
 }
 
-.games{
+.games {
     display: flex;
     flex-direction: column;
     width: 100%;
@@ -261,25 +317,24 @@ a {
     margin-bottom: 3%;
     font-family: HelveticaNeue-Extended;
     color: #1a1a1a;
-    font-size: 2vw;
+    font-size: clamp(36px, 2vw, 60px);
     text-align: left;
-}
-
-
-.light {
-    font-family: HelveticaNeue-Thin;
-    font-size: 1vw;
-    font-weight: lighter;
-    margin: 0;
 }
 
 .PPS01 {
     /*Optimal Ratio: 0.6887:1 = */
     border-radius: 5%;
-    width: 323px;
-    height: 470px;
-    margin-right: 100px;
-    margin-left: 100px;
+    width: 358px;
+    height: 520px;
+    margin-right: clamp(20px, 4vw, 100px);
+    margin-left: clamp(20px, 4vw, 100px);
+}
+
+@media (max-width: 1500px) {
+    .PPS01 {
+        width: 213px;
+        height: 320px;
+    }
 }
 
 #carousel {
@@ -292,7 +347,7 @@ a {
     display: flex;
     flex-direction: column;
     transition: 0.4s ease-out;
-    align-items:center;
+    align-items: center;
     /*left: 10px;*/
 }
 
@@ -310,7 +365,7 @@ a {
     transition: 0.4s ease-out;
 }
 
-.game-name{
+.game-name {
     padding-top: 20px;
     font-family: HelveticaNeue-Thin;
     font-size: 24px;
@@ -346,5 +401,22 @@ footer > div {
 }
 
 footer p {
-    margin: 0.1em 0;
+    margin: 0.3em 0;
+    font-family: HelveticaNeue-Thin;
+    font-size: clamp(20px, 2vw, 30px);
+    font-weight: lighter;
+}
+
+@media (max-width: 2025px){
+    footer{
+        height: clamp(50px, 7vw, 110px);
+    }
+    footer > div {
+        margin-left: 0px;
+        width: 100vw;
+        height: clamp(50px, 7vw, 100px);
+        display: flex;
+        align-items: center;
+        text-decoration: none;
+    }
 }
