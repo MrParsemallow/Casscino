@@ -22,9 +22,11 @@
 }
 
 a{
-    color: #0a0f0a;
     text-decoration: none;
-}
+
+}#closeLogin{
+    color: whitesmoke;
+ }
 
 .loginCard {
     width: 800px;

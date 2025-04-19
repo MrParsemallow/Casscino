@@ -1,9 +1,6 @@
 const loginButton = document.getElementById('login-User');
 const loginOverlay = document.getElementById('loginOverlay');
 const closeLogin = document.getElementById('closeLogin');
-const menu = document.getElementById('menu');
-const openMenu = document.getElementById('openMenu');
-const closeMenu = document.getElementById('closeMenu');
 // const closeMenu =document.getElementById('homepage-container');
 
 loginButton.addEventListener('click', () => {
@@ -16,15 +13,7 @@ closeLogin.addEventListener('click', () => {
 
 });
 
-openMenu.addEventListener('click', () => {
-        console.log('open menu')
-        menu.style.display ='flex'
-})
 
-closeMenu.addEventListener('click', () => {
-    console.log('close menu')
-    menu.style.display ='none'
-})
 
 
 

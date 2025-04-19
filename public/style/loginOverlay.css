@@ -43,6 +43,10 @@
     cursor: pointer;
 }
 
+#closeLogin{
+    margin-bottom: 25px;
+}
+
 /*.loginForm {*/
 /*    padding: 10%;*/
 /*    padding-top: 0;*/

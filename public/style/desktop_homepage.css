@@ -9,7 +9,6 @@
 body, html {
     height: 100%;
     width: 100%;
-    overflow: auto;
     display: flex;
     flex-direction: column;
     min-height: 100vh;
@@ -384,11 +383,8 @@ footer {
     width: 100%;
     text-align: center;
     justify-content: center;
-    padding-top: 1%;
-    padding-bottom: 1%;
+    padding-bottom: 0.5%;
     align-items: center;
-    flex-wrap: wrap;
-    font-size: 0.7vw;
 }
 
 footer > div {
