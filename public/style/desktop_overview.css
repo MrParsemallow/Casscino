@@ -232,6 +232,7 @@ a {
     font-family: HelveticaNeue-Extended;
     color: beige;
     transition: 0.4s ease-out;
+    cursor: pointer;
 }
 
 .tab-text:hover {
