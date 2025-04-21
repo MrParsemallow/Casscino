@@ -35,7 +35,12 @@ async function authenticateUser({username, password}, users, res){
         const accessToken = jwt.sign({id: user.id, name: user.name }, ACCESS_TOKEN_SECRET, {expiresIn: '7d'})
         console.log(" user pw checked");
         res.cookie('accessToken', accessToken);
-        res.redirect('/user/' + user.id)
+        // res.redirect('/user/' + user.id)
+        const userId = encodeURIComponent(user.id)
+        // pass userId to routing through url
+        // should be changed in the future
+        // massive security issue
+        res.redirect('user/overview/'+userId);
 
     }
     else{
