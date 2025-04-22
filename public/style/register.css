@@ -15,9 +15,12 @@
 }
 
 a{
-    color: #0a0f0a;
     text-decoration: none;
 }
+
+#closeLogin{
+     color: whitesmoke;
+ }
 
 .container {
     display: flex;
@@ -27,55 +30,57 @@ a{
 }
 
 .registerCard {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     width: 100%;
     height: 90%;
-    border-radius: 3vw;
+    border-radius: 20px;
     background-color: whitesmoke;
 }
 
 .registerHeader {
-    font-family: HelveticaNeue-Extended;
-    font-size: 4vh;
+    font-family: HelveticaNeue-BoldExt;
+    color: whitesmoke;
+    font-size: 60px;
+    text-align: center;
     display: flex;
     flex-wrap: wrap;
     align-content: center;
     justify-content: space-between;
     width: 100%;
     height: 15%;
-    border-radius: 3vw 3vw 0 0;
-    background-color: rgba(252, 142, 142, 0.89);
+    border-radius: 20px 20px 0 0;
+    background-color: #981f1f;
     padding-left: 10%;
     padding-right: 10%;
-    padding-top: 1.5vh ;
+    padding-top: 1.5vh;
     margin-bottom: 5vh;
 }
 
-.registerForm {
-    padding: 10%;
-    padding-top: 0;
-}
 
 form{
     display: flex;
     flex-direction: column;
+    align-items: start;
 }
 
 .input-container {
     font-family: HelveticaNeue-Medium;
     position: relative;
-    /*margin-top: 1vh;*/
-    margin-bottom: 2vh;
-    width: 100%;
+    margin-top: 1%;
+    margin-bottom: 1%;
+    width: 80%;
 }
 .col-6 input {
-    font-size: 30px;
+    font-size: 40px;
 }
 
 
 .input-container input {
     font-family: HelveticaNeue-Light;
     padding-left: 10px;
-    font-size: 30px;
+    font-size: 40px;
     width: 100%;
 }
 
@@ -87,37 +92,28 @@ form{
 
 .registerBtn {
     width: 55%;
-    background-color: #4cae4c;
+    background-color: gold;
+    color: whitesmoke;
     align-self: center;
+    margin-top: 2vh;
+    padding: 10px;
     font-family: HelveticaNeue-Condensed;
-    --bs-btn-color: #fff;
-    --bs-btn-padding-x: 0.75rem;
-    --bs-btn-padding-y: 0.375rem;
-    --bs-btn-font-size: 2rem;
-    --bs-btn-border-radius: var(--bs-border-radius);
-    --bs-btn-box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 1px 1px rgba(0, 0, 0, 0.075);
-    --bs-btn-disabled-opacity: 0.65;
-    --bs-btn-focus-box-shadow: 0 0 0 0.25rem rgba(var(--bs-btn-focus-shadow-rgb), .5);
-    padding: var(--bs-btn-padding-y) var(--bs-btn-padding-x);
-    font-size: var(--bs-btn-font-size);
-    font-weight: var(--bs-btn-font-weight);
-    line-height: var(--bs-btn-line-height);
-    color: var(--bs-btn-color);
+    font-size: 55px;
     text-align: center;
     text-decoration: none;
     vertical-align: middle;
     cursor: pointer;
-    user-select: none;
-    border: var(--bs-btn-border-width) solid var(--bs-btn-border-color);
-    border-radius: var(--bs-btn-border-radius);
-    transition: color .15s ease-in-out, background-color .15s ease-in-out, border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+    border: none;
+    border-radius: 3%;
+    box-shadow: inset 0px 0px 50px 7px darkgoldenrod;
 }
 
 .registerBtn:hover {
-    background-color: #41911a;
+    background-color: darkgoldenrod;
 }
 
 .loginSect{
+    width: 80%;
     border-top: 2px solid #8f8e8e;
     padding-top: 2vh;
     font-family: HelveticaNeue-Extended;
@@ -131,35 +127,26 @@ form{
 }
 
 .loginBtn{
-    /*width: 40%;*/
-    background-color: goldenrod;
-    width: 80%;
+    background-color: #7F1919;
+    width: 40%;
+    padding: 10px;
+    margin: 20px;
     align-self: center;
     font-family: HelveticaNeue-Condensed;
-    --bs-btn-color: #fff;
-    --bs-btn-padding-x: 0.75rem;
-    --bs-btn-padding-y: 0.375rem;
-    --bs-btn-font-size: 2rem;
-    --bs-btn-border-radius: var(--bs-border-radius);
-    --bs-btn-box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 1px 1px rgba(0, 0, 0, 0.075);
-    --bs-btn-disabled-opacity: 0.65;
-    --bs-btn-focus-box-shadow: 0 0 0 0.25rem rgba(var(--bs-btn-focus-shadow-rgb), .5);
-    padding: var(--bs-btn-padding-y) var(--bs-btn-padding-x);
-    font-size: var(--bs-btn-font-size);
-    font-weight: var(--bs-btn-font-weight);
-    line-height: var(--bs-btn-line-height);
-    color: var(--bs-btn-color);
+    color:whitesmoke;
+    font-size: 40px;
     text-align: center;
     text-decoration: none;
     vertical-align: middle;
     cursor: pointer;
-    user-select: none;
-    border: var(--bs-btn-border-width) solid var(--bs-btn-border-color);
-    border-radius: var(--bs-btn-border-radius);
-    transition: color .15s ease-in-out, background-color .15s ease-in-out, border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+    border: none;
+    border-radius: 3%;
+    box-shadow: inset 0px 0px 50px 7px #560000;
 }
 
+
 .loginBtn:hover {
-    background-color: darkgoldenrod;
+    background-color: #3b0808;
 }
+
 

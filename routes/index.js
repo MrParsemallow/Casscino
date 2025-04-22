@@ -14,9 +14,35 @@ router.get('/chat', (req, res) => {
     res.render('user/chat')
 })
 
-router.get('/blackjack', (req, res) => {
-    res.render('games/blackjack')
+router.get('/games', (req, res) =>{
+    res.render ('games/overview')
 })
+
+
+router.get('/blackjack', (req, res) => {
+    res.render('games/overview-blackjack')
+})
+
+router.get('/games/blackjack-classic', (req, res) => {
+    res.render('games/blackjack-classic')
+})
+
+router.get('/games/blackjack-retro', (req, res) => {
+    res.render('games/blackjack-retro')
+})
+
+router.get('/games/blackjack-pixel', (req, res) =>{
+    res.render ('games/blackjack-pixel')
+})
+
+router.get('/roulette', (req, res) =>{
+    res.render ('games/overview-roulette')
+})
+
+router.get('/slots', (req, res) =>{
+    res.render ('games/overview-slots')
+})
+
 
 router.route('/login')
     .get((req, res, next) => {
@@ -67,7 +93,4 @@ router.get('/logout', (req, res) =>{
     res.redirect('/')
 })
 
-router.get('/games/overview', (req, res) =>{
-    res.render ('games/overview')
-})
 module.exports = router;

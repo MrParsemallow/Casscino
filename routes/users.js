@@ -11,11 +11,14 @@ const adminController = require("../controllers/adminController");
 // prevent unauthorized access to user routes
 router.use(authenticationService.authenticateJWT)
 
-
+router.get('/overview/:id', (req, res) =>{
+    res.render('user/gameOverview', {userId: req.params.id})
+})
 router.get('/:id', userController.getUser);
 router.get('/edit-user/:id',userController.editUser);
 router.get('/edit-profile/:id', userController.editUserForm);
 router.post('/delete-user/:id', userController.deleteUser);
+
 router.post('/edit-profile/:id', userController.editUser);
 
 
