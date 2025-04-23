@@ -13,7 +13,7 @@ const db = require('./services/database.js');
 const path = require('path');
 const ejs = require('ejs');
 
-const adminRouter = require('./routes/admin');
+
 
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'ejs');
@@ -31,13 +31,16 @@ app.use(express.static('public'));
 
 // router imports
 const indexRouter = require('./routes/index');
+const adminRouter = require('./routes/admin');
 const usersRouter = require('./routes/users');
+const gamesRouter = require('./routes/games');
 
 app.use('/', indexRouter);
 app.use('/login', indexRouter);
 app.use('/register', usersRouter);
 app.use('/user', usersRouter);
 app.use('/admin', adminRouter);
+app.use('/games',gamesRouter)
 
 app.get('/', (req, res) => {
     res.send('Hello Planet!');

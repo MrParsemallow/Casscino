@@ -8,20 +8,20 @@ const ACCESS_TOKEN_SECRET_ADMIN = process.env.ACCESS_TOKEN_SECRET_ADMIN;
 // authenticate function for admin login
 async function authenticateAdmin({username, password}, admins, res){
 
-        const admin = admins.find(a =>{
-            return a.username === username
+    const admin = admins.find(a =>{
+        return a.username === username
 
-        })
-        console.log(" admin checked");
-        if (admin && await checkPassword(password, admin.password)){
-            const accessToken = jwt.sign({id: admin.id, name: admin.name }, ACCESS_TOKEN_SECRET_ADMIN, {expiresIn: '7d'})
-            console.log(" pw checked");
-            res.cookie('accessToken', accessToken);
-            res.redirect('/admin')
-        }
-        else{
-            throw new Error("Not an admin");
-        }
+    })
+    console.log(" admin checked");
+    if (admin && await checkPassword(password, admin.password)){
+        const accessToken = jwt.sign({id: admin.id, name: admin.name }, ACCESS_TOKEN_SECRET_ADMIN, {expiresIn: '7d'})
+        console.log(" pw checked");
+        res.cookie('accessToken', accessToken);
+        res.redirect('/admin')
+    }
+    else{
+        throw new Error("Not an admin");
+    }
 
 }
 
@@ -55,7 +55,7 @@ function authenticateJWT(req, res, next){
     if(token){
         jwt.verify(token, ACCESS_TOKEN_SECRET, (err, user) => {
             if (err){
-                return res.sendStatus(403);
+                return res.redirect('/forbidden');
             }
             req.user = user;
             next();
@@ -74,7 +74,7 @@ function authenticateJWTForAdmin(req, res, next){
     if(token){
         jwt.verify(token, ACCESS_TOKEN_SECRET_ADMIN, (err, user) => {
             if (err){
-                return res.sendStatus(403);
+                return res.redirect('/forbidden');
             }
             req.user = user;
             next();
