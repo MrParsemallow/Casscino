@@ -36,7 +36,7 @@ function editUser(req, res, next) {
  * Controller to add a new user.
  */
 function addUser(req, res, next) {
-    const {username,status, balance} = req.body;
+    const {username, status, balance} = req.body;
 
     adminModel.addUser(username, status, balance)
         .then(() => {
