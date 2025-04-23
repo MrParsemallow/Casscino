@@ -1,41 +1,50 @@
 const jwt = require('jsonwebtoken')
+const bcrypt = require('bcrypt')
 
 const ACCESS_TOKEN_SECRET = process.env.ACCESS_TOKEN_SECRET;
 // admins get their own access token
 const ACCESS_TOKEN_SECRET_ADMIN = process.env.ACCESS_TOKEN_SECRET_ADMIN;
 
 // authenticate function for admin login
-function authenticateAdmin({username, password}, admins, res){
-    return new Promise((resolve, reject) => {
-        const admin = admins.find(a =>{
-            return a.username === username && a.password === password
-        })
-        if (admin){
-            const accessToken = jwt.sign({id: admin.id, name: admin.name }, ACCESS_TOKEN_SECRET_ADMIN, {expiresIn: '7d'})
+async function authenticateAdmin({username, password}, admins, res){
 
+        const admin = admins.find(a =>{
+            return a.username === username
+
+        })
+        console.log(" admin checked");
+        if (admin && await checkPassword(password, admin.password)){
+            const accessToken = jwt.sign({id: admin.id, name: admin.name }, ACCESS_TOKEN_SECRET_ADMIN, {expiresIn: '7d'})
+            console.log(" pw checked");
             res.cookie('accessToken', accessToken);
             res.redirect('/admin')
         }
         else{
-            return reject('Admin not found!');
+            throw new Error("Not an admin");
         }
-    })
+
 }
 
-function authenticateUser({username, password}, users, res){
+async function authenticateUser({username, password}, users, res){
     const user = users.find(u => {
-        return u.username === username && u.password === password
+        return u.username === username
     });
-    if(user){
+    console.log(" user checked");
+    if(user && await checkPassword(password, user.password)){
         // Generate an access token
         const accessToken = jwt.sign({id: user.id, name: user.name }, ACCESS_TOKEN_SECRET, {expiresIn: '7d'})
-
+        console.log(" user pw checked");
         res.cookie('accessToken', accessToken);
-        res.redirect('/user/' + user.id)
+        // res.redirect('/user/' + user.id)
+        const userId = encodeURIComponent(user.id)
+        // pass userId to routing through url
+        // should be changed in the future
+        // massive security issue
+        res.redirect('user/overview/'+userId);
 
     }
     else{
-        res.send('Username or password incorrect');
+        res.redirect('/login?error=true'); //redirect to pop-up
     }
 }
 
@@ -74,6 +83,12 @@ function authenticateJWTForAdmin(req, res, next){
     else{
         res.sendStatus(401)
     }
+}
+
+async function checkPassword(password, hash){
+    console.log(" password");
+    let pw = await bcrypt.compare(password, hash)
+    return pw;
 }
 
 module.exports = {

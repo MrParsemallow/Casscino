@@ -1,3 +1,4 @@
+const bcrypt = require("bcrypt");
 const db = require('../services/database').config;
 
 let getAdmins = () => new Promise((resolve, reject) => {
@@ -54,7 +55,10 @@ let deleteUser = (id) => new Promise((resolve, reject) =>{
 
 
 
-let updateUser = (username, email, password, date_of_birth, firstname, lastname, country, vip_level, balance, id) => new Promise((resolve, reject) =>{
+let updateUser = (username, email, password, date_of_birth, firstname, lastname, country, vip_level, balance, id) => new Promise(async (resolve, reject) =>{
+    if(!isHashed(password)){
+        password = await bcrypt.hashSync(password, 10);
+    }
     db.query("UPDATE casino_users SET username = ?, email = ?, password = ?, date_of_birth = ?, firstname = ?, lastname = ?, country = ?, vip_level = ?, balance = ? WHERE id = ?",
         [username, email, password, date_of_birth, firstname, lastname, country,vip_level, balance, id], (err, results) =>{
             if(err){
@@ -69,6 +73,11 @@ let updateUser = (username, email, password, date_of_birth, firstname, lastname,
             }
         });
 });
+
+function isHashed(password) {
+    return typeof password === 'string' && password.startsWith('$2') && password.length === 60;
+}
+
 module.exports = {
     getUsers,
     getAdmins,

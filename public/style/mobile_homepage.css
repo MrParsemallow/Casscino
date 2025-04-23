@@ -1,0 +1,244 @@
+/*@import url("./fonts.css");*/
+
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    body {
+        display: flex;
+        align-content: center;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+    }
+
+@media screen and (min-width: 200px) and (max-width: 767px)  {
+    .content{
+        display: flex;
+        flex-direction: column;
+    }
+    /*.container{*/
+    /*}*/
+    .btn{
+        background-color: black;
+        width: 16vw;
+        height: 3vw;
+        font-size: 1.5vw;
+    }
+
+    .btn:hover{
+        background-color: darkgoldenrod;
+    }
+
+    #nav01 {
+        z-index: 1;
+        width: 100%;
+        height: 7vw;
+        position:fixed ;
+        max-height: 7%;
+        display: flex;
+        background-color: #7F1919;
+        /*scroll-behavior: inherit;*/
+    }
+
+    .container {
+        max-width: 100%;
+        display: flex;
+        margin-left: 3vw;
+        margin-right: 3vw;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-content: space-around;
+        align-items: center;
+        text-decoration: none;
+    }
+
+    .navbar-brand {
+        margin-left: 3vw;
+        font-size: 2vw;
+        font-family: HelveticaNeue-Extended;
+        color: whitesmoke;
+        align-self: start;
+    }
+
+    .navbar-brand:hover{
+        color: whitesmoke;
+    }
+
+    #interactive{
+        width: 18vw;
+        display: flex;
+        justify-content: space-between;
+        align-content: space-between;
+        margin-right:3vw;
+    }
+
+    .user-profile {
+        width: 7vw;
+        height: 2vw;
+        border-radius: 15%;
+        cursor: pointer;
+        transition: 0.3s ease;
+        background: linear-gradient(to bottom right, gold 0%, rgba(46, 142, 255, 0) 30%);
+        background-color: rgba(46, 142, 255, 0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .user-profile p{
+        margin: 0;
+    }
+
+    .user-profile:hover,
+    .user-profile:focus {
+        background-color: gold;
+        box-shadow: 0 0 3vh gold;
+        outline: none;
+    }
+
+    .user-profile-inner {
+        width: 8vw;
+        height: 2.4vw;
+        border-radius: 40px;
+        background-color: #551018;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
+        color: #fff;
+        font-weight: 600;
+    }
+    .user-profile-inner svg {
+        width: 1vw;
+        fill: #fff;
+    }
+    .user-profile-inner p {
+        font-size: 1vw;
+        fill: #fff;
+    }
+
+    #SignUp{
+        background-color: goldenrod;
+    }
+    #Button{
+        text-decoration: none;
+    }
+    #nav02{
+        z-index: 1;
+        width: 100%;
+        height: 4vw;
+        max-height: 4vw;
+        position: fixed;
+        top:7%;
+        display: flex;
+        justify-content: space-around;
+        background-color: #551018;
+    }
+
+    #background-container{
+        position: relative;
+        background-attachment: fixed;
+        width: 100%;
+        height: 100%;
+        background-color: #7F1919;
+        background-image: url('../assets/SuitPattern.png');
+        background-repeat: repeat-y;
+        background-size: cover;
+        background-position: center;
+    }
+
+    .signUpBonus{
+        width: 85%;
+        flex-shrink: 0;
+        position: sticky;
+        aspect-ratio: 18/7;
+        border-radius: 0% 0% 60% 60%;
+        /*background: url(<path-to-image>) lightgray 50% / cover no-repeat;*/
+        box-shadow: 0px 4px 32.8px 40px rgba(0, 0, 0, 0.21);
+    }
+
+    p{
+        align-self: center;
+    }
+    #textBox{
+        font-family: "HelveticaNeue-Extended";
+        color: whitesmoke;
+        align-self: center;
+        /*flex-direction: column;*/
+        font-size: 1.5vw;
+        margin-top: 5%;
+        margin-left: 15%;
+        margin-right: 15%;
+        margin-bottom: 5%;
+    }
+
+    #PP{
+        display: flex;
+        justify-content: space-evenly;
+        flex-direction: row;
+        margin: 5%;
+    }
+    .PPS01{
+        /*Optimal Ratio: 0.6887:1 = */
+        width: 350px;
+        height: 510px;
+    }
+
+    .light {
+        font-family: "Helvetica Neue";
+        font-size: 1vw;
+        font-weight: lighter;
+        margin: 0;
+    }
+
+    #carousel{
+        display: flex;
+        justify-content: center;
+    }
+    .card {
+        display: flex;
+        height: 90%;
+        transition: 0.4s ease-out;
+        left: 0px;
+    }
+    .card:not(:first-child) {
+        margin-left: -50px;
+    }
+    .card:hover {
+        transform: translateY(-20px);
+        transition: 0.4s ease-out;
+    }
+    .card:hover ~ .card {
+        left: 50px;
+        transition: 0.4s ease-out;
+    }
+
+    .gameTypeTxt {
+        margin-left: 20%;
+        margin-right: 20%;
+        margin-top: 5%;
+        font-family: "HelveticaNeue-Extended";
+        color: whitesmoke;
+        font-size: 2vw;
+        text-align: left;
+    }
+    /*#carouselTxt{*/
+    /*}*/
+    footer{
+        background-color: #7F1919;
+        color: whitesmoke;
+        width: 100%;
+        text-align: center;
+        justify-content: center;
+        max-height: 8vh;
+        margin-top: 5%;
+    }
+    .foot-text{
+
+    }
+}
