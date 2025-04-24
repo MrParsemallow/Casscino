@@ -16,7 +16,7 @@ function registerUser(req, res, next) {
         })
         .catch(err => {
             console.error("Register failed", err);
-            res.sendStatus(500)
+            res.redirect('/error?code=500&message=Internal+Server+Error');
         });
 }
 
@@ -30,7 +30,7 @@ function editUserForm(req, res, next) {
         })
         .catch(err => {
             console.error("Error fetching user for edit:", err);
-            res.sendStatus(500);
+            res.redirect('/error?code=500&message=Internal+Server+Error');
         });
 }
 
@@ -40,7 +40,7 @@ function editUser(req, res, next) {
         .then(() => res.redirect('/user/' + req.params.id))  // Redirect to updated profile
         .catch(err => {
             console.error("Error updating user:", err);
-            res.sendStatus(500);
+            res.redirect('/error?code=500&message=Internal+Server+Error');
         });
 }
 
