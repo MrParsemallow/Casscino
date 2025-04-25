@@ -1,41 +1,65 @@
+// Import JWT for token generation and bcrypt for password hashing
 const jwt = require('jsonwebtoken')
 const bcrypt = require('bcrypt')
 
-const ACCESS_TOKEN_SECRET = process.env.ACCESS_TOKEN_SECRET;
-// admins get their own access token
-const ACCESS_TOKEN_SECRET_ADMIN = process.env.ACCESS_TOKEN_SECRET_ADMIN;
+// Secret keys for signing tokens
+const ACCESS_TOKEN_SECRET = process.env.ACCESS_TOKEN_SECRET; // for regular users
+const ACCESS_TOKEN_SECRET_ADMIN = process.env.ACCESS_TOKEN_SECRET_ADMIN; // for admins
 
-// authenticate function for admin login
+/**
+ * Authenticate admin credentials
+ */
 async function authenticateAdmin({username, password}, admins, res){
-
-    const admin = admins.find(a =>{
+    // Find the admin by username
+    const admin = admins.find(a => {
         return a.username === username
-
     })
     console.log(" admin checked");
+
+    // If admin exists and password matches
     if (admin && await checkPassword(password, admin.password)){
-        const accessToken = jwt.sign({id: admin.id, name: admin.name, role: "admin"  }, ACCESS_TOKEN_SECRET_ADMIN, {expiresIn: '7d'})
+        // Generate admin access token
+        const accessToken = jwt.sign(
+            {id: admin.id, name: admin.name, role: "admin"},
+            ACCESS_TOKEN_SECRET_ADMIN,
+            {expiresIn: '7d'}
+        )
         console.log(" pw checked");
+
+        // Respond with token and redirect URL
         res.json({
             token: accessToken,
             redirectUrl: '/admin/overview'
         });
     }
     else{
+        // If authentication fails, throw error
         throw new Error("Not an admin");
     }
-
 }
 
+
+/**
+ * Authenticate user credentials
+ */
 async function authenticateUser({username, password}, users, res){
+    // Find the user by username
     const user = users.find(u => {
         return u.username === username
     });
     console.log(" user checked");
+
+    // If user exists and password matches
     if(user && await checkPassword(password, user.password)){
-        // Generate an access token
-        const accessToken = jwt.sign({id: user.id, name: user.name, role: "user" }, ACCESS_TOKEN_SECRET, {expiresIn: '7d'})
+        // Generate user access token
+        const accessToken = jwt.sign(
+            {id: user.id, name: user.name, role: "user"},
+            ACCESS_TOKEN_SECRET,
+            {expiresIn: '7d'}
+        )
         console.log(" user pw checked");
+
+        // Respond with token and redirect URL
         res.json({
             token: accessToken,
             redirectUrl: '/user/overview'
@@ -43,38 +67,57 @@ async function authenticateUser({username, password}, users, res){
 
     }
     else{
-        res.redirect('/login?error=true'); //redirect to pop-up
+        // On failure, redirect to login with error query
+        res.redirect('/login?error=true'); // redirect to pop-up
     }
 }
 
+
+/**
+ * Middleware to authenticate JWT tokens
+ */
 function authenticateJWT(req, res, next) {
+    console.log("Authorization Header:", req.headers.authorization);
     const authHeader = req.headers.authorization;
     if (!authHeader || !authHeader.startsWith('Bearer ')) {
+
         return res.status(401).json({ message: 'No token provided' });
     }
 
     const token = authHeader.split(' ')[1];
+
     try {
-        const decoded = jwt.verify(token, process.env.ACCESS_TOKEN_SECRET);
+        // Try verifying with admin secret
+        let decoded = jwt.verify(token, process.env.ACCESS_TOKEN_SECRET_ADMIN);
         req.user = decoded;
-        next();
-    } catch {
-        return res.status(403).json({ message: 'Invalid or expired token' });
+        return next();
+    } catch (err1) {
+        try {
+            // Try verifying with user secret
+            let decoded = jwt.verify(token, process.env.ACCESS_TOKEN_SECRET);
+            req.user = decoded;
+            return next();
+        } catch (err2) {
+            return res.status(403).json({ message: 'Invalid or expired token' });
+        }
     }
 }
 
 
 
-
+/**
+ * Compare plaintext password with hashed password
+ */
 async function checkPassword(password, hash){
     console.log(" password");
     let pw = await bcrypt.compare(password, hash)
     return pw;
 }
 
+
+// Export all functions
 module.exports = {
     authenticateUser,
     authenticateAdmin,
     authenticateJWT,
-
 }

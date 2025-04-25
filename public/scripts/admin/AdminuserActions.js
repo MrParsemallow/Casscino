@@ -1,33 +1,36 @@
+// Wait until the DOM is fully loaded
 document.addEventListener('DOMContentLoaded', () => {
-    const token = localStorage.getItem('jwt');
-    if (!token) return (window.location.href = '/login');
+    if (!TokenHandler.has()) {
+        return window.location.href = '/login';
+    }
 
     fetch('/admin/api/data', {
         headers: {
-            Authorization: 'Bearer ' + token
+            Authorization: TokenHandler.bearer()
         }
     })
-        .then(res => {
-            if (!res.ok) throw new Error('Not authorized');
-            return res.json();
-        })
+        .then(res => res.json())
         .then(data => {
-            document.getElementById('welcomeMessage').textContent = `Hello, ${data.user.name}`;
-            // render user list etc.
+            console.log('Authenticated as:', data.user);
         })
         .catch(err => {
-            console.error('Auth failed:', err);
+            console.error('Auth error:', err);
             window.location.href = '/login';
         });
 });
 
-document.addEventListener('DOMContentLoaded', function () {
-    const deleteButtons = document.querySelectorAll('.delete-form button');
 
+
+// Wait again for DOM to handle delete buttons separately
+document.addEventListener('DOMContentLoaded', function () {
+    const deleteButtons = document.querySelectorAll('.delete-form button'); // Get all delete buttons
+
+    // Attach click handler to each delete button
     deleteButtons.forEach(button => {
         button.addEventListener('click', function () {
-            const userId = this.getAttribute('data-user-id');
+            const userId = this.getAttribute('data-user-id'); // Get user ID from data attribute
 
+            // Show SweetAlert confirmation before delete
             Swal.fire({
                 title: 'Are you sure?',
                 text: "This action cannot be undone!",
@@ -39,10 +42,10 @@ document.addEventListener('DOMContentLoaded', function () {
                 reverseButtons: true
             }).then((result) => {
                 if (result.isConfirmed) {
+                    // If confirmed, submit the delete form
                     document.getElementById(`delete-form-${userId}`).submit();
                 }
             });
         });
     });
 });
-
