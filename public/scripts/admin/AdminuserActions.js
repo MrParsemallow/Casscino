@@ -1,3 +1,5 @@
+
+
 document.addEventListener('DOMContentLoaded', function () {
     const deleteButtons = document.querySelectorAll('.delete-form button');
 
@@ -22,3 +24,4 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 });
+
