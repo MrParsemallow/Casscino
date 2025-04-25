@@ -1,28 +1,62 @@
-
+// Immediately process token from ?token=... in URL (optional entry point)
 (function () {
     const params = new URLSearchParams(window.location.search);
     const token = params.get('token');
-    console.log("hejo its function");
 
-    if (token) {
-        try {
-            const decoded = JSON.parse(atob(token.split('.')[1]));
-            const role = decoded.role;
+    if (!token) return;
 
-            // Store based on role
-            if (role === 'admin') {
-                localStorage.setItem('admin_jwt', token);
-            } else if (role === 'user') {
-                localStorage.setItem('user_jwt', token);
-            }
+    try {
+        const decoded = JSON.parse(atob(token.split('.')[1]));
+        const role = decoded.role || 'user'; // fallback
 
-            // Clean up the URL
-            const cleanUrl = window.location.origin + window.location.pathname;
-            window.history.replaceState({}, document.title, cleanUrl);
-        } catch (e) {
-            console.error("Invalid JWT", e);
-        }
+        TokenHandler.set(token, role);
+
+        // Clean up URL
+        const cleanUrl = window.location.origin + window.location.pathname;
+        window.history.replaceState({}, document.title, cleanUrl);
+    } catch (e) {
+        console.error('Invalid JWT:', e);
     }
-
-
 })();
+
+// 🔐 Reusable Token Utility
+const TokenHandler = {
+    key: 'jwt',
+
+    set(token, role = 'user') {
+        // Optional: per-role keys if needed
+        // localStorage.setItem(`${role}_jwt`, token);
+        localStorage.setItem(this.key, token);
+    },
+
+    get() {
+        return localStorage.getItem(this.key);
+    },
+
+    has() {
+        return !!this.get();
+    },
+
+    remove() {
+        localStorage.removeItem(this.key);
+    },
+
+    decode() {
+        try {
+            const token = this.get();
+            return token ? JSON.parse(atob(token.split('.')[1])) : null;
+        } catch {
+            return null;
+        }
+    },
+
+    getRole() {
+        const decoded = this.decode();
+        return decoded?.role || null;
+    },
+
+    bearer() {
+        const token = this.get();
+        return token ? `Bearer ${token}` : null;
+    }
+};

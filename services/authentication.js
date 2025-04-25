@@ -14,10 +14,12 @@ async function authenticateAdmin({username, password}, admins, res){
     })
     console.log(" admin checked");
     if (admin && await checkPassword(password, admin.password)){
-        const accessToken = jwt.sign({id: admin.id, name: admin.name }, ACCESS_TOKEN_SECRET_ADMIN, {expiresIn: '7d'})
+        const accessToken = jwt.sign({id: admin.id, name: admin.name, role: "admin"  }, ACCESS_TOKEN_SECRET_ADMIN, {expiresIn: '7d'})
         console.log(" pw checked");
-        res.cookie('accessToken', accessToken);
-        res.redirect('/admin')
+        res.json({
+            token: accessToken,
+            redirectUrl: '/admin/overview'
+        });
     }
     else{
         throw new Error("Not an admin");
@@ -32,15 +34,12 @@ async function authenticateUser({username, password}, users, res){
     console.log(" user checked");
     if(user && await checkPassword(password, user.password)){
         // Generate an access token
-        const accessToken = jwt.sign({id: user.id, name: user.name }, ACCESS_TOKEN_SECRET, {expiresIn: '7d'})
+        const accessToken = jwt.sign({id: user.id, name: user.name, role: "user" }, ACCESS_TOKEN_SECRET, {expiresIn: '7d'})
         console.log(" user pw checked");
-        res.cookie('accessToken', accessToken);
-        // res.redirect('/user/' + user.id)
-        const userId = encodeURIComponent(user.id)
-        // pass userId to routing through url
-        // should be changed in the future
-        // massive security issue
-        res.redirect('user/overview/'+userId);
+        res.json({
+            token: accessToken,
+            redirectUrl: '/user/overview'
+        });
 
     }
     else{
@@ -48,42 +47,24 @@ async function authenticateUser({username, password}, users, res){
     }
 }
 
-function authenticateJWT(req, res, next){
-    // save the value of the accessToken cookie into a variable
-    const token = req.cookies['accessToken'];
-
-    if(token){
-        jwt.verify(token, ACCESS_TOKEN_SECRET, (err, user) => {
-            if (err){
-                return res.redirect('/forbidden');
-            }
-            req.user = user;
-            next();
-        });
+function authenticateJWT(req, res, next) {
+    const authHeader = req.headers.authorization;
+    if (!authHeader || !authHeader.startsWith('Bearer ')) {
+        return res.status(401).json({ message: 'No token provided' });
     }
-    else{
-        res.sendStatus(401)
+
+    const token = authHeader.split(' ')[1];
+    try {
+        const decoded = jwt.verify(token, process.env.ACCESS_TOKEN_SECRET);
+        req.user = decoded;
+        next();
+    } catch {
+        return res.status(403).json({ message: 'Invalid or expired token' });
     }
 }
 
-// jwt authentication for admins
-function authenticateJWTForAdmin(req, res, next){
-    // save the value of the accessToken cookie into a variable
-    const token = req.cookies['accessToken'];
 
-    if(token){
-        jwt.verify(token, ACCESS_TOKEN_SECRET_ADMIN, (err, user) => {
-            if (err){
-                return res.redirect('/forbidden');
-            }
-            req.user = user;
-            next();
-        });
-    }
-    else{
-        res.sendStatus(401)
-    }
-}
+
 
 async function checkPassword(password, hash){
     console.log(" password");
@@ -95,5 +76,5 @@ module.exports = {
     authenticateUser,
     authenticateAdmin,
     authenticateJWT,
-    authenticateJWTForAdmin
+
 }

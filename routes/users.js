@@ -6,7 +6,7 @@ const userController = require('../controllers/userController');
 const upload = require('../services/multer');
 
 const authenticationService = require('../services/authentication.js')
-const adminController = require("../controllers/adminController");
+
 
 // prevent unauthorized access to user routes
 router.use(authenticationService.authenticateJWT)

@@ -4,10 +4,16 @@ const adminController = require('../controllers/adminController');
 const authenticationService = require('../services/authentication.js')
 
 // prevent users from accessing admin routes
-router.use(authenticationService.authenticateJWTForAdmin)
+router.use(authenticationService.authenticateJWT)
 
+router.get('/api/data', (req, res) => {
+    res.json({
+        message: 'Welcome, admin!',
+        user: req.user
+    });
+});
 
-router.get('/', adminController.getUsers);
+router.get('/overview', adminController.getUsers);
 
 router.post('/add-user', adminController.addUser);
 router.post('/delete-user/:id', adminController.deleteUser);
