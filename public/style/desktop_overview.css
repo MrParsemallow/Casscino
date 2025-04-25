@@ -12,6 +12,8 @@ body, html {
     display: flex;
     flex-direction: column;
     min-height: 100vh;
+    font-size: 16px;
+    overflow-x: hidden;
 }
 
 a {
@@ -29,17 +31,20 @@ a {
     /*background-position: center;*/
 }
 
-#nav01 {
+#nav {
     width: 100vw;
-    height: clamp(50px, 7vw, 110px);
+    height: 56px;
     position: fixed;
     display: flex;
     background-color: #7F1919;
     z-index: 1000;
-    box-shadow: 0px -20px 40px 11px black;;
+    box-shadow: 0 -20px 40px 11px black;
+    padding: 0 3vw;
+    justify-content: space-between;
+    align-items: center;
 }
 
-.container {
+/*.container {
     width: 100vw;
     height: clamp(50px, 7vw, 100px);
     display: flex;
@@ -51,10 +56,13 @@ a {
     align-content: space-around;
     align-items: center;
     text-decoration: none;
-}
+}*/
+ hr{
+     width: 90%
+ }
 
 .navbar-brand {
-    font-size: clamp(24px, 5vw, 80px);
+    font-size: 40px;
     font-family: HelveticaNeue-BoldExt;
     color: whitesmoke;
     align-self: start;
@@ -66,14 +74,17 @@ a {
 }
 
 #interactive {
-    width: clamp(200px, 23vw, 1000px);
+    width: max-content;
+    display: flex;
+    gap: 40px;
+    /*width: clamp(200px, 23vw, 1000px);
     height: clamp(50px, 7vw, 110px);
     display: flex;
     flex-direction: row;
     align-content: space-between;
     justify-content: space-around;
     align-items: center;
-    margin-right: 3vw;
+    margin-right: 3vw;*/
 }
 
 #about-us {
@@ -84,17 +95,17 @@ a {
 }
 
 #homepage-container {
-    margin-top: clamp(50px ,7vw, 110px);
+    margin-top: 50px;
     background-color: #ffffff;
     display: flex;
     flex-direction: row;
-    margin-left: 550px;
+    margin-left: 300px;
 }
 
 #menu {
     position: fixed;
     display: flex;
-    width: 550px;
+    width: 300px;
     height: 100%;
     flex-direction: column;
     background-color: #981f1f;
@@ -107,7 +118,7 @@ a {
     display: none;
 }
 
-@media (max-width: 2025px) {
+@media (max-width: 1000px) {
     #menu {
         display: none; /* Hide the menu */
         position: fixed;
@@ -142,6 +153,7 @@ a {
     }
 }
 
+
 @keyframes slideIn {
     from { left: -30%; }
     to { left: 0; }
@@ -155,8 +167,8 @@ a {
 
 #user-display {
     padding: 10%;
-    height: clamp(350px ,15vw ,450px);
-    width: clamp(350px ,15vw ,450px);
+    height: 300px;
+    width: 250px;
     display: flex;
     flex-direction: column;
     margin-top: 11vh;
@@ -172,7 +184,7 @@ a {
     /* ratio 1,207:1*/
     height: 160px;
     width: 160px;
-    margin-bottom: 3vh;
+    margin-bottom: 15px;
     border-radius: 100%;
 }
 
@@ -186,15 +198,19 @@ a {
     align-items: center;
     flex-direction: column;
 }
+
 .user-text p {
-    padding: 10px;
+    padding: 5px;
 }
 #username{
-    font-size: clamp(32px, 3vw, 42px);
+    font-size: 40px
+}
+#currency{
+    font-size: 22px;
 }
 
 .break {
-    margin-top: 85px;
+    margin-top: 40px;
     width: 85%;
     height: 0.3vh;
     background-color: beige;
@@ -204,12 +220,11 @@ a {
 }
 
 #pages {
-    margin-top: 70px;
+    margin-top: 30px;
     width: clamp(350px,40vw,550px);
 }
 
 #tabs {
-    margin-left: 120px;
     display: flex;
     flex-direction: column;
     width: 100%;
@@ -217,15 +232,15 @@ a {
 }
 
 .tab {
-    margin: 15px;
+    margin: 5px;
     display: flex;
     flex-direction: row;
     align-items: center;
-    font-size: 30px;
+    font-size: 24px;
 }
 
 .icon {
-    width: clamp(40px, 6vw, 100px);
+    width: 60px;
 }
 
 .tab-text {
@@ -283,10 +298,9 @@ a {
 .PPS01 {
     /*Optimal Ratio: 0.6887:1 = */
     border-radius: 5%;
-    width: 358px;
-    height: 520px;
-    margin-right: clamp(20px, 4vw, 100px);
-    margin-left: clamp(20px, 4vw, 100px);
+    width: 275px;
+    height: 400px;
+    margin: 0 50px;
 }
 
 @media (max-width: 1500px) {
@@ -359,7 +373,8 @@ footer > div {
 footer p {
     margin: 0.3em 0;
     font-family: HelveticaNeue-Thin;
-    font-size: clamp(20px, 2vw, 30px);
+    font-size: 12px;
+    letter-spacing: 1px;
     font-weight: lighter;
 }
 
