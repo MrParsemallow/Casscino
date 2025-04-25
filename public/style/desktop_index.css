@@ -31,7 +31,7 @@ a {
 
 #nav01 {
     width: 100vw;
-    height: clamp(50px, 7vw, 110px);
+    height: clamp(50px, 3vw, 110px);
     position: fixed;
     display: flex;
     background-color: #7F1919;
@@ -41,7 +41,7 @@ a {
 
 .container {
     width: 100vw;
-    height: clamp(50px, 7vw, 100px);
+    height: clamp(50px, 3vw, 100px);
     display: flex;
     margin-left: 3vw;
     margin-right: 3vw;
