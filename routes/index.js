@@ -50,7 +50,7 @@ router.get('/error', (req, res) => {
 router.get('/forbidden', (req, res) => {
     res.render('shared/forbidden')
 })
-
+// add login route
 router.route('/login')
     .get((req, res, next) => {
         res.render('shared/login', { error: req.query.error === 'true' });
@@ -68,6 +68,9 @@ router.route('/login')
                 const users = await adminModels.getUsers();
 
                 // Authenticate as normal user
+                // req.body => comes from the login.ejs that form posts username & password
+                // users => comes from the userModel
+                // res => is needed for sending the response from the authenticationService
                 return await authenticationService.authenticateUser(req.body, users, res);
 
             } catch (userErr) {
@@ -94,6 +97,7 @@ router.get('/cookies', (req, res) => {
     res.send('Counter is now at ' + counter);
 })
 
+// logout route
 router.get('/logout', (req, res) =>{
     // remove accessToken and set maxAge to 0, redirect to landing page
     res.cookie('accessToken', '', {maxAge: 0});

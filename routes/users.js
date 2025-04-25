@@ -5,10 +5,13 @@ const router = express.Router();
 const userController = require('../controllers/userController');
 const upload = require('../services/multer');
 
+// require authenticationService from the authentication file
 const authenticationService = require('../services/authentication.js')
 const adminController = require("../controllers/adminController");
 
 // prevent unauthorized access to user routes
+// will be checked everytime the user wants to access any of the routes that are "defined" afterwards
+
 router.use(authenticationService.authenticateJWT)
 
 router.get('/overview/:id', (req, res) =>{

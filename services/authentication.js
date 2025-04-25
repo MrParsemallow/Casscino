@@ -1,3 +1,4 @@
+// import jsonwebtoken
 const jwt = require('jsonwebtoken')
 const bcrypt = require('bcrypt')
 
@@ -24,22 +25,31 @@ async function authenticateAdmin({username, password}, admins, res){
     }
 
 }
-
+// req-body => {username, password}
 async function authenticateUser({username, password}, users, res){
+    // check through the users array
     const user = users.find(u => {
-        return u.username === username
+        // if user in the current iteration passes the check: u.username === username
+        // u.username has to match up with the input fields (name="username") in the login.ejs
+        // return u.email === username && u.password === password;
+        return u.username === username // return that one user in the current iteration, when condition is met
     });
     console.log(" user checked");
+    // if user exists and the checkPassword has successfully returned true
+    // await just means it waits until checkPassword operation has been finished
+    // checkPassword just compares the hashed password with bcrypt library
     if(user && await checkPassword(password, user.password)){
         // Generate an access token
+        // pass id and username in the payload of the
         const accessToken = jwt.sign({id: user.id, name: user.name }, ACCESS_TOKEN_SECRET, {expiresIn: '7d'})
         console.log(" user pw checked");
+        // set cookie called accessToken with value of accessToken
         res.cookie('accessToken', accessToken);
         // res.redirect('/user/' + user.id)
         const userId = encodeURIComponent(user.id)
         // pass userId to routing through url
         // should be changed in the future
-        // massive security issue
+        // could be a security issue if it is not checked if current user matches the id
         res.redirect('user/overview/'+userId);
 
     }
@@ -49,10 +59,10 @@ async function authenticateUser({username, password}, users, res){
 }
 
 function authenticateJWT(req, res, next){
-    // save the value of the accessToken cookie into a variable
+    // save the value of the accessToken cookie into token variable
     const token = req.cookies['accessToken'];
-
     if(token){
+        // if there is a token, verify it, set the user object, and proceed to the next function
         jwt.verify(token, ACCESS_TOKEN_SECRET, (err, user) => {
             if (err){
                 return res.redirect('/forbidden');
@@ -62,6 +72,7 @@ function authenticateJWT(req, res, next){
         });
     }
     else{
+        // if there is no token send status 401 (unauthorized)
         res.sendStatus(401)
     }
 }
