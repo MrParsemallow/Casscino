@@ -1,15 +1,23 @@
 // Import the user model and admin model to interact with the database
 const userModel = require('../models/userModels');
-const adminModel = require("../models/adminModels");
 
 
 /**
  * Controller to get a single user's profile
  */
 function getUser(req, res, next) {
-    userModel.getUser(req.params.id) // retrieve the user’s details from the database
-        .then(user => res.render('user/profile', {user})) // If successful, render the profile view with the user data
-        .catch(err => res.sendStatus(500)); // If error, respond with 500 Internal Server Error
+    console.log(req.user);
+    userModel.getUser(req.user.id) // ✅ Use JWT user id
+        .then(user => {
+            if (!user) {
+                return res.redirect('/login'); // ❗ Optional: If no user found
+            }
+            res.render('user/profile', { user }); // ✅ Pass user to EJS
+        })
+        .catch(err => {
+            console.error(err);
+            res.sendStatus(500); // ❗ Handle server error
+        });
 }
 
 

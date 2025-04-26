@@ -1,6 +1,7 @@
 // Immediately process token from ?token=... in URL (optional entry point)
 (function () {
-    const params = new URLSearchParams(window.location.search);
+    const params = new URLSearchParams(window.location.search)
+    console.log(params);
     const token = params.get('token');
 
     if (!token) return;
@@ -18,6 +19,33 @@
         console.error('Invalid JWT:', e);
     }
 })();
+
+document.addEventListener('DOMContentLoaded', () => {
+    const token = TokenHandler.get(); // or localStorage.getItem('jwt')
+    console.log("Token from storage:", token);
+
+    if (!TokenHandler.has()) {
+        return window.location.href = '/login';
+
+    }
+
+    fetch('/admin/api/data', {
+        headers: {
+            Authorization: TokenHandler.bearer()
+        }
+    })
+        .then(res => res.json())
+        .then(data => {
+            console.log('Authenticated as:', data.user);
+        })
+        .catch(err => {
+            console.error('Auth error:', err);
+            if(TokenHandler.getRole() === 'user') {
+                return window.location.href = '/forbidden';
+            }
+            return window.location.href = '/login'
+        });
+});
 
 // 🔐 Reusable Token Utility
 const TokenHandler = {
@@ -39,6 +67,7 @@ const TokenHandler = {
 
     remove() {
         localStorage.removeItem(this.key);
+        window.location.href = '/';
     },
 
     decode() {

@@ -94,10 +94,6 @@ router.get('/cookies', (req, res) => {
     res.send('Counter is now at ' + counter);
 })
 
-router.get('/logout', (req, res) =>{
-    // remove accessToken and set maxAge to 0, redirect to landing page
-    res.cookie('accessToken', '', {maxAge: 0});
-    res.redirect('/')
-})
+
 
 module.exports = router;

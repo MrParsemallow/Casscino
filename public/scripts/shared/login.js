@@ -39,17 +39,17 @@ async function loginHandler(event) {
         // 🚀 Redirect user to the protected page
         window.location.href = data.redirectUrl; // usually /admin
     } catch (err) {
-        console.error('Login error:', err); // Log the error
-        alert('Login failed. Please check your credentials.'); // Show user-friendly alert
+
+        const alertEl = document.querySelector('.alert'); // Select alert element
+        if (alertEl) {
+            setTimeout(() => {
+                const alert = bootstrap.Alert.getOrCreateInstance(alertEl); // Get or create alert instance
+                alert.close(); // Auto-close after 3 seconds
+            }, 3000);
+        }
     }
 }
 
 
 // Handle auto-dismiss of bootstrap alert messages
-const alertEl = document.querySelector('.alert'); // Select alert element
-if (alertEl) {
-    setTimeout(() => {
-        const alert = bootstrap.Alert.getOrCreateInstance(alertEl); // Get or create alert instance
-        alert.close(); // Auto-close after 3 seconds
-    }, 3000);
-}
+

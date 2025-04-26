@@ -18,11 +18,9 @@
 <nav class="navbar navbar-dark bg-dark px-4 mb-4 rounded shadow">
     <div class="container-fluid">
         <span class="navbar-brand mb-0 h1">Admin Dashboard</span>
-        <form action="/logout"  class="d-flex">
-            <button class="btn btn-outline-danger" type="submit">
+            <button class="btn btn-outline-danger" onclick=TokenHandler.remove()>
                 <i class="bi bi-box-arrow-right"></i> Logout
             </button>
-        </form>
     </div>
 </nav>
 
@@ -94,8 +92,8 @@
         </tbody>
     </table>
 </div>
+<script src="/scripts/admin/authTokenHandlerAdmin.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-<script src="/scripts/authTokenHandler.js"></script>
 <script src="/scripts/admin/AdminuserActions.js"></script>
 </body>
 </html>

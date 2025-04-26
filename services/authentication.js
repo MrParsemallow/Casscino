@@ -20,7 +20,7 @@ async function authenticateAdmin({username, password}, admins, res){
     if (admin && await checkPassword(password, admin.password)){
         // Generate admin access token
         const accessToken = jwt.sign(
-            {id: admin.id, name: admin.name, role: "admin"},
+            {id: admin.id, name: admin.username, role: "admin"},
             ACCESS_TOKEN_SECRET_ADMIN,
             {expiresIn: '7d'}
         )
@@ -53,7 +53,7 @@ async function authenticateUser({username, password}, users, res){
     if(user && await checkPassword(password, user.password)){
         // Generate user access token
         const accessToken = jwt.sign(
-            {id: user.id, name: user.name, role: "user"},
+            {id: user.id, name: user.username, role: "user"},
             ACCESS_TOKEN_SECRET,
             {expiresIn: '7d'}
         )
@@ -62,7 +62,7 @@ async function authenticateUser({username, password}, users, res){
         // Respond with token and redirect URL
         res.json({
             token: accessToken,
-            redirectUrl: '/user/overview'
+            redirectUrl: '/user/overview/:id'
         });
 
     }
@@ -76,7 +76,27 @@ async function authenticateUser({username, password}, users, res){
 /**
  * Middleware to authenticate JWT tokens
  */
-function authenticateJWT(req, res, next) {
+function authenticateJWTForUser(req, res, next) {
+    console.log("Authorization Header:", req.headers.authorization);
+    const authHeader = req.headers.authorization;
+    if (!authHeader || !authHeader.startsWith('Bearer ')) {
+
+        return res.status(401).json({ message: 'No token provided' });
+    }
+
+    const token = authHeader.split(' ')[1];
+
+    try {
+        // Try verifying with admin secret
+        let decoded = jwt.verify(token, process.env.ACCESS_TOKEN_SECRET);
+        req.user = decoded;
+        console.log("Decoded user1:", req.user);
+        return next();
+    } catch (err1) {
+        res.sendStatus(401)
+    }
+}
+function authenticateJWTForAdmin(req, res, next) {
     console.log("Authorization Header:", req.headers.authorization);
     const authHeader = req.headers.authorization;
     if (!authHeader || !authHeader.startsWith('Bearer ')) {
@@ -90,16 +110,10 @@ function authenticateJWT(req, res, next) {
         // Try verifying with admin secret
         let decoded = jwt.verify(token, process.env.ACCESS_TOKEN_SECRET_ADMIN);
         req.user = decoded;
+        console.log("Decoded user1:", req.user);
         return next();
     } catch (err1) {
-        try {
-            // Try verifying with user secret
-            let decoded = jwt.verify(token, process.env.ACCESS_TOKEN_SECRET);
-            req.user = decoded;
-            return next();
-        } catch (err2) {
-            return res.status(403).json({ message: 'Invalid or expired token' });
-        }
+        res.sendStatus(401)
     }
 }
 
@@ -119,5 +133,6 @@ async function checkPassword(password, hash){
 module.exports = {
     authenticateUser,
     authenticateAdmin,
-    authenticateJWT,
+    authenticateJWTForAdmin,
+    authenticateJWTForUser
 }

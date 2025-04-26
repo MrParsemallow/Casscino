@@ -1,26 +1,3 @@
-// Wait until the DOM is fully loaded
-document.addEventListener('DOMContentLoaded', () => {
-    if (!TokenHandler.has()) {
-        return window.location.href = '/login';
-    }
-
-    fetch('/admin/api/data', {
-        headers: {
-            Authorization: TokenHandler.bearer()
-        }
-    })
-        .then(res => res.json())
-        .then(data => {
-            console.log('Authenticated as:', data.user);
-        })
-        .catch(err => {
-            console.error('Auth error:', err);
-            window.location.href = '/login';
-        });
-});
-
-
-
 // Wait again for DOM to handle delete buttons separately
 document.addEventListener('DOMContentLoaded', function () {
     const deleteButtons = document.querySelectorAll('.delete-form button'); // Get all delete buttons

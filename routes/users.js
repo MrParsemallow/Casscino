@@ -9,7 +9,13 @@ const authenticationService = require('../services/authentication.js')
 
 
 // prevent unauthorized access to user routes
-router.use(authenticationService.authenticateJWT)
+
+router.get('/api/data', authenticationService.authenticateJWTForUser,(req, res) => {
+    res.json({
+        message: 'Welcome, User!',
+        user: req.user
+    });
+});
 
 router.get('/overview/:id', (req, res) =>{
     res.render('user/gameOverview', {userId: req.params.id})
