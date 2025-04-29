@@ -1,11 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> Home </title>
-    <link rel="stylesheet" href="style/loginOverlay.css">
+    <title>Home</title>
     <link rel="stylesheet" href="style/fonts.css">
     <link rel="stylesheet" href="style/desktop_homepage.css">
 </head>
@@ -18,14 +16,13 @@
         <a class="navbar-brand" href="/">CaSSCino</a>
     </div>
     <div id="interactive">
-        <!--            <img src="/assets/questionmark_.png" alt="About us" id="about-us">-->
-        <div aria-label="User Sign Up Button" tabindex="0" role="button" class="user-profile">
-            <a class="user-profile-inner" href="/register" id="signup-User">
+        <a class="user-profile" href="/register" aria-label="User Sign Up Button">
+            <div class="user-profile-inner" id="signup-User">
                 <p>Sign Up</p>
-            </a>
-        </div>
+            </div>
+        </a>
 
-        <button aria-label="User Login Button" class="user-profile" id="login-User" onclick="window.location.href='/login'">
+        <button aria-label="User Login Button" class="user-profile" onclick="window.location.href='/login'">
             <p>Log In</p>
         </button>
     </div>
@@ -36,130 +33,121 @@
         <p>☰</p>
     </div>
     <div id="user-display">
-        <img id="profile-picture-place-holder" src="/assets/userPlaceholder.png" alt="placeholder">
-        <div aria-label="User Login Button" tabindex="0" role="button" class="user-profile">
-            <div class="user-profile-inner" id="login-User">
+        <img id="profile-picture-place-holder" src="/assets/userPlaceholder.png" alt="Profile placeholder">
+        <button aria-label="User Login Button" class="user-profile" onclick="window.location.href='/login'">
+            <div class="user-profile-inner">
                 <p>Log In</p>
             </div>
-        </div>
+        </button>
     </div>
-
 
     <div id="pages">
-
         <div class="tab">
-            <img class="icon" src="assets/placeholder02.png" alt="icon">
-            <p class="tab-text"> Roulette</p>
+            <img class="icon" src="assets/placeholder02.png" alt="Roulette icon">
+            <p class="tab-text">Roulette</p>
         </div>
         <div class="tab">
-            <img class="icon" src="assets/placeholder02.png" alt="icon">
-            <p class="tab-text"> Black Jack</p>
+            <img class="icon" src="assets/placeholder02.png" alt="Black Jack icon">
+            <p class="tab-text">Black Jack</p>
         </div>
         <div class="tab">
-            <img class="icon" src="assets/placeholder02.png" alt="icon">
-            <p class="tab-text"> Slots</p>
+            <img class="icon" src="assets/placeholder02.png" alt="Slots icon">
+            <p class="tab-text">Slots</p>
         </div>
         <div class="tab">
-            <img class="icon" src="assets/placeholder02.png" alt="icon">
-            <p class="tab-text"> Chat</p>
+            <img class="icon" src="assets/placeholder02.png" alt="Chat icon">
+            <p class="tab-text">Chat</p>
         </div>
-
     </div>
 </div>
+
 <div id="homepage-container">
     <div id="home-view">
         <div id="sign-up-bonus"></div>
         <div id="preview">
+
             <div class="games">
                 <p class="gameTypeTxt">Our most popular picks</p>
-                <div id="carousel">
+                <div class="carousel">
                     <div class="card">
                         <a href="/blackjack">
-                            <img class='PPS01' src="/assets/classicKing.png" alt="Classic King">
+                            <img class="PPS01" src="/assets/classicKing.png" alt="Classic King">
                         </a>
-                        <p class="game-name"> Game Name</p>
+                        <p class="game-name">Game Name</p>
                     </div>
                     <div class="card">
                         <a href="/blackjack">
-                            <img class='PPS01' src="/assets/pixelKing.webp" alt="Pixel King">
+                            <img class="PPS01" src="/assets/pixelKing.webp" alt="Pixel King">
                         </a>
-                        <p class="game-name"> Game Name</p>
+                        <p class="game-name">Game Name</p>
                     </div>
                     <div class="card">
                         <a href="/blackjack">
-                            <img class='PPS01' src="/assets/retroKing.png" alt="Retro King">
+                            <img class="PPS01" src="/assets/retroKing.png" alt="Retro King">
                         </a>
-                        <p class="game-name"> Game Name</p>
+                        <p class="game-name">Game Name</p>
                     </div>
                 </div>
-                <div class="break" id="overviewBreak">
-                </div>
+                <div class="break" id="overviewBreak"></div>
             </div>
 
             <div class="games">
                 <p class="gameTypeTxt">Newest additions</p>
-                <div id="carousel">
+                <div class="carousel">
                     <div class="card">
                         <a href="/blackjack">
-                            <img class='PPS01' src="/assets/classicKing.png" alt="Classic King">
+                            <img class="PPS01" src="/assets/classicKing.png" alt="Classic King">
                         </a>
-                        <p class="game-name"> Game Name</p>
+                        <p class="game-name">Game Name</p>
                     </div>
                     <div class="card">
                         <a href="/blackjack">
-                            <img class='PPS01' src="/assets/pixelKing.webp" alt="Pixel King">
+                            <img class="PPS01" src="/assets/pixelKing.webp" alt="Pixel King">
                         </a>
-                        <p class="game-name"> Game Name</p>
+                        <p class="game-name">Game Name</p>
                     </div>
                     <div class="card">
                         <a href="/blackjack">
-                            <img class='PPS01' src="/assets/retroKing.png" alt="Retro King">
+                            <img class="PPS01" src="/assets/retroKing.png" alt="Retro King">
                         </a>
-                        <p class="game-name"> Game Name</p>
+                        <p class="game-name">Game Name</p>
                     </div>
                     <div class="card">
                         <a href="/blackjack">
-                            <img class='PPS01' src="/assets/retroKing.png" alt="Retro King">
+                            <img class="PPS01" src="/assets/retroKing.png" alt="Retro King">
                         </a>
-                        <p class="game-name"> Game Name</p>
+                        <p class="game-name">Game Name</p>
                     </div>
-                    <!--                    </div>-->
-                    <!--                    <div class="break" id="overviewBreak">-->
-                    <!--                    </div>-->
                 </div>
             </div>
+
             <hr>
+
             <p class="gameTypeTxt">About Us</p>
-            <div id="carousel">
+            <div class="carousel">
                 <div class="card">
                     <a href="/blackjack">
-                        <img class='PPS01' src="/assets/SD-Card.png">
+                        <img class="PPS01" src="/assets/SD-Card.png" alt="Placeholder">
                     </a>
-                    <p class="game-name"> Name</p>
+                    <p class="game-name">Name</p>
                 </div>
                 <div class="card">
                     <a href="/blackjack">
-                        <img class='PPS01' src="/assets/SD-Card.png">
+                        <img class="PPS01" src="/assets/SD-Card.png" alt="Placeholder">
                     </a>
-                    <p class="game-name"> Name</p>
+                    <p class="game-name">Name</p>
                 </div>
                 <div class="card">
                     <a href="/blackjack">
-                        <img class='PPS01' src="/assets/SD-Card.png">
+                        <img class="PPS01" src="/assets/SD-Card.png" alt="Placeholder">
                     </a>
-                    <p class="game-name"> Name</p>
+                    <p class="game-name">Name</p>
                 </div>
                 <div class="card">
                     <a href="/blackjack">
-                        <img class='PPS01' src="/assets/SD-Card.png">
+                        <img class="PPS01" src="/assets/SD-Card.png" alt="Placeholder">
                     </a>
-                    <p class="game-name"> Name</p>
-                </div>
-                <div class="card">
-                    <a href="/blackjack">
-                        <img class='PPS01' src="/assets/SD-Card.png">
-                    </a>
-                    <p class="game-name"> Name</p>
+                    <p class="game-name">Name</p>
                 </div>
             </div>
 
@@ -167,18 +155,15 @@
     </div>
 </div>
 
+<footer>
+    <div class="light">
+        <p>Made by: Florian Golubic | Lukas Pesendorfer | Laurens Türk | Samuel Wartha | Jona Zeichen</p>
+        <p>Contact information | Privacy policy | Terms of use | Guidelines</p>
+    </div>
+</footer>
 
-
-
-    <footer>
-        <div cass="light">
-            <p> Made by : Florian Golubic | Lukas Pesendorfer | Laurens Türk |
-                Samuel Wartha | Jona Zeichen </p>
-            <p> Contact information | Privacy policy | Terms of use | Guidelines</p>
-        </div>
-    </footer>
-    <script src="scripts/shared/login.js"></script>
-    <script src="scripts/shared/menuButtons.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="scripts/shared/login.js"></script>
+<script src="scripts/shared/menuButtons.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

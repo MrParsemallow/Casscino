@@ -1,13 +1,11 @@
+const openMenuButton = document.getElementById('openMenu');
+const closeMenuButton = document.getElementById('closeMenu');
 const menu = document.getElementById('menu');
-const openMenu = document.getElementById('openMenu');
-const closeMenu = document.getElementById('closeMenu');
 
-openMenu.addEventListener('click', () => {
-    console.log('open menu')
-    menu.style.display ='flex'
-})
+openMenuButton.addEventListener('click', () => {
+    menu.classList.add('menu-open');
+});
 
-closeMenu.addEventListener('click', () => {
-    console.log('close menu')
-    menu.style.display ='none'
-})
+closeMenuButton.addEventListener('click', () => {
+    menu.classList.remove('menu-open');
+});
