@@ -5,9 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Home</title>
     <link rel="stylesheet" href="style/fonts.css">
-    <link rel="stylesheet" href="style/desktop_homepage.css">
+    <link rel="stylesheet" href="style/desktop_homepage.css"> <!-- External CSS file -->
 </head>
 <body>
+
+<!-- Navbar -->
 <nav id="nav">
     <div id="interactive">
         <div id="openMenu" class="menu-button">
@@ -28,6 +30,7 @@
     </div>
 </nav>
 
+<!-- Sidebar / Menu -->
 <div id="menu">
     <div class="menu-button" id="closeMenu">
         <p>☰</p>
@@ -40,35 +43,23 @@
             </div>
         </button>
     </div>
-
     <div id="pages">
-        <div class="tab">
-            <img class="icon" src="assets/placeholder02.png" alt="Roulette icon">
-            <p class="tab-text">Roulette</p>
-        </div>
-        <div class="tab">
-            <img class="icon" src="assets/placeholder02.png" alt="Black Jack icon">
-            <p class="tab-text">Black Jack</p>
-        </div>
-        <div class="tab">
-            <img class="icon" src="assets/placeholder02.png" alt="Slots icon">
-            <p class="tab-text">Slots</p>
-        </div>
-        <div class="tab">
-            <img class="icon" src="assets/placeholder02.png" alt="Chat icon">
-            <p class="tab-text">Chat</p>
-        </div>
+        <!-- Add your tabs here -->
+        <div class="tab"><img class="icon" src="assets/placeholder02.png" alt="Roulette icon"><p class="tab-text">Roulette</p></div>
+        <div class="tab"><img class="icon" src="assets/placeholder02.png" alt="Black Jack icon"><p class="tab-text">Black Jack</p></div>
+        <div class="tab"><img class="icon" src="assets/placeholder02.png" alt="Slots icon"><p class="tab-text">Slots</p></div>
+        <div class="tab"><img class="icon" src="assets/placeholder02.png" alt="Chat icon"><p class="tab-text">Chat</p></div>
     </div>
 </div>
 
+<!-- Homepage content -->
 <div id="homepage-container">
     <div id="home-view">
         <div id="sign-up-bonus"></div>
         <div id="preview">
-
             <div class="games">
                 <p class="gameTypeTxt">Our most popular picks</p>
-                <div class="carousel">
+                <div class="carousel" id="carousel">
                     <div class="card">
                         <a href="/blackjack">
                             <img class="PPS01" src="/assets/classicKing.png" alt="Classic King">
@@ -88,12 +79,11 @@
                         <p class="game-name">Game Name</p>
                     </div>
                 </div>
-                <div class="break" id="overviewBreak"></div>
             </div>
 
             <div class="games">
                 <p class="gameTypeTxt">Newest additions</p>
-                <div class="carousel">
+                <div class="carousel" id="carousel2">
                     <div class="card">
                         <a href="/blackjack">
                             <img class="PPS01" src="/assets/classicKing.png" alt="Classic King">
@@ -124,7 +114,7 @@
             <hr>
 
             <p class="gameTypeTxt">About Us</p>
-            <div class="carousel">
+            <div class="carousel" id="carousel3">
                 <div class="card">
                     <a href="/blackjack">
                         <img class="PPS01" src="/assets/SD-Card.png" alt="Placeholder">
@@ -150,7 +140,6 @@
                     <p class="game-name">Name</p>
                 </div>
             </div>
-
         </div>
     </div>
 </div>
@@ -162,8 +151,10 @@
     </div>
 </footer>
 
-<script src="scripts/shared/login.js"></script>
+<!-- JavaScript files -->
 <script src="scripts/shared/menuButtons.js"></script>
+<script src="scripts/shared/carousel.js"></script> <!-- Custom JS for carousel swipe and drag functionality -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
 </body>
 </html>

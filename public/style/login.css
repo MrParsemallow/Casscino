@@ -1,10 +1,12 @@
 @import "fonts.css";
 
+/* Base Layout Styles */
+
 #background-container {
     position: relative;
     background-attachment: fixed;
     width: 100%;
-    height: 100%;
+    min-height: 100vh;
     justify-content: center;
     align-items: center;
     background-color: #7F1919;
@@ -12,56 +14,68 @@
     background-repeat: repeat-y;
     background-size: cover;
     background-position: center;
+    display: flex;
+    flex-direction: column;
 }
 
 .container {
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
+    min-height: 100vh;
 }
 
-a{
+a {
     text-decoration: none;
+}
 
-}#closeLogin{
+#closeLogin {
     color: whitesmoke;
- }
+}
+
+/* --- Login Card --- */
 
 .loginCard {
     width: 800px;
-    height: 835px;
+    max-width: 90%;
+    height: auto;
     border-radius: 20px;
     background-color: whitesmoke;
+    overflow: hidden;
 }
 
+/* --- Header Fix: Centered Text + Left Arrow --- */
+
 .loginHeader {
-    font-family: HelveticaNeue-BoldExt;
-    color: whitesmoke;
-    font-size: 60px;
-    text-align: center;
     display: flex;
-    flex-wrap: wrap;
-    align-content: center;
-    justify-content: space-between;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    height: auto;
     width: 100%;
-    height: 15%;
-    border-radius: 20px 20px 0 0;
     background-color: #981f1f;
-    padding-left: 10%;
-    padding-right: 10%;
-    padding-top: 1.5vh;
+    border-radius: 20px 20px 0 0;
+    padding: 20px;
     margin-bottom: 5vh;
 }
 
-.x{
-    cursor: pointer;
+.loginHeader p {
+    font-family: HelveticaNeue-BoldExt;
+    font-size: 48px;
+    color: whitesmoke;
+    margin: 0;
+    text-align: center;
 }
 
-/*.loginForm {*/
-/*    padding: 10%;*/
-/*    padding-top: 0;*/
-/*}*/
+.back-arrow {
+    position: absolute;
+    left: 20px;
+    font-size: 36px;
+    color: whitesmoke;
+    text-decoration: none;
+}
+
+/* --- Form Styling --- */
 
 form {
     display: flex;
@@ -73,23 +87,24 @@ form {
     font-family: HelveticaNeue-Light;
     color: #a2a2a2;
     text-align: end;
+    width: 80%;
+    margin-top: 10px;
 }
 
 .input-container {
     font-family: HelveticaNeue-Medium;
     position: relative;
-    margin-top: 3vh;
-    margin-bottom: 3vh;
+    margin: 20px 0;
     width: 80%;
 }
 
 .input-container input[type="text"],
 .input-container input[type="password"] {
-    font-size: 40px;
+    font-size: 24px;
     width: 100%;
     border: none;
     border-bottom: 2px solid #ccc;
-    padding: 5px 0;
+    padding: 8px 0;
     background-color: transparent;
     outline: none;
 }
@@ -112,69 +127,112 @@ form {
     color: #333;
 }
 
+/* --- Buttons --- */
+
 .loginBtn {
-    width: 55%;
+    width: 60%;
     background-color: gold;
     color: whitesmoke;
-    align-self: center;
-    margin-top: 2vh;
-    padding: 10px;
+    margin-top: 20px;
+    padding: 12px;
     font-family: HelveticaNeue-Condensed;
-    font-size: 55px;
+    font-size: 32px;
     text-align: center;
-    text-decoration: none;
-    vertical-align: middle;
-    cursor: pointer;
     border: none;
-    border-radius: 3%;
+    border-radius: 8px;
     box-shadow: inset 0px 0px 50px 7px darkgoldenrod;
+    cursor: pointer;
 }
 
 .loginBtn:hover {
     background-color: darkgoldenrod;
 }
 
-
 .registerSect {
-    margin-top: 2vh;
+    margin-top: 30px;
     background-color: #981f1f;
-    /*width: 100%;*/
     border-radius: 0px 0px 20px 20px;
     font-family: HelveticaNeue-Extended;
     color: whitesmoke;
-    font-size: 36px;
-    flex-direction: column;
-    display: flex;
-    margin-top: 5vh;
-    align-content: center;
-    justify-content: center;
+    font-size: 28px;
     text-align: center;
+    padding: 20px;
 }
 
-.registerSect p{
-    padding:15px;
-    padding-bottom: 5px;
+.registerSect p {
+    padding-bottom: 10px;
 }
 
 .registerBtn {
     background-color: #7F1919;
-    width: 40%;
+    width: 60%;
     padding: 10px;
-    margin: 20px;
-    align-self: center;
     font-family: HelveticaNeue-Condensed;
-    color:whitesmoke;
-    font-size: 40px;
-    text-align: center;
-    text-decoration: none;
-    vertical-align: middle;
-    cursor: pointer;
+    color: whitesmoke;
+    font-size: 28px;
     border: none;
-    border-radius: 3%;
+    border-radius: 8px;
     box-shadow: inset 0px 0px 50px 7px #560000;
-
+    cursor: pointer;
 }
 
 .registerBtn:hover {
     background-color: #3b0808;
+}
+
+/* --- Responsive Media Queries --- */
+
+/* Tablets */
+@media (max-width: 768px) {
+    .loginHeader p {
+        font-size: 36px;
+    }
+
+    .loginCard {
+        width: 95%;
+        padding: 20px 10px;
+    }
+
+    .loginBtn, .registerBtn {
+        width: 80%;
+        font-size: 24px;
+    }
+
+    .input-container input[type="text"],
+    .input-container input[type="password"] {
+        font-size: 20px;
+    }
+
+    .forgor {
+        text-align: center;
+    }
+}
+
+/* Phones */
+@media (max-width: 480px) {
+    .loginHeader p {
+        font-size: 28px;
+    }
+
+    .loginBtn, .registerBtn {
+        width: 90%;
+        font-size: 20px;
+    }
+
+    .input-container {
+        width: 90%;
+    }
+
+    .input-container input[type="text"],
+    .input-container input[type="password"] {
+        font-size: 18px;
+    }
+
+    .forgor {
+        font-size: 14px;
+    }
+
+    .registerSect {
+        font-size: 22px;
+    }
 }

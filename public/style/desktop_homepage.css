@@ -10,7 +10,8 @@ html, body {
     width: 100%;
     height: 100%;
     font-size: 16px;
-    overflow-x: hidden;
+    overflow-x: hidden;  /* Keep horizontal overflow hidden */
+    overflow-y: auto;    /* Enable vertical scrolling */
     scroll-behavior: smooth;
 }
 
@@ -139,15 +140,17 @@ a {
 
 /* =================== Homepage view =================== */
 #homepage-container {
-    margin-top: 56px;
+    margin-top: 56px; /* Adjusted to avoid navbar overlap */
     display: flex;
-    flex-direction: row;
+    flex-direction: column;
+    min-height: calc(100vh - 56px); /* Ensure the homepage takes the full height */
 }
 
 #home-view {
     flex: 1;
     display: flex;
     flex-direction: column;
+    overflow-y: auto; /* Allow scrolling in this section */
 }
 
 #sign-up-bonus {
@@ -179,31 +182,38 @@ a {
 .carousel {
     display: flex;
     flex-wrap: nowrap;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
+    overflow-x: auto;  /* Enables horizontal scrolling */
+    scroll-snap-type: x mandatory; /* Ensures snap behavior */
     gap: 20px;
     padding: 20px;
-    margin-bottom: 6vh;
-    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch; /* Ensures smooth scrolling on mobile devices */
+    width: 100%;  /* Ensure the carousel fills the width */
+    justify-content: flex-start;  /* Align items to the left */
+    scroll-behavior: smooth;  /* Smooth scrolling */
 }
 
 .card {
     flex: 0 0 auto;
-    scroll-snap-align: center;
-    width: 275px;
+    scroll-snap-align: center;  /* Ensures each card is centered when scrolled */
+    width: 275px;  /* Set a fixed width for the cards */
+    margin-right: 20px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    transition: 0.4s ease;
+    border-radius: 5%;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    background-color: #f4f4f4;
+    padding: 20px;
+    transition: transform 0.3s ease;
 }
 
 .card:hover {
-    transform: translateY(-10px);
+    transform: translateY(-10px); /* Hover effect */
 }
 
 .PPS01 {
-    width: 275px;
-    height: 400px;
+    width: 100%;
+    height: auto;
     border-radius: 5%;
 }
 
@@ -211,6 +221,7 @@ a {
     padding-top: 20px;
     font-family: HelveticaNeue-Thin;
     font-size: 24px;
+    color: #333;
 }
 
 hr {
@@ -246,6 +257,17 @@ footer .light {
 footer p {
     font-family: HelveticaNeue-Thin;
     font-size: 12px;
+}
+
+/* =================== Animations =================== */
+@keyframes slideIn {
+    from { left: -100%; }
+    to { left: 0; }
+}
+
+@keyframes slideOut {
+    from { left: 0; }
+    to { left: -100%; }
 }
 
 /* =================== Responsive Breakpoints =================== */
@@ -297,19 +319,6 @@ footer p {
         width: 250px;
     }
 
-    #carousel {
-        padding: 10px;
-        gap: 10px;
-    }
-
-    .tab-text {
-        font-size: 20px;
-    }
-
-    .icon {
-        width: 40px;
-    }
-
     .gameTypeTxt {
         font-size: 24px;
         text-align: center;
@@ -342,15 +351,4 @@ footer p {
     .user-profile-inner {
         font-size: 12px;
     }
-}
-
-/* =================== Animations =================== */
-@keyframes slideIn {
-    from { left: -100%; }
-    to { left: 0; }
-}
-
-@keyframes slideOut {
-    from { left: 0; }
-    to { left: -100%; }
 }
