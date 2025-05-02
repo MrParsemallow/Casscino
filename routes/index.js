@@ -72,7 +72,8 @@ router.route('/login')
 
             } catch (userErr) {
                 // Something went wrong with user lookup or auth
-                return res.sendStatus(500);
+                res.status(500)
+                next(userErr);
             }
         }
     });

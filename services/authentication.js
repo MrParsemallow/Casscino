@@ -92,8 +92,10 @@ function authenticateJWTForUser(req, res, next) {
         req.user = decoded;
         console.log("Decoded user1:", req.user);
         return next();
-    } catch (err1) {
-        res.sendStatus(401)
+    } catch (err) {
+        res.status(401)
+        next(err);
+
     }
 }
 function authenticateJWTForAdmin(req, res, next) {
@@ -112,8 +114,9 @@ function authenticateJWTForAdmin(req, res, next) {
         req.user = decoded;
         console.log("Decoded user1:", req.user);
         return next();
-    } catch (err1) {
-        res.sendStatus(401)
+    } catch (err) {
+        res.status(401)
+        next(err);
     }
 }
 

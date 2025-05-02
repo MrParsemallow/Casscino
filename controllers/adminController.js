@@ -14,7 +14,8 @@ function getUsers(req, res, next) {
         )
         .catch(err => {
             // If an error occurs, redirect to a custom error page with a 500 status
-            res.redirect('/error?code=500&message=Internal+Server+Error')
+            res.status(500)
+            next(err);
         });
 }
 
@@ -28,10 +29,11 @@ function editUser(req, res, next) {
             // Render the 'admin/editUser' view with the user data for editing
             res.render('admin/editUser', {user})
         )
-        .catch(err =>
+        .catch(err => {
             // If an error occurs, redirect to a custom error page
-            res.redirect('/error?code=500&message=Internal+Server+Error')
-        );
+            res.status(500)
+            next(err);
+        });
 }
 
 /**
@@ -49,9 +51,8 @@ function addUser(req, res, next) {
         })
         .catch(err => {
             // Log the error to console for debugging
-            console.error("Error adding user", err);
-            // Redirect to a generic error page
-            res.redirect('/error?code=500&message=Internal+Server+Error')
+            res.status(500)
+            next(err);
         });
 }
 
@@ -70,8 +71,8 @@ function deleteUser(req, res, next) {
         })
         .catch(err => {
             // Log the error and send a 500 status JSON response
-            console.error("Error deleting user", err);
-            res.status(500).json({error: "Internal error"});
+            res.status(500)
+            next(err);
         });
 }
 
@@ -111,8 +112,8 @@ function updateUser(req, res, next) {
         })
         .catch(err => {
             // Log the error and redirect to an error page
-            console.error("Error updating user", err);
-            res.redirect('/error?code=500&message=Internal+Server+Error')
+            res.status(500)
+            next(err);
         });
 }
 

@@ -15,8 +15,8 @@ function getUser(req, res, next) {
             res.render('user/profile', { user }); // ✅ Pass user to EJS
         })
         .catch(err => {
-            console.error(err);
-            res.sendStatus(500); // ❗ Handle server error
+            res.status(500)
+            next(err); // ❗ Handle server error
         });
 }
 
@@ -31,8 +31,8 @@ function registerUser(req, res, next) {
             res.redirect('/login'); // On success, redirect to login page
         })
         .catch(err => {
-            console.error("Register failed", err); // Log the error
-            res.redirect('/error?code=500&message=Internal+Server+Error'); // Redirect to error page
+            res.status(500)
+            next(err); // Redirect to error page
         });
 }
 
@@ -49,8 +49,8 @@ function editUserForm(req, res, next) {
             res.render('user/edit-profile', {user}); // If found, render edit form with user data
         })
         .catch(err => {
-            console.error("Error fetching user for edit:", err); // Log error
-            res.redirect('/error?code=500&message=Internal+Server+Error'); // Redirect to error page
+            res.status(500)
+            next(err); // Redirect to error page
         });
 }
 
@@ -63,8 +63,8 @@ function editUser(req, res, next) {
     userModel.editUser(req.params.id, username, firstname, lastname, email, date_of_birth, country) // Update DB
         .then(() => res.redirect('/user/' + req.params.id)) // Redirect to updated profile
         .catch(err => {
-            console.error("Error updating user:", err); // Log error
-            res.redirect('/error?code=500&message=Internal+Server+Error'); // Redirect to error page
+            res.status(500)
+            next(err); // Redirect to error page
         });
 }
 
@@ -80,8 +80,8 @@ function deleteUser(req, res, next) {
             res.redirect('/'); // On success, redirect to homepage
         })
         .catch(err => {
-            console.error("Error deleting user", err); // Log error
-            res.status(500).json({error: "Internal error"}); // Respond with JSON error
+            res.status(500)
+            next(err); // Respond with JSON error
         });
 }
 
@@ -89,7 +89,7 @@ function deleteUser(req, res, next) {
 /**
  * Controller to handle profile image upload
  */
-async function uploadImage (req, res) {
+async function uploadImage (req, res, next) {
     try {
         // Check if file exists (uploaded by multer and cloudinary storage)
         if (!req.file) {
@@ -114,8 +114,8 @@ async function uploadImage (req, res) {
         res.redirect('/user/' + userId); // Redirect to user profile
 
     } catch (err) {
-        console.error("Error uploading profile picture or saving to DB:", err); // Log error
-        res.status(500).redirect('/user/' + req.params.id + '?error=Upload failed'); // Redirect with error message
+        res.status(500)
+        next(err);// Redirect with error message
     }
 }
 

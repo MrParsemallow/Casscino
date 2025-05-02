@@ -50,4 +50,7 @@ app.listen(port, () => {
     console.log(`Server läuft auf http://localhost:${port}`);
 });
 
-
+function errorHandler(err, req, res, next) {
+    res.render('shared/errorpage', { error: err });
+}
+app.use(errorHandler)
