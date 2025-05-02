@@ -1,103 +1,35 @@
-const express = require ('express');
-const userController = require('../controllers/userController');
-const adminController = require('../controllers/adminController');
+const express = require('express');
 const router = express.Router();
-const authenticationService = require('../services/authentication');
-const userModel = require('../models/userModels');
-const adminModels = require('../models/adminModels.js')
 
-router.get('/', (req, res) => {
-   res.render ('index', { title:'Express'});
+router.get("/",(req, res)=>{
+    res.render('index', {title: 'the CODE REVIEW'})
+});
+
+router.get("/example/b", function (req, res, next) {
+    console.log("the response will be sent by the next function...");
+    next();
+}, function (req, res) {
+    res.send("Hello from example b!");
+});
+
+//POST to "/" = index router
+router.post("/", (req,res)=>{
+    console.log(req.body);
+    res.send("Received a POST request")
 })
 
-router.get('/chat', (req, res) => {
-    res.render('user/chat')
-})
-
-router.get('/games', (req, res) =>{
-    res.render ('games/overview')
-})
-
-
-router.get('/blackjack', (req, res) => {
-    res.render('games/overview-blackjack')
-})
-
-router.get('/games/blackjack-classic', (req, res) => {
-    res.render('games/blackjack-classic')
-})
-
-router.get('/games/blackjack-retro', (req, res) => {
-    res.render('games/blackjack-retro')
-})
-
-router.get('/games/blackjack-pixel', (req, res) =>{
-    res.render ('games/blackjack-pixel')
-})
-
-router.get('/roulette', (req, res) =>{
-    res.render ('games/overview-roulette')
-})
-
-router.get('/slots', (req, res) =>{
-    res.render ('games/overview-slots')
-})
-
-
-router.get('/error', (req, res) => {
-    res.render('shared/errorpage')
-})
-router.get('/forbidden', (req, res) => {
-    res.render('shared/forbidden')
-})
-
-router.route('/login')
-    .get((req, res, next) => {
-        res.render('shared/login', { error: req.query.error === 'true' });
-    })
-    .post(async (req, res, next) => {
-        try {
-            const adminUsers = await adminModels.getAdmins();
-
-            // Try authenticating as admin
-            return await authenticationService.authenticateAdmin(req.body, adminUsers, res);
-
-        } catch (adminErr) {
-            // If not in admin table, try normal users
-            try {
-                const users = await adminModels.getUsers();
-
-                // Authenticate as normal user
-                return await authenticationService.authenticateUser(req.body, users, res);
-
-            } catch (userErr) {
-                // Something went wrong with user lookup or auth
-                return res.sendStatus(500);
-            }
-        }
+//set a cookie
+    router.get('/cookies', (req, res) => {
+// Read cookies
+        let counter = req.cookies['visitCounter'];
+        console.log("Current counter value: " + counter);
+        if (isNaN(counter)) counter = 0;
+        counter ++;
+        console.log("New counter value: " + counter);
+// Set cookie
+        res.cookie("visitCounter", counter, {maxAge: 2*60*60*1000});
+        res.send('Cookie was set to ' + counter);
     });
 
-
-router.get('/register', (req, res) => {
-    res.render ('shared/register');
-})
-router.post('/register', userController.registerUser);
-
-
-router.get('/cookies', (req, res) => {
-   let counter = req.cookies['visitCounter'];
-   console.log('Current counter is ' + counter);
-   if (isNaN(counter)) counter = 0;
-   counter++;
-    console.log('New counter is:' + counter);
-   res.cookie('visitCounter', counter, { maxAge: 2*60*60*1000});
-    res.send('Counter is now at ' + counter);
-})
-
-router.get('/logout', (req, res) =>{
-    // remove accessToken and set maxAge to 0, redirect to landing page
-    res.cookie('accessToken', '', {maxAge: 0});
-    res.redirect('/')
-})
 
 module.exports = router;

@@ -1,29 +1,15 @@
-const express = require ('express');
+const express = require('express');
 const router = express.Router();
-// const { upload, ...userController } = require('../controllers/userController');
-// const userModel = require("../models/userModels");
-const userController = require('../controllers/userController');
-const upload = require('../services/multer');
-
-const authenticationService = require('../services/authentication.js')
-const adminController = require("../controllers/adminController");
-
-// prevent unauthorized access to user routes
-router.use(authenticationService.authenticateJWT);
-
-router.get('/overview/:id', (req, res) =>{
-    res.render('user/gameOverview', {userId: req.params.id})
-})
-router.get('/:id', userController.getUser);
-router.get('/edit-user/:id',userController.editUser);
-router.get('/edit-profile/:id', userController.editUserForm);
-router.post('/delete-user/:id', userController.deleteUser);
-
-router.post('/edit-profile/:id', userController.editUser);
+const userController = require('../controllers/userController')
 
 
-router.post("/:id/upload", upload.single("image"), userController.uploadImage);
 
+router.get('/', userController.getUsers)
+router.get('/:id', userController.getUser)
 
+router.get("/:id", (req,res) => {
+    console.log(req.params);
+    res.send("responding with the infos for user with id:" + req.params.id)
+});
 
 module.exports = router;
