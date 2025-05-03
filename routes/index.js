@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 
-router.get("/",(req, res)=>{
+router.get("/", (req, res) => {
     res.render('index', {title: 'the CODE REVIEW'})
 });
 
@@ -13,23 +13,27 @@ router.get("/example/b", function (req, res, next) {
 });
 
 //POST to "/" = index router
-router.post("/", (req,res)=>{
+router.post("/", (req, res) => {
     console.log(req.body);
     res.send("Received a POST request")
 })
 
 //set a cookie
-    router.get('/cookies', (req, res) => {
+router.get('/cookies', (req, res) => {
 // Read cookies
-        let counter = req.cookies['visitCounter'];
-        console.log("Current counter value: " + counter);
-        if (isNaN(counter)) counter = 0;
-        counter ++;
-        console.log("New counter value: " + counter);
+    let counter = req.cookies['visitCounter'];
+    console.log("Current counter value: " + counter);
+    if (isNaN(counter)) counter = 0;
+    counter++;
+    console.log("New counter value: " + counter);
 // Set cookie
-        res.cookie("visitCounter", counter, {maxAge: 2*60*60*1000});
-        res.send('Cookie was set to ' + counter);
-    });
+    res.cookie("visitCounter", counter, {maxAge: 2 * 60 * 60 * 1000});
+    res.send('Cookie was set to ' + counter);
+});
+
+router.get('/chat', (req, res) => {
+    res.render('chat')
+})
 
 
 module.exports = router;

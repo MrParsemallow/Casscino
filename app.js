@@ -2,16 +2,22 @@ const express = require('express');
 const app = express();
 const port = 3000;
 
+const path = require('path');
+const ejs = require('ejs');
+const db = require('./services/database')
+const ws = require('./services/websockets')
+
+//make the files in /public accessible to the public user
+app.use(express.static('public'))
+
 const cookieParser = require('cookie-parser');
 app.use(cookieParser());
 
 //enables to understand JSON and url encoded data
 const bodyParser = require('body-parser');
 app.use(bodyParser.json())
-app.use(bodyParser.urlencoded({extended:true}));
+app.use(bodyParser.urlencoded({extended: true}));
 
-const path = require('path');
-const ejs = require('ejs');
 // view engine setup
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'ejs');
@@ -22,9 +28,6 @@ const usersRouter = require('./routes/users');
 //tell the server what router to use
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
-
-//make the files in /public accessible to the public user
-app.use(express.static('public'));
 
 app.get('/', (req, res) => {
     res.send('Hello World from the index.js router!');

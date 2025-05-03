@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+</head>
+<body>
+<h1> Edit <%= user.username %></h1>
+<form action="/users/<%= user.id %>" method="post">
+    <% Object.keys(user).forEach(function (key) { %>
+        <%= key %>: <input type="text"
+                           name="<%= key %>"
+                           value="<%= user[key] %>"/>
+    <% }) %>
+    <input type="submit" value="Update user details"/>
+</form>
+</body>
+</html>
