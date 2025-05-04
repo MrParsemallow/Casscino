@@ -35,4 +35,16 @@ router.get('/overview/:id', (req, res) => {
     res.render('user/gameOverview', { userId: req.params.id });
 });
 
+router.get('/games/blackjack-classic', (req, res) => {
+    res.render('games/blackjack-classic')
+})
+
+router.get('/games/blackjack-retro', (req, res) => {
+    res.render('games/blackjack-retro')
+})
+
+router.get('/games/blackjack-pixel', (req, res) =>{
+    res.render ('games/blackjack-pixel')
+})
+
 module.exports = router;

@@ -1,6 +1,5 @@
 const express = require ('express');
 const userController = require('../controllers/userController');
-const adminController = require('../controllers/adminController');
 const router = express.Router();
 const authenticationService = require('../services/authentication');
 const userModel = require('../models/userModels');
@@ -13,36 +12,6 @@ router.get('/', (req, res) => {
 router.get('/chat', (req, res) => {
     res.render('user/chat')
 })
-
-router.get('/games', (req, res) =>{
-    res.render ('games/overview')
-})
-
-
-router.get('/blackjack', (req, res) => {
-    res.render('games/overview-blackjack')
-})
-
-router.get('/games/blackjack-classic', (req, res) => {
-    res.render('games/blackjack-classic')
-})
-
-router.get('/games/blackjack-retro', (req, res) => {
-    res.render('games/blackjack-retro')
-})
-
-router.get('/games/blackjack-pixel', (req, res) =>{
-    res.render ('games/blackjack-pixel')
-})
-
-router.get('/roulette', (req, res) =>{
-    res.render ('games/overview-roulette')
-})
-
-router.get('/slots', (req, res) =>{
-    res.render ('games/overview-slots')
-})
-
 
 router.get('/error', (req, res) => {
     res.render('shared/errorpage')
@@ -65,7 +34,7 @@ router.route('/login')
         } catch (adminErr) {
             // If not in admin table, try normal users
             try {
-                const users = await adminModels.getUsers();
+                const users = await userModel.getUser(req.user.id);
 
                 // Authenticate as normal user
                 return await authenticationService.authenticateUser(req.body, users, res);
