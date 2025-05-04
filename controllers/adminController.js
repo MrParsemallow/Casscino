@@ -1,87 +1,65 @@
-// Import the admin model that interacts with the database
+// Import the admin model to interact with the database
 const adminModel = require("../models/adminModels");
 
 /**
- * Controller to retrieve and display all users.
- * This function calls the getUsers method from the admin model to fetch all users,
- * then renders the 'admin/users' view with the list.
+ * Controller: Display a list of all users for the admin panel.
  */
-function getUsers(req, res, next) {
-    adminModel.getUsers()
-        .then(users =>
-            // Render the 'admin/users' view with the list of users
-            res.render('admin/users', {users})
-        )
-        .catch(err => {
-            // If an error occurs, redirect to a custom error page with a 500 status
-            res.status(500)
-            next(err);
-        });
+async function getUsers(req, res, next) {
+    try {
+        const users = await adminModel.getUsers();  // Fetch all users
+        res.render('admin/users', { users });       // Render users in admin view
+    } catch (err) {
+        res.status(500);
+        next(err);
+    }
 }
 
 /**
- * Controller to retrieve and display a single user's data for editing.
- * This uses the user ID from the URL parameters and passes the user object to the view.
+ * Controller: Render edit form for a single user (by ID).
  */
-function editUser(req, res, next) {
-    adminModel.editUser(req.params.id)
-        .then(user =>
-            // Render the 'admin/editUser' view with the user data for editing
-            res.render('admin/editUser', {user})
-        )
-        .catch(err => {
-            // If an error occurs, redirect to a custom error page
-            res.status(500)
-            next(err);
-        });
+async function editUser(req, res, next) {
+    try {
+        const user = await adminModel.editUser(req.params.id); // Get user by ID
+        if (!user) return res.status(404).send("User not found");
+        res.render('admin/editUser', { user });
+    } catch (err) {
+        res.status(500);
+        next(err);
+    }
 }
 
 /**
- * Controller to add a new user.
- * This receives user input from the request body and calls the model to add a user.
+ * Controller: Add a new user from admin panel.
  */
-function addUser(req, res, next) {
-    // Destructure relevant fields from the request body
-    const {username, status, balance} = req.body;
+async function addUser(req, res, next) {
+    const { username, status, balance } = req.body;
 
-    adminModel.addUser(username, status, balance)
-        .then(() => {
-            // On successful addition, redirect to the admin dashboard
-            res.redirect('/admin');
-        })
-        .catch(err => {
-            // Log the error to console for debugging
-            res.status(500)
-            next(err);
-        });
+    try {
+        await adminModel.addUser(username, status, balance);
+        res.redirect('/admin/overview'); // Redirect to admin overview
+    } catch (err) {
+        res.status(500);
+        next(err);
+    }
 }
 
 /**
- * Controller to delete an existing user.
- * This function receives the user ID via the route parameter and deletes the user.
+ * Controller: Delete a user by ID (admin only).
  */
-function deleteUser(req, res, next) {
-    // Get the user ID from the request parameters
-    const userid = req.params.id;
-
-    adminModel.deleteUser(userid)
-        .then(() => {
-            // On successful deletion, redirect to the admin dashboard
-            res.redirect('/admin');
-        })
-        .catch(err => {
-            // Log the error and send a 500 status JSON response
-            res.status(500)
-            next(err);
-        });
+async function deleteUser(req, res, next) {
+    try {
+        await adminModel.deleteUser(req.params.id);
+        res.redirect('/admin/overview');
+    } catch (err) {
+        res.status(500);
+        next(err);
+    }
 }
 
 /**
- * Controller to update user information.
- * This function extracts updated user details from the request body and the user ID from route parameters.
+ * Controller: Update user info from admin form submission.
  */
-function updateUser(req, res, next) {
-    // Destructure user fields from the request body
+async function updateUser(req, res, next) {
     const {
         username,
         email,
@@ -94,30 +72,30 @@ function updateUser(req, res, next) {
         balance
     } = req.body;
 
-    // Extract the user ID from route parameters
-    const {id} = req.params;
+    const { id } = req.params;
 
-    // Log the operation for debugging purposes
-    console.log("Updating user with ID:", id);
-    console.log("Request body:", req.body);
+    try {
+        await adminModel.updateUser(
+            username,
+            email,
+            password,
+            date_of_birth,
+            firstname,
+            lastname,
+            country,
+            vip_level,
+            balance,
+            id
+        );
 
-    adminModel.updateUser(
-        username, email, password, date_of_birth,
-        firstname, lastname, country, vip_level,
-        balance, id
-    )
-        .then(() => {
-            // Redirect back to the edit page to show the updated data
-            res.redirect('/admin/edit-user/' + req.params.id);
-        })
-        .catch(err => {
-            // Log the error and redirect to an error page
-            res.status(500)
-            next(err);
-        });
+        res.redirect(`/admin/edit-user/${id}`);
+    } catch (err) {
+        res.status(500);
+        next(err);
+    }
 }
 
-// Export all controller functions so they can be used in the route definitions
+// Export admin controller methods
 module.exports = {
     getUsers,
     addUser,

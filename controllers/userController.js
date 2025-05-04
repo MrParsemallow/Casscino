@@ -1,131 +1,148 @@
-// Import the user model and admin model to interact with the database
+// Import the user model to interact with the database
 const userModel = require('../models/userModels');
 
 
 /**
- * Controller to get a single user's profile
+ * Controller: Get a user's profile (based on JWT)
  */
-function getUser(req, res, next) {
-    console.log(req.user);
-    userModel.getUser(req.user.id) // ✅ Use JWT user id
-        .then(user => {
-            if (!user) {
-                return res.redirect('/login'); // ❗ Optional: If no user found
-            }
-            res.render('user/profile', { user }); // ✅ Pass user to EJS
-        })
-        .catch(err => {
-            res.status(500)
-            next(err); // ❗ Handle server error
-        });
-}
-
-
-/**
- * Controller to register a new user
- */
-function registerUser(req, res, next) {
-    const {username, email, password, date_of_birth, country, firstname, lastname} = req.body; // Extract user input from request body
-    userModel.registerUser(username, email, password, date_of_birth, country, firstname, lastname) // Call model function to insert user into DB
-        .then(() => {
-            res.redirect('/login'); // On success, redirect to login page
-        })
-        .catch(err => {
-            res.status(500)
-            next(err); // Redirect to error page
-        });
-}
-
-
-/**
- * Controller to render edit profile form
- */
-function editUserForm(req, res, next) {
-    userModel.getUser(req.params.id) // Fetch user details by ID
-        .then(user => {
-            if (!user) {
-                return res.status(404).send("User not found"); // If not found, send 404
-            }
-            res.render('user/edit-profile', {user}); // If found, render edit form with user data
-        })
-        .catch(err => {
-            res.status(500)
-            next(err); // Redirect to error page
-        });
-}
-
-
-/**
- * Controller to handle profile updates
- */
-function editUser(req, res, next) {
-    const { username, firstname, lastname, email, date_of_birth, country } = req.body; // Extract updated user info
-    userModel.editUser(req.params.id, username, firstname, lastname, email, date_of_birth, country) // Update DB
-        .then(() => res.redirect('/user/' + req.params.id)) // Redirect to updated profile
-        .catch(err => {
-            res.status(500)
-            next(err); // Redirect to error page
-        });
-}
-
-
-/**
- * Controller to delete a user
- */
-function deleteUser(req, res, next) {
-    const userid = req.params.id; // Get user ID from params
-
-    userModel.deleteUser(userid) // Call model to delete user
-        .then(() => {
-            res.redirect('/'); // On success, redirect to homepage
-        })
-        .catch(err => {
-            res.status(500)
-            next(err); // Respond with JSON error
-        });
-}
-
-
-/**
- * Controller to handle profile image upload
- */
-async function uploadImage (req, res, next) {
+async function getUser(req, res, next) {
     try {
-        // Check if file exists (uploaded by multer and cloudinary storage)
-        if (!req.file) {
-            console.log("No file uploaded.");
-            return res.status(400).redirect('/user/' + req.params.id + '?error=No file selected');
+        const user = await userModel.getUser(req.user.id);
+        if (!req.user || !req.user.id) {
+            return res.redirect('/login');
         }
-
-        console.log("Uploaded file details:", req.file); // Log file details
-
-        const imageUrl = req.file.path; // Get the uploaded image URL from Cloudinary
-        const userId = req.params.id; // Get user ID
-
-        if (!imageUrl) {
-            console.error("Cloudinary URL not found in req.file");
-            return res.status(500).send('Upload succeeded but failed to get URL.');
-        }
-
-        await userModel.saveProfilePicture(userId, imageUrl); // Save image URL to DB
-
-        console.log(`Profile picture updated for user ${userId}`); // Log success
-
-        res.redirect('/user/' + userId); // Redirect to user profile
-
+        res.render('user/profile', { user });
     } catch (err) {
-        res.status(500)
-        next(err);// Redirect with error message
+        res.status(500);
+        next(err);
     }
 }
 
 
-// Export controller functions
+/**
+ * Controller: Register a new user
+ */
+async function registerUser(req, res, next) {
+    const { username, email, password, date_of_birth, country, firstname, lastname } = req.body;
+    try {
+        await userModel.registerUser(username, email, password, date_of_birth, country, firstname, lastname);
+        res.redirect('/login');
+    } catch (err) {
+        res.status(500);
+        next(err);
+    }
+}
+
+
+/**
+ * Controller: Show profile edit form (uses JWT ID)
+ */
+async function editUserForm(req, res, next) {
+    try {
+        const user = await userModel.getUser(req.user.id);
+        if (!user) return res.status(404).send("User not found");
+        res.render('user/edit-profile', { user });
+    } catch (err) {
+        res.status(500);
+        next(err);
+    }
+}
+
+
+/**
+ * Controller: Save edited user profile (uses JWT ID)
+ */
+async function editUser(req, res, next) {
+    const { username, firstname, lastname, email, date_of_birth, country } = req.body;
+    try {
+        await userModel.editUser(req.user.id, username, firstname, lastname, email, date_of_birth, country);
+        res.redirect('/user/profile');
+    } catch (err) {
+        res.status(500);
+        next(err);
+    }
+}
+
+
+/**
+ * Controller: Delete logged-in user (based on JWT)
+ */
+async function deleteUser(req, res, next) {
+    try {
+        await userModel.deleteUser(req.user.id);
+        res.redirect('/');
+    } catch (err) {
+        res.status(500);
+        next(err);
+    }
+}
+
+
+/**
+ * Controller: Upload a profile picture (based on JWT)
+ */
+async function uploadImage(req, res, next) {
+    try {
+        if (!req.file) {
+            return res.status(400).redirect('/user/profile?error=No file selected');
+        }
+
+        const imageUrl = req.file.path;
+        if (!imageUrl) {
+            return res.status(500).send('Upload succeeded but failed to get image URL.');
+        }
+
+        await userModel.saveProfilePicture(req.user.id, imageUrl);
+        res.redirect('/user/profile');
+    } catch (err) {
+        res.status(500);
+        next(err);
+    }
+}
+
+
+/**
+ * Controller: Get balance (based on JWT)
+ */
+async function getBalance(req, res, next) {
+    try {
+        const balance = await userModel.getUserBalance(req.user.id);
+        if (balance === null) return res.status(404).json({ error: 'User not found' });
+        res.json({ balance });
+    } catch (err) {
+        console.error("Error fetching balance:", err);
+        res.status(500).json({ error: 'Failed to fetch balance' });
+    }
+}
+
+
+/**
+ * Controller: Update balance (based on JWT)
+ */
+async function updateBalance(req, res, next) {
+    const { newBalance } = req.body;
+    if (typeof newBalance !== 'number') {
+        return res.status(400).json({ error: 'Invalid balance value' });
+    }
+
+    try {
+        await userModel.updateUserBalance(req.user.id, newBalance);
+        res.json({ message: 'Balance updated' });
+    } catch (err) {
+        console.error("Error updating balance:", err);
+        res.status(500).json({ error: 'Failed to update balance' });
+    }
+}
+
+
+// Export functions
 module.exports = {
     getUser,
     registerUser,
     editUser,
     editUserForm,
     uploadImage,
-    deleteUser
+    deleteUser,
+    getBalance,
+    updateBalance,
 };
