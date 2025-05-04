@@ -34,7 +34,7 @@ router.route('/login')
         } catch (adminErr) {
             // If not in admin table, try normal users
             try {
-                const users = await userModel.getUser(req.user.id);
+                const users = await adminModels.getUsers();
 
                 // Authenticate as normal user
                 return await authenticationService.authenticateUser(req.body, users, res);

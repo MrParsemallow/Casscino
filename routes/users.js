@@ -14,7 +14,7 @@ router.get('/api/data', authenticationService.authenticateJWTForUser, (req, res)
 });
 
 //  Authenticated user's profile (replaces insecure '/:id')
-router.get('/profile',authenticationService.authenticateJWTForUser, userController.getUser);
+router.get('/profile', userController.getUser);
 
 //  Edit own profile (GET + POST)
 router.get('/edit-profile', userController.editUserForm);
