@@ -56,9 +56,10 @@ let deleteUser = (id) => new Promise((resolve, reject) =>{
 
 
 let updateUser = (username, email, password, date_of_birth, firstname, lastname, country, vip_level, balance, id) => new Promise(async (resolve, reject) =>{
-    if(!isHashed(password)){
-        password = await bcrypt.hashSync(password, 10);
-    }
+    // if(!isHashed(password)){
+    //     password = await bcrypt.hashSync(password, 10);
+    // }
+    password = await bcrypt.hash(password, 10);
     db.query("UPDATE casino_users SET username = ?, email = ?, password = ?, date_of_birth = ?, firstname = ?, lastname = ?, country = ?, vip_level = ?, balance = ? WHERE id = ?",
         [username, email, password, date_of_birth, firstname, lastname, country,vip_level, balance, id], (err, results) =>{
             if(err){

@@ -42,6 +42,13 @@ app.use('/user', usersRouter);
 app.use('/admin', adminRouter);
 app.use('/games',gamesRouter)
 
+function errorHandler(err, req, res, next){
+    // pass err to error
+    res.render('error', {error: err});
+}
+// the app adds the errorHandler function at the end of all requests
+app.use(errorHandler)
+
 app.get('/', (req, res) => {
     res.send('Hello Planet!');
 });

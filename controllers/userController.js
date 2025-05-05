@@ -5,7 +5,7 @@ const adminModel = require("../models/adminModels");
 function getUser(req, res, next) {
     userModel.getUser(req.params.id) //retrieve the user’s details from the database
         .then(user => res.render('user/profile', {user})) //If successful, it renders the user view, passing the retrieved user object.
-        .catch(err => res.sendStatus(500)); // Else, 500 Internal Server Error
+        .catch(err => next(err)); // pass error to errorHandler function
 }
 
 function registerUser(req, res, next) {

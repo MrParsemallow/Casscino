@@ -1,4 +1,4 @@
-const bcrypt = require("bcrypt");
+const bcrypt = require("bcrypt"); // Import encryption module
 const db = require('../services/database').config;
 
 
@@ -26,11 +26,13 @@ let editUser = (id, username, firstname, lastname, email, date_of_birth, country
         });
 });
 
-
+// Add user / Register new user function
+// make function async for await
 let registerUser = (username, email, password, date_of_birth, country, firstname, lastname) => new Promise(async (resolve, reject) =>{
-    const hash =  await bcrypt.hashSync(password, 10);
+    password = await bcrypt.hash(password, 10)
+    // const hash =  await bcrypt.hash(password, 10);
     db.query("INSERT INTO casino_users (username, email, password, date_of_birth, country, firstname, lastname) VALUES (?, ?, ?, ?, ?, ?, ?)",
-        [username, email, hash, date_of_birth, country, firstname, lastname], (err, results) =>{
+        [username, email, password, date_of_birth, country, firstname, lastname], (err, results) =>{
             if(err){
                 reject(err);
             }else{

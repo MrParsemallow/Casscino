@@ -1,6 +1,6 @@
 // import jsonwebtoken
 const jwt = require('jsonwebtoken')
-const bcrypt = require('bcrypt')
+const bcrypt = require('bcrypt') // import bcrypt module
 
 const ACCESS_TOKEN_SECRET = process.env.ACCESS_TOKEN_SECRET;
 // admins get their own access token
@@ -38,6 +38,7 @@ async function authenticateUser({username, password}, users, res){
     // if user exists and the checkPassword has successfully returned true
     // await just means it waits until checkPassword operation has been finished
     // checkPassword just compares the hashed password with bcrypt library
+    // await because checkPassword takes a bit of time
     if(user && await checkPassword(password, user.password)){
         // Generate an access token
         // pass id and username in the payload of the
@@ -73,7 +74,7 @@ function authenticateJWT(req, res, next){
     }
     else{
         // if there is no token send status 401 (unauthorized)
-        res.sendStatus(401)
+        res.sendStatus(401);
     }
 }
 
@@ -96,9 +97,13 @@ function authenticateJWTForAdmin(req, res, next){
     }
 }
 
+// function to check hashed password
 async function checkPassword(password, hash){
     console.log(" password");
+    // let it compare the password the user provided in the login
+    // with the hash from the database with bcrypt.compare()
     let pw = await bcrypt.compare(password, hash)
+    // return true or false
     return pw;
 }
 
