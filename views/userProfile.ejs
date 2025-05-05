@@ -4,11 +4,13 @@
 
 </head>
 <body>
-<h1> <%= user.username %>´s page </h1>
-<p><%= user.username %></p>
+<h1> <%= user.name %>´s page </h1>
+<p><%= user.name %></p>
+<p><%= user.surname %></p>
 <p><%= user.email %></p>
-<p><%= user.date_of_birth %></p>
-<p><%= user.country %></p>
+<p><%= user.hero%></p>
+<p><%= user.info%></p>
+<p><%= user.password%></p>
 <div>
     <a href="/users/<%= user.id %>/edit">
         Edit Profile
@@ -16,3 +18,4 @@
 
 </body>
 </html>
+

@@ -29,6 +29,12 @@ const usersRouter = require('./routes/users');
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
 
+//proper Error handling with error page,
+function errorHandler(err, req, res, next) {
+    res.render('error', {error: err});
+}
+app.use(errorHandler);
+
 app.get('/', (req, res) => {
     res.send('Hello World from the index.js router!');
 });
