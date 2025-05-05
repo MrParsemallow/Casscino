@@ -5,6 +5,7 @@ ws.onopen = function () {
     ws.send(JSON.stringify({
         room: '',
         message: 'connected',
+        // name: 'name'
     }))
 }
 // if a message comes in log the message and execute the addTextMessage function
@@ -19,6 +20,7 @@ function sendMyMessage() {
     let message = {
         room: room,
         message: text,
+        // name: 'name'
     }
     ws.send(JSON.stringify(message))
 }

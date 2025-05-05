@@ -1,0 +1,375 @@
+/* public/style/blackjack/underwater.css */
+
+/* --- General Body & Background --- */
+body {
+    /* A deep ocean blue-green background */
+    background-color: #0A3D62;
+
+    background-image: url(https://static.vecteezy.com/system/resources/previews/029/206/711/non_2x/illustration-of-underwater-with-coral-reef-fish-and-shipwreck-ocean-bottom-of-sea-world-wildlife-underwater-landscape-for-background-wallpaper-or-landing-page-deep-sea-silhouette-vector.jpg);
+    background-size: cover;
+    background-attachment: fixed; /* Keep background fixed when scrolling */
+    color: #E0F2F7; /* Light blue/teal color for general text */
+    font-family: 'Arial', sans-serif; /* A clean, readable font */
+    display: flex; /* Ensure flex properties from base CSS are active */
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+/* Hide scanlines from retro theme if present */
+.scanlines {
+    display: none;
+}
+
+/* --- Container (Game Frame) --- */
+.container {
+    background-color: rgba(1, 50, 67, 0.85); /* Semi-transparent dark ocean blue */
+    padding: 15px;
+    border-radius: 15px; /* Softer, more natural corners */
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4); /* Deeper shadow */
+    width: 85%; /* Adjust width slightly if needed */
+    max-width: 900px; /* Adjust max-width slightly if needed */
+    border: 3px solid #4ECDC4; /* Teal border, like light reflecting on water */
+    display: flex; /* Ensure flex properties from base CSS are active */
+    flex-direction: column;
+    align-items: center;
+    gap: 10px; /* Maintain gap */
+}
+
+/* --- Typography --- */
+h1 {
+    text-align: center;
+    color: #A7FFEB; /* Bright aquamarine for the title */
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px rgba(167, 255, 235, 0.85), 0 0 20px rgba(167, 255, 235, 0.85); /* Subtle glow */
+    font-size: 2.2em;
+    letter-spacing: 2px;
+}
+
+h2 {
+    /* Color for "Dealer's Hand" and "Your Hand" */
+    color: #81D4FA; /* Lighter blue */
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 1.3em;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* --- Game Area & Sections --- */
+.game-area {
+    display: grid;
+    grid-template-columns: 1fr; /* Stack vertically */
+    gap: 25px; /* Slightly larger gap */
+    width: 100%;
+}
+
+.player-section,
+.dealer-section {
+    background-color: rgba(0, 74, 173, 0.5); /* Semi-transparent deep blue felt */
+    padding: 10px;
+    border-radius: 10px; /* Rounded corners */
+    border: 2px solid #4FC3F7; /* Brighter blue border */
+    box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.3); /* Inner shadow for depth */
+    display: flex; /* Ensure flex properties are active */
+    flex-direction: column;
+    align-items: center;
+}
+
+.hand {
+    display: flex;
+    flex-wrap: wrap; /* Allow cards to wrap */
+    gap: 12px; /* Slightly more space between cards */
+    justify-content: center;
+    align-items: center;
+    min-height: 110px; /* Ensure enough space */
+    width: 100%;
+    padding: 10px 5px;
+    border-radius: 6px;
+    /* background removed as it's on the section */
+}
+
+/* --- Card Styling --- */
+.card {
+    width: 75px; /* Maintain similar size, maybe slightly larger/smaller based on test */
+    height: 105px;
+    border-radius: 6px;
+    font-size: 1.6em;
+    box-shadow: 3px 3px 5px rgba(0, 0, 0, 0.4); /* More pronounced shadow */
+    border: 2px solid #004D40; /* Dark teal border */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px;
+    background-color: #B2EBF2; /* Light cyan, like sunlight filtering */
+    color: #004D40; /* Dark teal for text */
+    animation: popIn 0.4s ease-out; /* Keep animation */
+}
+
+.card .rank {
+    font-size: 1.3em;
+    align-self: flex-start;
+    margin: 0;
+    padding-left: 4px;
+}
+
+.card .suit {
+    font-size: 2.2em;
+    /* Center suit */
+}
+
+/* Red suits should have a coral/orange color */
+.card.red {
+    color: #FF7043; /* Coral orange */
+}
+
+.card.hidden {
+    /* This is where you'll likely need a custom card back image */
+    /* Example using a placeholder - replace with your image */
+    background: #004D40 url('../../assets/card-back-underwater.png') no-repeat center center;
+    background-size: cover;
+    border-color: #00796B; /* Slightly lighter teal */
+    color: transparent; /* Hide text/numbers */
+}
+
+/* Hide content inside hidden card */
+.card.hidden .rank, .card.hidden .suit {
+    display: none;
+}
+
+
+/* --- Controls, Betting, Actions --- */
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    align-items: center;
+    gap: 5px;
+    margin-top: 10px;
+    padding: 10px;
+    background-color: rgba(0, 74, 173, 0.5); /* Match section background */
+    border-radius: 10px;
+    border: 2px solid #4FC3F7;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.3);
+}
+
+.balance {
+    font-size: 1.2em;
+    color: #B2EBF2; /* Match card background color */
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.betting, .actions {
+    display: flex;
+    align-items: center;
+    gap: 15px; /* More space between controls */
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.betting label {
+    font-size: 1em;
+    color: #81D4FA; /* Match h2 color */
+    font-weight: bold;
+}
+
+.betting input[type="number"] {
+    width: 90px;
+    padding: 10px;
+    font-size: 1em;
+    border: 2px solid #004D40; /* Dark teal border */
+    background: rgba(0, 74, 173, 0.7); /* Darker semi-transparent blue */
+    color: #E0F2F7; /* Light text */
+    text-align: center;
+    border-radius: 5px;
+    box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.4);
+    /* Remove spinner arrows */
+    -webkit-appearance: none;
+    margin: 0;
+    -moz-appearance: textfield;
+}
+
+
+/* --- Button Styling --- */
+.betting button,
+.actions button {
+    padding: 12px 18px; /* Larger padding */
+    font-size: 1em;
+    margin: 0;
+    border: none;
+    cursor: pointer;
+    background-color: #00838F; /* Cyan-teal button color */
+    color: white;
+    border-radius: 5px;
+    box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+    transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.1s ease;
+    min-width: 90px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.betting button:hover:not(:disabled),
+.actions button:hover:not(:disabled) {
+    background-color: #00ACC1; /* Lighter cyan-teal on hover */
+    box-shadow: 0 0 10px rgba(0, 172, 193, 0.6); /* Glowing effect */
+    transform: translateY(-2px); /* Slight lift */
+}
+
+.betting button:active:not(:disabled),
+.actions button:active:not(:disabled) {
+    transform: translateY(0); /* Press down */
+    box-shadow: 1px 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+.betting button:disabled,
+.actions button:disabled {
+    background-color: #546E7A; /* Greyish blue disabled */
+    color: #B0BEC5; /* Lighter grey text */
+    cursor: not-allowed;
+    box-shadow: 1px 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+/* Specific button colors */
+#place-bet-btn {
+    background-color: #388E3C; /* Greenish teal */
+}
+
+#place-bet-btn:hover:not(:disabled) {
+    background-color: #4CAF50; /* Lighter green */
+}
+
+#restart-btn {
+    background-color: #D32F2F; /* Reddish coral */
+}
+
+#restart-btn:hover:not(:disabled) {
+    background-color: #F44336; /* Lighter red */
+}
+
+
+/* --- Status Message --- */
+.status-message {
+    text-align: center;
+    margin-top: 25px;
+    padding: 18px; /* More padding */
+    background-color: rgba(178, 235, 242, 0.2); /* Very light blue semi-transparent */
+    border: 2px solid #80DEEA; /* Light cyan border */
+    border-radius: 8px;
+    color: #E0F7FA; /* Very light blue text */
+    font-weight: bold;
+    font-size: 1.1em;
+    box-shadow: 0 0 8px rgba(128, 222, 234, 0.5); /* Subtle glow */
+}
+
+/* --- Avatar --- */
+.avatar-container {
+    width: 100%;
+    display: flex;
+    justify-content: start;
+    align-items: center; /* Vertically align avatar with text */
+}
+
+.avatar {
+    width: 70px; /* Slightly larger avatar */
+    height: 70px;
+    image-rendering: auto; /* Avatars might look better not pixelated */
+    border: 3px solid #00ACC1; /* Match hover button color */
+    border-radius: 50%; /* Make avatar round, like a bubble or porthole */
+    background-color: #004D40; /* Dark teal background */
+    box-shadow: 0 0 8px rgba(0, 172, 193, 0.6); /* Subtle glow */
+    object-fit: cover;
+    margin-right: 15px; /* Space between avatar and header text */
+}
+
+.player-header {
+    width: 100%;
+    display: flex;
+    align-items: center; /* Align avatar and h2 */
+    justify-content: flex-start; /* Align contents to the start */
+    position: relative;
+}
+
+.player-header h2 {
+    margin: 0; /* Remove absolute positioning and center from base */
+    position: static;
+    text-align: left;
+}
+
+
+/* --- Responsive Adjustments (Optional, but good practice) --- */
+@media (max-width: 768px) {
+    .container {
+        padding: 15px;
+        width: 95%;
+        gap: 15px;
+    }
+
+    h1 {
+        font-size: 1.8em;
+        margin-bottom: 15px;
+    }
+
+    h2 {
+        font-size: 1.1em;
+    }
+
+    .game-area {
+        gap: 5px;
+    }
+
+    .card {
+        width: 65px;
+        height: 90px;
+        font-size: 1.4em;
+        padding: 6px;
+    }
+
+    .card .rank {
+        font-size: 1.1em;
+        padding-left: 3px;
+    }
+
+    .card .suit {
+        font-size: 1.9em;
+    }
+
+    .hand {
+        min-height: 100px;
+        gap: 8px;
+    }
+
+    .controls {
+        padding: 15px;
+        gap: 10px;
+    }
+
+    .betting, .actions {
+        gap: 10px;
+    }
+
+    .betting button,
+    .actions button {
+        font-size: 0.9em;
+        padding: 10px 15px;
+        min-width: 80px;
+    }
+
+    .betting input[type="number"] {
+        width: 70px;
+        font-size: 0.9em;
+        padding: 8px;
+    }
+
+    .status-message {
+        font-size: 1em;
+        padding: 15px;
+        margin-top: 15px;
+    }
+
+    .avatar {
+        width: 60px;
+        height: 60px;
+        margin-right: 10px;
+    }
+}

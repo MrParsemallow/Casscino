@@ -35,6 +35,10 @@ router.get('/games/blackjack-pixel', (req, res) =>{
     res.render ('games/blackjack-pixel')
 })
 
+router.get('/games/blackjack-underwater', (req, res) =>{
+    res.render ('games/blackjack-underwater')
+})
+
 router.get('/roulette', (req, res) =>{
     res.render ('games/overview-roulette')
 })
