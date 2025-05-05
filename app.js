@@ -42,12 +42,10 @@ app.use('/user', usersRouter);
 app.use('/admin', adminRouter);
 app.use('/games',gamesRouter)
 
-app.get('/', (req, res) => {
-    res.send('Hello Planet!');
-});
+
 
 app.listen(port, () => {
-    console.log(`Server läuft auf http://localhost:${port}`);
+    console.log(`Server runs on http://localhost:${port}`);
 });
 
 function errorHandler(err, req, res, next) {

@@ -32,7 +32,7 @@ router.post('/balance', authenticationService.authenticateJWTForUser, userContro
 
 //  Optional: game overview per user (still needs auth if sensitive)
 router.get('/overview/:id', (req, res) => {
-    res.render('user/gameOverview', { userId: req.params.id });
+    res.render('user/gameOverview');
 });
 
 router.get('/games/blackjack-classic', (req, res) => {

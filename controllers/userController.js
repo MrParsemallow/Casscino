@@ -12,6 +12,7 @@ async function getUser(req, res, next) {
             return res.redirect('/login');
         }
         res.render('user/profile', { user });
+
     } catch (err) {
         res.status(500);
         next(err);
