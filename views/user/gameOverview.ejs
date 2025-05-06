@@ -22,8 +22,13 @@
     <div>
         <!-- this will be replaced by JS -->
         <div class="profile-summary">
-            <a href="/user/profile">
-            <img src="/assets/userPlaceholder.png" alt="User Profile" class="profile-image"/>
+            <a href="/user/profile/<%=user.id%>">
+                <% if (user.profile_picture) { %>
+                    <img src="<%= user.profile_picture %>" alt="Profile Picture"
+                         style="width:100px; height:100px; border-radius:50%;">
+                <% } else { %>
+                        <img src="/assets/userPlaceholder.png" alt="User Profile" class="profile-image"/>
+                <% } %>
             </a>
             <p class="user-balance">Balance: $1,250.00</p>
         </div>

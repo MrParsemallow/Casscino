@@ -13,6 +13,10 @@ async function getUser(id) {
     const [rows] = await db.execute("SELECT * FROM casino_users WHERE id = ?", [id]);
     return rows[0] || null; // Return user or null if not found
 }
+async function getUserOverview(id) {
+    const [rows] = await db.execute("SELECT * FROM casino_users WHERE id = ?", [id]);
+    return rows[0] || null; // Return user or null if not found
+}
 
 /**
  * Edit user details by ID.
@@ -98,4 +102,5 @@ module.exports = {
     saveProfilePicture,
     getUserBalance,
     updateUserBalance,
+    getUserOverview,
 };

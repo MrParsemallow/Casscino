@@ -19,6 +19,26 @@ async function getUser(req, res, next) {
     }
 }
 
+async function getUserOverview(req, res, next) {
+    try {
+        console.log(req.user);
+        console.log("break")
+        console.log(req.user.id);
+        if (!req.user || !req.user.id) {
+            console.log("hello")
+            return res.redirect('/login');
+        }
+        const user = await userModel.getUserOverview(req.user.id);
+
+
+        res.render('user/gameOverview', { user });
+
+    } catch (err) {
+        res.status(500);
+        next(err);
+    }
+}
+
 
 /**
  * Controller: Register a new user
@@ -146,4 +166,5 @@ module.exports = {
     deleteUser,
     getBalance,
     updateBalance,
+    getUserOverview,
 };

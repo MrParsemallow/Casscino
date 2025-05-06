@@ -14,7 +14,7 @@ router.get('/api/data', authenticationService.authenticateJWTForUser, (req, res)
 });
 
 //  Authenticated user's profile (replaces insecure '/:id')
-router.get('/profile', userController.getUser);
+router.get('/profile/:id', userController.getUser);
 
 //  Edit own profile (GET + POST)
 router.get('/edit-profile', userController.editUserForm);
@@ -31,9 +31,8 @@ router.get('/balance', userController.getBalance);
 router.post('/balance', authenticationService.authenticateJWTForUser, userController.updateBalance);
 
 //  Optional: game overview per user (still needs auth if sensitive)
-router.get('/overview/:id', (req, res) => {
-    res.render('user/gameOverview');
-});
+router.get('/overview/:id',userController.getUserOverview);
+
 
 router.get('/games/blackjack-classic', (req, res) => {
     res.render('games/blackjack-classic')

@@ -62,7 +62,7 @@ async function authenticateUser({username, password}, users, res){
         // Respond with token and redirect URL
         res.json({
             token: accessToken,
-            redirectUrl: '/user/overview/:id'
+            redirectUrl: '/user/overview/'+user.id
         });
 
     }
