@@ -29,16 +29,7 @@ router.post('/balance', userController.updateBalance);
 router.get('/overview', userController.getUserOverview);
 
 
-router.get('/games/blackjack-classic', (req, res) => {
-    res.render('games/blackjack-classic')
-})
 
-router.get('/games/blackjack-retro', (req, res) => {
-    res.render('games/blackjack-retro')
-})
 
-router.get('/games/blackjack-pixel', (req, res) =>{
-    res.render ('games/blackjack-pixel')
-})
 
 module.exports = router;

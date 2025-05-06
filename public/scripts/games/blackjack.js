@@ -6,14 +6,18 @@ document.addEventListener('DOMContentLoaded', () => {
         'J': 10, 'Q': 10, 'K': 10, 'A': 11
     };
 
+    // --- User data ----
+
+
+
     // --- State Variables ---
     let deck = [];
     let playerHand = [];
     let dealerHand = [];
-    let balance = 0;
+    let balance = user.balance;
     let currentBet = 0;
     let gameInProgress = false;
-    let playerId = null;
+    let playerId = user.id;
 
     // --- DOM Elements ---
     const balanceSpan = document.getElementById('balance');
@@ -30,30 +34,29 @@ document.addEventListener('DOMContentLoaded', () => {
     const restartBtn = document.getElementById('restart-btn');
 
     // --- Fetch balance from backend ---
-    async function fetchBalanceFromServer() {
+    // Example: Update balance after a game
+    async function updateBalanceInDB(newBalance) {
         try {
-            const res = await fetch(`/user/balance/${playerId}`);
-            const data = await res.json();
-            balance = data.balance;
-            updateBalanceDisplay();
+            console.log(balance);
+            const res = await fetch('/games/update-balance', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                credentials: 'include', // Needed if using cookies for JWT
+                body: JSON.stringify({
+                    newBalance: newBalance
+
+                })
+            });
+
+            const result = await res.json();
+            console.log(result.message);
         } catch (err) {
-            console.error("❌ Failed to fetch balance:", err);
-            setStatus("Error loading balance.");
+            console.error('❌ Failed to update stats:', err);
         }
     }
 
-    // --- Update balance to backend ---
-    async function updateBalanceToServer() {
-        try {
-            await fetch(`/user/balance/${playerId}`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ newBalance: balance })
-            });
-        } catch (err) {
-            console.error("❌ Failed to update balance:", err);
-        }
-    }
 
     function createDeck() {
         deck = [];
@@ -154,6 +157,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         currentBet = 0;
         updateBalanceDisplay();
+        updateBalanceInDB(balance).catch(err => console.error("Balance update failed:", err));
         updateButtonStates(true, false);
 
         if (balance < 10) {
@@ -181,10 +185,10 @@ document.addEventListener('DOMContentLoaded', () => {
             .then(data => console.log("✅ Game result saved:", data))
             .catch(err => console.error("❌ Failed to save result:", err));
 
-        updateBalanceToServer();
+
     }
 
-    function placeBet() {
+     function placeBet() {
         if (gameInProgress) return;
         const betAmount = parseInt(betInput.value);
         if (isNaN(betAmount) || betAmount < 10 || betAmount > balance) {
@@ -197,9 +201,11 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         balance -= betAmount;
         currentBet = betAmount;
+        updateBalanceInDB(balance).catch(err => console.error("Balance update failed:", err));
         updateBalanceDisplay();
         setStatus(`Bet ${currentBet} placed. Good luck!`);
         startGame();
+
     }
 
     function startGame() {
@@ -283,29 +289,12 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // --- Fetch Player ID from JWT session ---
-    async function fetchPlayerIdFromSession() {
-        try {
-            const res = await fetch('/api/data', {
-                headers: {
-                    'Authorization': `Bearer ${localStorage.getItem('token')}` // adjust if using cookies
-                }
-            });
-            const data = await res.json();
-            if (!data.user || !data.user.id) throw new Error("Invalid user session");
-            playerId = data.user.id;
-            await fetchBalanceFromServer();
-            setStatus("Place your bet to start the game!");
-            updateButtonStates(true, false);
-        } catch (err) {
-            console.error("❌ Failed to get user session:", err);
-            setStatus("You must be logged in to play.");
-            updateButtonStates(false, false);
-        }
-    }
+
 
     // --- Event Listeners ---
-    placeBetBtn.addEventListener('click', placeBet);
+    placeBetBtn.addEventListener('click',placeBet);
+
+
     restartBtn.addEventListener('click', () => {
         if (!gameInProgress) {
             playerHandDiv.innerHTML = '';
@@ -320,6 +309,5 @@ document.addEventListener('DOMContentLoaded', () => {
     standBtn.addEventListener('click', stand);
     doubleBtn.addEventListener('click', doubleDown);
 
-    // --- Initial Setup ---
-    fetchPlayerIdFromSession();
+
 });
