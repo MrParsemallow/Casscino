@@ -16,12 +16,23 @@ async function updateBalance(req, res, next) {
 }
 
 async function getGamer(req, res, next) {
+    const gameName = req.params.name;
     try{
         const user = await gamesModels.getGamer(req.user.id);
         if (!req.user || !req.user.id) {
             return res.redirect('/login');
         }
-        res.render('games/blackjack-classic', { user });
+        switch (gameName) {
+            case 'blackjack-classic':
+                return res.render('games/blackjack-classic', { user});
+            case 'blackjack-retro':
+                return res.render('games/blackjack-retro', { user});
+            case 'blackjack-pixel':
+                return res.render('games/blackjack-pixel', { user});
+            default:
+                return res.status(404).render('error', { message: 'Game not found' });
+        }
+
     }catch(err){
         res.status(500);
         next(err)
