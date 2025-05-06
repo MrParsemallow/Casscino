@@ -6,7 +6,7 @@ const userModel = require('../models/userModels');
 const adminModels = require('../models/adminModels.js')
 
 router.get('/', (req, res) => {
-   res.render ('index', { title:'Express'});
+    res.render ('index', { title:'Express'});
 })
 
 router.get('/chat', (req, res) => {
@@ -55,15 +55,18 @@ router.post('/register', userController.registerUser);
 
 
 router.get('/cookies', (req, res) => {
-   let counter = req.cookies['visitCounter'];
-   console.log('Current counter is ' + counter);
-   if (isNaN(counter)) counter = 0;
-   counter++;
+    let counter = req.cookies['visitCounter'];
+    console.log('Current counter is ' + counter);
+    if (isNaN(counter)) counter = 0;
+    counter++;
     console.log('New counter is:' + counter);
-   res.cookie('visitCounter', counter, { maxAge: 2*60*60*1000});
+    res.cookie('visitCounter', counter, { maxAge: 2*60*60*1000});
     res.send('Counter is now at ' + counter);
 })
 
-
+router.get('/logout', (req, res) => {
+    res.clearCookie('jwt', { path: '/' });
+    res.redirect('/login');
+});
 
 module.exports = router;

@@ -42,7 +42,9 @@ app.use('/user', usersRouter);
 app.use('/admin', adminRouter);
 app.use('/games',gamesRouter)
 
-
+app.use((req, res) => {
+    res.status(404).render('shared/errorpage', { error: '404' });
+});
 
 app.listen(port, () => {
     console.log(`Server runs on http://localhost:${port}`);

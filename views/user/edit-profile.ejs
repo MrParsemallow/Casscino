@@ -19,7 +19,7 @@
         </button>
         <div class="collapse navbar-collapse" id="navbarNav">
             <ul class="navbar-nav ms-auto">
-                <li class="nav-item"><a class="nav-link" href="/home">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="/user/overview">Home</a></li>
                 <li class="nav-item"><a class="nav-link" href="/leaderboard">Leaderboard</a></li>
                 <li class="nav-item selected"><a class="nav-link" href="/profile">Profile</a></li>
             </ul>
@@ -49,7 +49,7 @@
                 </form>
 
                 <!-- Edit Details -->
-                <form action="/user/edit-profile/<%= user.id %>" method="POST">
+                <form action="/user/edit-profile" method="POST">
                     <% const fields = [
                         {label: 'Firstname', name: 'firstname', value: user.firstname},
                         {label: 'Lastname', name: 'lastname', value: user.lastname},
@@ -72,7 +72,7 @@
                     <% }) %>
                     <div class="d-flex justify-content-between mt-4">
                         <button type="submit" class="btn btn-primary"><i class="bi bi-save me-1"></i>Save</button>
-                        <a href="/user/<%= user.id %>" class="btn btn-secondary"><i class="bi bi-x-circle me-1"></i>Cancel</a>
+                        <a href="/user/profile" class="btn btn-secondary"><i class="bi bi-x-circle me-1"></i>Cancel</a>
                     </div>
                 </form>
             </div>
@@ -80,7 +80,6 @@
     </div>
 </div>
 
-<script src="/scripts/user/authTokenHandlerUser.js"></script>
 <!-- Scripts -->
 <script>
     const dropZone = document.getElementById("drop-zone");

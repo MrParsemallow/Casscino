@@ -1,56 +1,82 @@
 /* style/game_overview.css */
 
-/* Container & rows */
-#game-overview-container {
-    width: 100%;
-    padding: 20px 5%;
-    display: flex;
-    flex-direction: column;
-    gap: 40px;
-}
+/* … existing game‐overview rules … */
 
-.game-overview-row {
-    display: flex;
-    flex-direction: column;
-}
-
-/* Reuse existing .gameTypeTxt, .carousel, .card, .PPS01, .game-name styles */
-
-/* Profile section in navbar */
-.profile-summary {
-    display: flex;
-    flex-direction: column;
+/* Navbar profile section */
+#interactive {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: space-between;
     align-items: center;
-    gap: 5px;
+    gap: 1rem;
 }
 
+/* 2) Always keep avatar & balance badge side-by-side: */
+.profile-summary {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center;
+    gap: 0.5rem;
+}
 .profile-image {
-    width: 40px;
-    height: 40px;
+    /* 1) Define a single “size” via clamp() */
+    --avatar-size: clamp(2rem, 6vw, 3rem);
+
+    /* 2) Apply it to both width AND height */
+    width: var(--avatar-size);
+    height: var(--avatar-size);
+
+    /* 3) Keep the rest of your styling */
+    object-fit: cover;
     border-radius: 50%;
     border: 2px solid white;
-    object-fit: cover;
+    flex-shrink: 0;
+}
+.balance-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    background: rgba(255, 255, 255, 0.15);
+    padding: clamp(0.2rem, 1.5vw, 0.5rem) clamp(0.4rem, 2.5vw, 1rem);
+    border-radius: 1rem;
+    backdrop-filter: blur(4px);
+    color: #fff;
+    font-size: clamp(0.8rem, 2vw, 1rem);
+    font-family: HelveticaNeue-Extended, sans-serif;
+    white-space: nowrap;
 }
 
 .user-balance {
     color: white;
     font-size: 14px;
-    font-family: HelveticaNeue-Extended;
+    font-family: HelveticaNeue-Extended, sans-serif;
 }
 
-/* Responsive tweaks */
-@media (max-width: 768px) {
-    #game-overview-container {
-        padding: 15px 3%;
+/* On very small screens, stack them if you’d like */
+@media (max-width: 480px) {
+    #interactive {
+        flex-direction: column;
+        gap: 0.5rem;
     }
-    .game-overview-row {
-        gap: 20px;
-    }
+
     .profile-summary {
         flex-direction: row;
+        gap: 0.5rem;
     }
+
+    .profile-image {
+        width: clamp(1.5rem, 10vw, 2.5rem);
+        height: clamp(1.5rem, 10vw, 2.5rem);
+    }
+
+    .balance-badge {
+        font-size: clamp(0.7rem, 2vw, 0.9rem);
+        padding: clamp(0.15rem, 1vw, 0.4rem) clamp(0.3rem, 2vw, 0.6rem);
+    }
+
     .user-balance {
-        font-size: 12px;
-        margin-left: 8px;
+        font-size: 0.8rem;
+        max-width: 4rem;
     }
+
 }

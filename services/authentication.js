@@ -26,11 +26,14 @@ async function authenticateAdmin({username, password}, admins, res){
         )
         console.log(" pw checked");
 
-        // Respond with token and redirect URL
-        res.json({
-            token: accessToken,
-            redirectUrl: '/admin/overview'
+        // Set token as HTTP-only cookie
+        res.cookie('jwt', accessToken, {
+            httpOnly: true,
+            secure: false, // set to true if using HTTPS
+            sameSite: 'lax',
+            maxAge: 7 * 24 * 60 * 60 * 1000
         });
+        res.redirect('/admin/overview');
     }
     else{
         // If authentication fails, throw error
@@ -59,12 +62,15 @@ async function authenticateUser({username, password}, users, res){
         )
         console.log(" user pw checked");
 
-        // Respond with token and redirect URL
-        res.json({
-            token: accessToken,
-            redirectUrl: '/user/overview/'+user.id
+        // Set token as HTTP-only cookie
+        res.cookie('jwt', accessToken, {
+            httpOnly: true,
+            secure: false, // set to true if using HTTPS
+            sameSite: 'lax',
+            maxAge: 7 * 24 * 60 * 60 * 1000,
+            path: '/'
         });
-
+        res.redirect('/user/overview');
     }
     else{
         // On failure, redirect to login with error query
@@ -77,45 +83,31 @@ async function authenticateUser({username, password}, users, res){
  * Middleware to authenticate JWT tokens
  */
 function authenticateJWTForUser(req, res, next) {
-    console.log("Authorization Header:", req.headers.authorization);
-    const authHeader = req.headers.authorization;
-    if (!authHeader || !authHeader.startsWith('Bearer ')) {
-
+    let token = req.cookies.jwt;
+    if (!token) {
         return res.status(401).json({ message: 'No token provided' });
     }
-
-    const token = authHeader.split(' ')[1];
-
     try {
-        // Try verifying with admin secret
         let decoded = jwt.verify(token, process.env.ACCESS_TOKEN_SECRET);
         req.user = decoded;
-        console.log("Decoded user1:", req.user);
         return next();
     } catch (err) {
-        res.status(401)
+        res.status(401);
         next(err);
-
     }
 }
-function authenticateJWTForAdmin(req, res, next) {
-    console.log("Authorization Header:", req.headers.authorization);
-    const authHeader = req.headers.authorization;
-    if (!authHeader || !authHeader.startsWith('Bearer ')) {
 
+function authenticateJWTForAdmin(req, res, next) {
+    let token = req.cookies.jwt;
+    if (!token) {
         return res.status(401).json({ message: 'No token provided' });
     }
-
-    const token = authHeader.split(' ')[1];
-
     try {
-        // Try verifying with admin secret
         let decoded = jwt.verify(token, process.env.ACCESS_TOKEN_SECRET_ADMIN);
         req.user = decoded;
-        console.log("Decoded user1:", req.user);
         return next();
     } catch (err) {
-        res.status(401)
+        res.status(401);
         next(err);
     }
 }
