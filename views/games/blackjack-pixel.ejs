@@ -67,6 +67,14 @@
     </div>
 </div>
 <div class="scanlines"></div>
+<script>
+    window.user = {
+        id: <%= user.id %>,
+        username: "<%= user.username %>",
+        balance: <%= user.balance %>
+    };
+</script>
 <script src="/scripts/games/blackjack.js"></script>
+
 </body>
 </html>
