@@ -1,3 +1,4 @@
+
 function togglePassword() {
     const passwordInput = document.getElementById("password");
     const toggleIcon = document.getElementById("toggleIcon");

@@ -1,69 +1,106 @@
+// Import bcrypt to securely hash and compare passwords
 const bcrypt = require("bcrypt");
-const db = require('../services/database').config;
 
+// Import the promise-based MySQL pool from your database config
+const db = require('../services/database'); // No `.config` here — using pool directly
 
+/**
+ * Get a user by ID from the 'casino_users' table.
+ * @param {number} id - User ID
+ * @returns {Object|null} - The user object or null if not found
+ */
+async function getUser(id) {
+    const [rows] = await db.execute("SELECT * FROM casino_users WHERE id = ?", [id]);
+    return rows[0] || null; // Return user or null if not found
+}
+async function getUserOverview(id) {
+    const [rows] = await db.execute("SELECT * FROM casino_users WHERE id = ?", [id]);
+    return rows[0] || null; // Return user or null if not found
+}
 
-let getUser = (id) => new Promise((resolve, reject) =>{
-    db.query("SELECT * FROM casino_users WHERE id=?",[id], (err, user, fields) =>{
-        if(err){
-            reject(err);
-        }else{
-            resolve(user[0]);
-        }
+/**
+ * Edit user details by ID.
+ * @param {number} id - User ID
+ * @param {...string} fields - User profile fields to update
+ * @returns {Object} - SQL update result
+ */
+async function editUser(id, username, firstname, lastname, email, date_of_birth, country) {
+    const [results] = await db.execute(
+        "UPDATE casino_users SET username=?, firstname=?, lastname=?, email=?, date_of_birth=?, country=? WHERE id=?",
+        [username, firstname, lastname, email, date_of_birth, country, id]
+    );
+    return results; // Return DB update result
+}
 
-    })
-})
+/**
+ * Register a new user with hashed password.
+ * @param {...string} fields - User registration fields
+ * @returns {number} - Inserted user ID
+ */
+async function registerUser(username, email, password, date_of_birth, country, firstname, lastname) {
+    // Hash the password securely
+    const hash = await bcrypt.hash(password, 10);
 
-let editUser = (id, username, firstname, lastname, email, date_of_birth, country) => new Promise((resolve, reject) => {
-    db.query("UPDATE casino_users SET username=?, firstname=?, lastname=?, email=?, date_of_birth=?, country=? WHERE id=?",
-        [username, firstname, lastname, email, date_of_birth, country, id],
-        (err, results) => {
-            if (err) {
-                reject(err);
-            } else {
-                resolve(results);
-            }
-        });
-});
+    // Insert new user into the database
+    const [results] = await db.execute(
+        "INSERT INTO casino_users (username, email, password, date_of_birth, country, firstname, lastname) VALUES (?, ?, ?, ?, ?, ?, ?)",
+        [username, email, hash, date_of_birth, country, firstname, lastname]
+    );
 
+    return results.insertId; // Return new user's ID
+}
 
-let registerUser = (username, email, password, date_of_birth, country, firstname, lastname) => new Promise(async (resolve, reject) =>{
-    const hash =  await bcrypt.hashSync(password, 10);
-    db.query("INSERT INTO casino_users (username, email, password, date_of_birth, country, firstname, lastname) VALUES (?, ?, ?, ?, ?, ?, ?)",
-        [username, email, hash, date_of_birth, country, firstname, lastname], (err, results) =>{
-            if(err){
-                reject(err);
-            }else{
-                resolve(results.insertId);
-            }
-        });
+/**
+ * Delete a user from the database.
+ * @param {number} id - User ID
+ * @returns {Object} - SQL delete result
+ */
+async function deleteUser(id) {
+    const [results] = await db.execute("DELETE FROM casino_users WHERE id = ?", [id]);
+    return results;
+}
 
-});
+/**
+ * Save or update the profile picture for a user.
+ * @param {number} id - User ID
+ * @param {string} imageUrl - URL to the uploaded profile image
+ * @returns {Object} - SQL update result
+ */
+async function saveProfilePicture(id, imageUrl) {
+    const [results] = await db.execute(
+        "UPDATE casino_users SET profile_picture=? WHERE id=?",
+        [imageUrl, id]
+    );
+    return results;
+}
 
-let deleteUser = (id) => new Promise((resolve, reject) =>{
-    db.query("DELETE FROM casino_users WHERE id=?",[id], (err, results) =>{
-        if(err){
-            reject(err);
-        }else{
-            resolve(results);
-        }
-    })
-})
+/**
+ * Get a user's current balance from the 'users' table.
+ * @param {number} userId - User ID
+ * @returns {number|null} - User balance or null if not found
+ */
+async function getUserBalance(userId) {
+    const [rows] = await db.execute('SELECT balance FROM users WHERE id = ?', [userId]);
+    return rows[0] ? rows[0].balance : null;
+}
 
-let saveProfilePicture = (id, imageUrl) => new Promise((resolve, reject) => {
-    db.query("UPDATE casino_users SET profile_picture=? WHERE id=?", [imageUrl, id], (err, results) => {
-        if (err) reject(err);
-        else resolve(results);
-    });
-});
+/**
+ * Update a user's balance in the database.
+ * @param {number} userId - User ID
+ * @param {number} newBalance - New balance to set
+ */
+async function updateUserBalance(userId, newBalance) {
+    await db.execute('UPDATE users SET balance = ? WHERE id = ?', [newBalance, userId]);
+}
 
-
-
-
+// Export all model functions for use in controllers
 module.exports = {
     getUser,
     editUser,
     registerUser,
     deleteUser,
-    saveProfilePicture
-}
+    saveProfilePicture,
+    getUserBalance,
+    updateUserBalance,
+    getUserOverview,
+};

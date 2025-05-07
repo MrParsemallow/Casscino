@@ -1,48 +1,17 @@
 const express = require ('express');
 const userController = require('../controllers/userController');
-const adminController = require('../controllers/adminController');
 const router = express.Router();
 const authenticationService = require('../services/authentication');
 const userModel = require('../models/userModels');
 const adminModels = require('../models/adminModels.js')
 
 router.get('/', (req, res) => {
-   res.render ('index', { title:'Express'});
+    res.render ('index', { title:'Express'});
 })
 
 router.get('/chat', (req, res) => {
     res.render('user/chat')
 })
-
-router.get('/games', (req, res) =>{
-    res.render ('games/overview')
-})
-
-
-router.get('/blackjack', (req, res) => {
-    res.render('games/overview-blackjack')
-})
-
-router.get('/games/blackjack-classic', (req, res) => {
-    res.render('games/blackjack-classic')
-})
-
-router.get('/games/blackjack-retro', (req, res) => {
-    res.render('games/blackjack-retro')
-})
-
-router.get('/games/blackjack-pixel', (req, res) =>{
-    res.render ('games/blackjack-pixel')
-})
-
-router.get('/roulette', (req, res) =>{
-    res.render ('games/overview-roulette')
-})
-
-router.get('/slots', (req, res) =>{
-    res.render ('games/overview-slots')
-})
-
 
 router.get('/error', (req, res) => {
     res.render('shared/errorpage')
@@ -72,7 +41,8 @@ router.route('/login')
 
             } catch (userErr) {
                 // Something went wrong with user lookup or auth
-                return res.sendStatus(500);
+                res.status(500)
+                next(userErr);
             }
         }
     });
@@ -85,19 +55,18 @@ router.post('/register', userController.registerUser);
 
 
 router.get('/cookies', (req, res) => {
-   let counter = req.cookies['visitCounter'];
-   console.log('Current counter is ' + counter);
-   if (isNaN(counter)) counter = 0;
-   counter++;
+    let counter = req.cookies['visitCounter'];
+    console.log('Current counter is ' + counter);
+    if (isNaN(counter)) counter = 0;
+    counter++;
     console.log('New counter is:' + counter);
-   res.cookie('visitCounter', counter, { maxAge: 2*60*60*1000});
+    res.cookie('visitCounter', counter, { maxAge: 2*60*60*1000});
     res.send('Counter is now at ' + counter);
 })
 
-router.get('/logout', (req, res) =>{
-    // remove accessToken and set maxAge to 0, redirect to landing page
-    res.cookie('accessToken', '', {maxAge: 0});
-    res.redirect('/')
-})
+router.get('/logout', (req, res) => {
+    res.clearCookie('jwt', { path: '/' });
+    res.redirect('/login');
+});
 
 module.exports = router;
