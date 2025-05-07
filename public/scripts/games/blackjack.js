@@ -1,63 +1,52 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const SUITS = ['♠', '♥', '♦', '♣'];
-    const RANKS = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A'];
-    const VALUES = {
+    // --- Constants for card deck ---
+    const SUITS = ['♠', '♥', '♦', '♣'];                              // Four suits in a standard deck
+    const RANKS = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A']; // Card ranks
+    const VALUES = {                                                // Blackjack values for each rank
         '2': 2, '3': 3, '4': 4, '5': 5, '6': 6, '7': 7, '8': 8, '9': 9, '10': 10,
         'J': 10, 'Q': 10, 'K': 10, 'A': 11
     };
 
-    // --- User data ----
+    // --- State variables ---
+    let deck = [];                // Current shuffled deck
+    let playerHand = [];          // Player’s cards
+    let dealerHand = [];          // Dealer’s cards
+    let balance = user.balance;   // Player’s current balance (injected from server)
+    let currentBet = 0;           // Bet for this round
+    let gameInProgress = false;   // Whether a round is active
+    let playerId = user.id;       // Player’s ID for saving results
 
+    // --- DOM elements ---
+    const balanceSpan       = document.getElementById('balance');
+    const betInput          = document.getElementById('bet-amount');
+    const placeBetBtn       = document.getElementById('place-bet-btn');
+    const playerHandDiv     = document.getElementById('player-hand');
+    const dealerHandDiv     = document.getElementById('dealer-hand');
+    const playerScoreSpan   = document.getElementById('player-score');
+    const dealerScoreSpan   = document.getElementById('dealer-score');
+    const statusDiv         = document.getElementById('status');
+    const hitBtn            = document.getElementById('hit-btn');
+    const standBtn          = document.getElementById('stand-btn');
+    const doubleBtn         = document.getElementById('double-btn');
+    const restartBtn        = document.getElementById('restart-btn');
 
-
-    // --- State Variables ---
-    let deck = [];
-    let playerHand = [];
-    let dealerHand = [];
-    let balance = user.balance;
-    let currentBet = 0;
-    let gameInProgress = false;
-    let playerId = user.id;
-
-    // --- DOM Elements ---
-    const balanceSpan = document.getElementById('balance');
-    const betInput = document.getElementById('bet-amount');
-    const placeBetBtn = document.getElementById('place-bet-btn');
-    const playerHandDiv = document.getElementById('player-hand');
-    const dealerHandDiv = document.getElementById('dealer-hand');
-    const playerScoreSpan = document.getElementById('player-score');
-    const dealerScoreSpan = document.getElementById('dealer-score');
-    const statusDiv = document.getElementById('status');
-    const hitBtn = document.getElementById('hit-btn');
-    const standBtn = document.getElementById('stand-btn');
-    const doubleBtn = document.getElementById('double-btn');
-    const restartBtn = document.getElementById('restart-btn');
-
-    // --- Fetch balance from backend ---
-    // Example: Update balance after a game
+    // --- Update balance on the server ---
     async function updateBalanceInDB(newBalance) {
         try {
-            console.log(balance);
             const res = await fetch('/games/update-balance', {
                 method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                credentials: 'include', // Needed if using cookies for JWT
-                body: JSON.stringify({
-                    newBalance: newBalance
-
-                })
+                headers: { 'Content-Type': 'application/json' },
+                credentials: 'include',       // include cookies if using them for auth
+                body: JSON.stringify({ newBalance })
             });
-
             const result = await res.json();
-            console.log(result.message);
+            console.log(result.message);      // Log confirmation
         } catch (err) {
             console.error('❌ Failed to update stats:', err);
         }
     }
 
-
+    // --- Build and shuffle a new deck ---
     function createDeck() {
         deck = [];
         for (const suit of SUITS) {
@@ -65,18 +54,21 @@ document.addEventListener('DOMContentLoaded', () => {
                 deck.push({ rank, suit, value: VALUES[rank] });
             }
         }
+        // Fisher–Yates shuffle
         for (let i = deck.length - 1; i > 0; i--) {
             const j = Math.floor(Math.random() * (i + 1));
             [deck[i], deck[j]] = [deck[j], deck[i]];
         }
     }
 
+    // --- Calculate the best blackjack value for a hand ---
     function calculateHandValue(hand) {
         let value = 0, aceCount = 0;
         for (const card of hand) {
             value += card.value;
             if (card.rank === 'A') aceCount++;
         }
+        // Adjust for aces if busting
         while (value > 21 && aceCount > 0) {
             value -= 10;
             aceCount--;
@@ -84,11 +76,12 @@ document.addEventListener('DOMContentLoaded', () => {
         return value;
     }
 
+    // --- Render a single card element; hide if needed ---
     function renderCard(card, isHidden = false) {
         const cardDiv = document.createElement('div');
         cardDiv.classList.add('card');
         if (isHidden) {
-            cardDiv.classList.add('hidden');
+            cardDiv.classList.add('hidden');  // face-down card
         } else {
             const rankDiv = document.createElement('div');
             rankDiv.classList.add('rank');
@@ -98,47 +91,56 @@ document.addEventListener('DOMContentLoaded', () => {
             suitDiv.classList.add('suit');
             suitDiv.textContent = card.suit;
 
+            // red color for hearts/diamonds
             if (['♥', '♦'].includes(card.suit)) cardDiv.classList.add('red');
+
             cardDiv.appendChild(rankDiv);
             cardDiv.appendChild(suitDiv);
         }
         return cardDiv;
     }
 
+    // --- Render both hands on the page ---
     function renderHands(revealDealer = false) {
+        // Player hand
         playerHandDiv.innerHTML = '';
         playerHand.forEach(card => playerHandDiv.appendChild(renderCard(card)));
         playerScoreSpan.textContent = calculateHandValue(playerHand);
 
+        // Dealer hand
         dealerHandDiv.innerHTML = '';
         dealerHand.forEach((card, index) => {
+            // hide dealer’s first card unless revealDealer is true
             dealerHandDiv.appendChild(renderCard(card, index === 0 && !revealDealer));
         });
-
         dealerScoreSpan.textContent = revealDealer
             ? calculateHandValue(dealerHand)
             : dealerHand.length > 1 ? VALUES[dealerHand[1].rank] : 0;
     }
 
+    // --- Update balance display and betting limits ---
     function updateBalanceDisplay() {
         balanceSpan.textContent = balance;
         betInput.max = balance;
     }
 
+    // --- Display status messages ---
     function setStatus(message) {
         statusDiv.textContent = message;
     }
 
+    // --- Enable/disable buttons based on state ---
     function updateButtonStates(canBet, canPlay) {
         placeBetBtn.disabled = !canBet || gameInProgress;
-        betInput.disabled = !canBet || gameInProgress;
-        restartBtn.disabled = !canBet || gameInProgress;
+        betInput.disabled    = !canBet || gameInProgress;
+        restartBtn.disabled  = !canBet || gameInProgress;
 
-        hitBtn.disabled = !canPlay;
-        standBtn.disabled = !canPlay;
-        doubleBtn.disabled = !(canPlay && playerHand.length === 2 && balance >= currentBet);
+        hitBtn.disabled      = !canPlay;
+        standBtn.disabled    = !canPlay;
+        doubleBtn.disabled   = !(canPlay && playerHand.length === 2 && balance >= currentBet);
     }
 
+    // --- Handle end of round: update balance, server, UI, and save result ---
     function endRound(message, payoutMultiplier) {
         gameInProgress = false;
         renderHands(true);
@@ -146,12 +148,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
         let outcome;
         if (payoutMultiplier > 0) {
+            // win: return bet + winnings
             balance += currentBet + (currentBet * payoutMultiplier);
             outcome = 'win';
         } else if (payoutMultiplier === 0) {
+            // push: return bet only
             balance += currentBet;
             outcome = 'push';
         } else {
+            // loss: bet already deducted
             outcome = 'loss';
         }
 
@@ -160,6 +165,7 @@ document.addEventListener('DOMContentLoaded', () => {
         updateBalanceInDB(balance).catch(err => console.error("Balance update failed:", err));
         updateButtonStates(true, false);
 
+        // Warn or end game if balance low/empty
         if (balance < 10) {
             setStatus(message + " You're low on funds!");
             if (balance <= 0) {
@@ -168,6 +174,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
 
+        // Prepare game result object
         const gameResult = {
             roomId: 1,
             playerId,
@@ -176,6 +183,7 @@ document.addEventListener('DOMContentLoaded', () => {
             result: outcome
         };
 
+        // Send result to server
         fetch('/games/save-result', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -184,13 +192,13 @@ document.addEventListener('DOMContentLoaded', () => {
             .then(res => res.json())
             .then(data => console.log("✅ Game result saved:", data))
             .catch(err => console.error("❌ Failed to save result:", err));
-
-
     }
 
-     function placeBet() {
+    // --- Place a bet and start a new round ---
+    function placeBet() {
         if (gameInProgress) return;
         const betAmount = parseInt(betInput.value);
+        // Validate bet: numeric, within limits, meets minimum
         if (isNaN(betAmount) || betAmount < 10 || betAmount > balance) {
             setStatus("Invalid bet amount. Min: 10, Max: " + balance);
             return;
@@ -199,15 +207,16 @@ document.addEventListener('DOMContentLoaded', () => {
             setStatus("Not enough balance to play!");
             return;
         }
+        // Deduct bet immediately
         balance -= betAmount;
         currentBet = betAmount;
         updateBalanceInDB(balance).catch(err => console.error("Balance update failed:", err));
         updateBalanceDisplay();
         setStatus(`Bet ${currentBet} placed. Good luck!`);
         startGame();
-
     }
 
+    // --- Initialize a round: shuffle, deal two cards each, update UI ---
     function startGame() {
         gameInProgress = true;
         createDeck();
@@ -220,6 +229,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    // --- Player takes a hit ---
     function hit() {
         if (!gameInProgress) return;
         playerHand.push(deck.pop());
@@ -234,6 +244,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    // --- Player stands: dealer’s turn starts ---
     function stand() {
         if (!gameInProgress) return;
         updateButtonStates(false, false);
@@ -241,6 +252,7 @@ document.addEventListener('DOMContentLoaded', () => {
         dealerPlay();
     }
 
+    // --- Player doubles down: doubles bet, one more card, then dealer ---
     function doubleDown() {
         if (!gameInProgress || playerHand.length !== 2 || balance < currentBet) return;
         balance -= currentBet;
@@ -260,6 +272,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    // --- Dealer plays automatically, hitting until at least 17 ---
     async function dealerPlay() {
         renderHands(true);
         let dealerValue = calculateHandValue(dealerHand);
@@ -267,7 +280,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         while (dealerValue < 17) {
             setStatus(`Dealer hits...`);
-            await new Promise(resolve => setTimeout(resolve, 800));
+            await new Promise(resolve => setTimeout(resolve, 800)); // pause for effect
             dealerHand.push(deck.pop());
             renderHands(true);
             dealerValue = calculateHandValue(dealerHand);
@@ -279,6 +292,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
 
+        // Compare final hands
         const playerValue = calculateHandValue(playerHand);
         if (playerValue > dealerValue) {
             endRound("You win!", 1);
@@ -289,14 +303,12 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-
-
-    // --- Event Listeners ---
-    placeBetBtn.addEventListener('click',placeBet);
-
+    // --- Attach event listeners to buttons ---
+    placeBetBtn.addEventListener('click', placeBet);
 
     restartBtn.addEventListener('click', () => {
         if (!gameInProgress) {
+            // Reset UI for next round
             playerHandDiv.innerHTML = '';
             dealerHandDiv.innerHTML = '';
             playerScoreSpan.textContent = '0';
@@ -308,6 +320,4 @@ document.addEventListener('DOMContentLoaded', () => {
     hitBtn.addEventListener('click', hit);
     standBtn.addEventListener('click', stand);
     doubleBtn.addEventListener('click', doubleDown);
-
-
 });
