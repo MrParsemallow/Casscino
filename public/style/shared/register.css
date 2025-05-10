@@ -1,0 +1,227 @@
+@import "../fonts.css";
+
+/* Base Styles */
+
+#background-container {
+    position: relative;
+    background-attachment: fixed;
+    width: 100%;
+    min-height: 100vh;
+    justify-content: center;
+    align-items: center;
+    background-color: #7F1919;
+    background-image: url("../../assets/SuitPattern.png");
+    background-repeat: repeat-y;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* Arrow color */
+#closeLogin {
+    color: whitesmoke;
+}
+
+.registerCard {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 800px;
+    max-width: 90%;
+    height: auto;
+    border-radius: 20px;
+    background-color: whitesmoke;
+    overflow: hidden;
+    padding: 20px;
+}
+
+/* Updated header layout */
+.registerHeader {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    width: 100%;
+    padding: 20px;
+    background-color: #981f1f;
+    border-radius: 20px 20px 0 0;
+    margin-bottom: 20px;
+}
+
+.registerHeader p {
+    font-family: HelveticaNeue-BoldExt;
+    font-size: 48px;
+    color: whitesmoke;
+    margin: 0;
+    text-align: center;
+}
+
+.back-arrow {
+    position: absolute;
+    left: 20px;
+    font-size: 36px;
+    color: whitesmoke;
+    text-decoration: none;
+}
+
+/* Unify all form input styles */
+.form-label {
+    font-family: HelveticaNeue-Medium;
+    font-size: 20px;
+    color: #333;
+}
+
+/* Style all inputs equally */
+.styled-input {
+    font-size: 24px;
+    padding: 10px;
+    height: auto;
+}
+
+.mb-3 {
+    margin-bottom: 24px !important;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+}
+
+.input-container {
+    font-family: HelveticaNeue-Medium;
+    position: relative;
+    margin: 15px 0;
+    width: 90%;
+    align-self: center;
+}
+
+.input-container input {
+    font-family: HelveticaNeue-Light;
+    padding-left: 10px;
+    font-size: 24px;
+    width: 100%;
+}
+
+.col-6 input {
+    font-size: 24px;
+}
+
+/* Register Button */
+.registerBtn {
+    width: 60%;
+    background-color: gold;
+    color: whitesmoke;
+    align-self: center;
+    margin-top: 20px;
+    padding: 12px;
+    font-family: HelveticaNeue-Condensed;
+    font-size: 32px;
+    text-align: center;
+    border: none;
+    border-radius: 8px;
+    box-shadow: inset 0px 0px 50px 7px darkgoldenrod;
+    cursor: pointer;
+}
+
+.registerBtn:hover {
+    background-color: darkgoldenrod;
+}
+
+/* Login Section under form */
+.loginSect {
+    width: 80%;
+    border-top: 2px solid #8f8e8e;
+    padding-top: 20px;
+    font-family: HelveticaNeue-Extended;
+    font-size: 18px;
+    flex-direction: column;
+    display: flex;
+    margin-top: 40px;
+    align-content: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.loginBtn {
+    background-color: #7F1919;
+    width: 50%;
+    padding: 10px;
+    margin: 20px auto 0;
+    font-family: HelveticaNeue-Condensed;
+    color: whitesmoke;
+    font-size: 28px;
+    border: none;
+    border-radius: 8px;
+    box-shadow: inset 0px 0px 50px 7px #560000;
+    cursor: pointer;
+}
+
+.loginBtn:hover {
+    background-color: #3b0808;
+}
+
+/* --- Responsive Media Queries --- */
+
+/* Tablets */
+@media (max-width: 768px) {
+    .registerHeader p {
+        font-size: 36px;
+    }
+
+    .registerBtn, .loginBtn {
+        width: 80%;
+        font-size: 24px;
+    }
+
+    .input-container input,
+    .col-6 input {
+        font-size: 20px;
+    }
+
+    .input-container {
+        width: 90%;
+    }
+
+    .loginSect {
+        font-size: 16px;
+    }
+}
+
+/* Phones */
+@media (max-width: 480px) {
+    .registerHeader p {
+        font-size: 28px;
+    }
+
+    .registerBtn, .loginBtn {
+        width: 90%;
+        font-size: 20px;
+    }
+
+    .input-container input,
+    .col-6 input {
+        font-size: 18px;
+    }
+
+    .input-container {
+        width: 95%;
+    }
+
+    .loginSect {
+        font-size: 14px;
+    }
+}

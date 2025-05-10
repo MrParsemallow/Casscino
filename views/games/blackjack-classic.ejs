@@ -21,6 +21,7 @@
         <div class="dealer-section">
             <div class="player-header">
                 <div class="avatar-container">
+
                     <img src="/assets/avatar-dealer.png" class="avatar">
                 </div>
                 <h2>Dealer's Hand: <span id="dealer-score">0</span></h2>
@@ -34,7 +35,14 @@
         <div class="player-section">
             <div class="player-header">
                 <div class="avatar-container">
-                    <img src="/assets/avatar-you.png" alt="Your Avatar" class="avatar">
+                    <% if (user.profile_picture) { %>
+                        <img src="<%= user.profile_picture %>"
+                             alt="Your Avatar"
+                             class="avatar">
+                    <% } else { %>
+                            <img src="/assets/avatar-you.png" alt="Your Avatar" class="avatar">
+                    <% } %>
+
                 </div>
                 <h2>Your Hand: <span id="player-score">0</span></h2>
             </div>
@@ -46,7 +54,7 @@
     </div>
     <div class="controls">
         <div class="balance">
-            Balance: <span id="balance"></span>
+            Balance: <span id="balance"> <%= user.balance%></span>
         </div>
         <div class="betting">
             <label for="bet-amount">Bet:</label>
@@ -62,6 +70,13 @@
     </div>
 </div>
 <div class="scanlines"></div>
+<script>
+    window.user = {
+        id: "<%= user.id %>",
+        username: "<%= user.username %>",
+        balance: "<%= user.balance %>"
+    };
+</script>
 <script src="/scripts/games/blackjack.js"></script>
 </body>
 </html>

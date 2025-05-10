@@ -1,78 +1,65 @@
-// Import the admin model that interacts with the database
+// Import the admin model to interact with the database
 const adminModel = require("../models/adminModels");
 
 /**
- * Controller to retrieve and display all users.
+ * Controller: Display a list of all users for the admin panel.
  */
-function getUsers(req, res, next) {
-    adminModel.getUsers()
-        .then(users =>
-            // Render the 'admin/users' view with the list of users
-            res.render('admin/users', {users})
-        )
-        .catch(err => {
-            // Send 500 error if something goes wrong
-
-            res.redirect('/error?code=500&message=Internal+Server+Error')
-        });
+async function getUsers(req, res, next) {
+    try {
+        const users = await adminModel.getUsers();  // Fetch all users
+        res.render('admin/users', { users });       // Render users in admin view
+    } catch (err) {
+        res.status(500);
+        next(err);
+    }
 }
 
 /**
- * Controller to retrieve and display a single user for editing.
+ * Controller: Render edit form for a single user (by ID).
  */
-function editUser(req, res, next) {
-    adminModel.editUser(req.params.id)
-        .then(user =>
-            // Render the 'admin/editUser' view with the user data
-            res.render('admin/editUser', {user})
-        )
-        .catch(err =>
-            // Send 500 error if something goes wrong
-            res.redirect('/error?code=500&message=Internal+Server+Error')
-        );
+async function editUser(req, res, next) {
+    try {
+        const user = await adminModel.editUser(req.params.id); // Get user by ID
+        if (!user) return res.status(404).send("User not found");
+        res.render('admin/editUser', { user });
+    } catch (err) {
+        res.status(500);
+        next(err);
+    }
 }
 
 /**
- * Controller to add a new user.
+ * Controller: Add a new user from admin panel.
  */
-function addUser(req, res, next) {
-    const {username, status, balance} = req.body;
+async function addUser(req, res, next) {
+    const { username, status, balance } = req.body;
 
-    adminModel.addUser(username, status, balance)
-        .then(() => {
-            // Redirect back to the admin dashboard after successful addition
-            res.redirect('/admin');
-        })
-        .catch(err => {
-            // Log the error and send 500 error
-            console.error("Error adding user", err);
-            res.redirect('/error?code=500&message=Internal+Server+Error')
-        });
+    try {
+        await adminModel.addUser(username, status, balance);
+        res.redirect('/admin/overview'); // Redirect to admin overview
+    } catch (err) {
+        res.status(500);
+        next(err);
+    }
 }
 
 /**
- * Controller to delete an existing user.
+ * Controller: Delete a user by ID (admin only).
  */
-function deleteUser(req, res, next) {
-    const userid = req.params.id;
-
-    adminModel.deleteUser(userid)
-        .then(() => {
-            // Redirect back to the admin dashboard after successful deletion
-            res.redirect('/admin');
-        })
-        .catch(err => {
-            // Log the error and respond with a JSON error message
-            console.error("Error deleting user", err);
-            res.status(500).json({error: "Internal error"});
-        });
+async function deleteUser(req, res, next) {
+    try {
+        await adminModel.deleteUser(req.params.id);
+        res.redirect('/admin/overview');
+    } catch (err) {
+        res.status(500);
+        next(err);
+    }
 }
 
 /**
- * Controller to update user information.
+ * Controller: Update user info from admin form submission.
  */
-function updateUser(req, res, next) {
-    // Destructure data from the request body
+async function updateUser(req, res, next) {
     const {
         username,
         email,
@@ -85,30 +72,30 @@ function updateUser(req, res, next) {
         balance
     } = req.body;
 
-    // Extract the user ID from the route parameter
-    const {id} = req.params;
+    const { id } = req.params;
 
-    // Log the operation for debugging
-    console.log("Updating user with ID:", id);
-    console.log("Request body:", req.body);
+    try {
+        await adminModel.updateUser(
+            username,
+            email,
+            password,
+            date_of_birth,
+            firstname,
+            lastname,
+            country,
+            vip_level,
+            balance,
+            id
+        );
 
-    adminModel.updateUser(
-        username, email, password, date_of_birth,
-        firstname, lastname, country, vip_level,
-        balance, id
-    )
-        .then(() => {
-            // Redirect back to the edit page for the user
-            res.redirect('/admin/edit-user/' + req.params.id);
-        })
-        .catch(err => {
-            // Log the error and send a 500 error
-            console.error("Error updating user", err);
-            res.redirect('/error?code=500&message=Internal+Server+Error')
-        });
+        res.redirect(`/admin/edit-user/${id}`);
+    } catch (err) {
+        res.status(500);
+        next(err);
+    }
 }
 
-// Export the controller functions for use in routes
+// Export admin controller methods
 module.exports = {
     getUsers,
     addUser,
