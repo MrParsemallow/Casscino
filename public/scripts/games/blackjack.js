@@ -30,6 +30,17 @@ document.addEventListener('DOMContentLoaded', () => {
     const doubleBtn         = document.getElementById('double-btn');
     const restartBtn        = document.getElementById('restart-btn');
 
+    // --- Sounds ---
+    const sounds = {
+        deal: new Audio('/assets/audio/deal.mp3'),
+        card: new Audio('/assets/audio/card_flip.mp3'),
+        win: new Audio('/assets/audio/win.mp3'),
+        lose: new Audio('/assets/audio/lose.mp3'),
+        click: new Audio('/assets/audio/click.mp3'),
+        blackjack: new Audio('/assets/audio/blackjack.mp3')
+    };
+
+
     // --- Update balance on the server ---
     async function updateBalanceInDB(newBalance) {
         try {
@@ -112,6 +123,7 @@ document.addEventListener('DOMContentLoaded', () => {
         dealerHand.forEach((card, index) => {
             // hide dealer’s first card unless revealDealer is true
             dealerHandDiv.appendChild(renderCard(card, index === 0 && !revealDealer));
+            playSound('card')
         });
         dealerScoreSpan.textContent = revealDealer
             ? calculateHandValue(dealerHand)
@@ -238,6 +250,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const playerValue = calculateHandValue(playerHand);
         if (playerValue > 21) {
             endRound("Bust! You lose.", -1);
+            playSound('lose');
         } else {
             doubleBtn.disabled = true;
             setStatus("Hit or Stand?");
@@ -265,6 +278,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const playerValue = calculateHandValue(playerHand);
         if (playerValue > 21) {
             endRound(`Bust on double down! You lose ${currentBet}.`, -1);
+            playSound('lose');
         } else {
             updateButtonStates(false, false);
             setStatus(`You have ${playerValue}. Dealer's turn...`);
@@ -288,6 +302,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             if (dealerValue > 21) {
                 endRound("Dealer busts! You win!", 1);
+                playSound('win');
                 return;
             }
         }
@@ -296,8 +311,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const playerValue = calculateHandValue(playerHand);
         if (playerValue > dealerValue) {
             endRound("You win!", 1);
+            playSound('win')
         } else if (playerValue < dealerValue) {
             endRound("Dealer wins.", -1);
+            playSound('lose')
         } else {
             endRound("Push!", 0);
         }
@@ -320,4 +337,17 @@ document.addEventListener('DOMContentLoaded', () => {
     hitBtn.addEventListener('click', hit);
     standBtn.addEventListener('click', stand);
     doubleBtn.addEventListener('click', doubleDown);
+
+
+    // --- Sound Effects ---
+    function playSound(name) {
+        if (sounds[name]) {
+            sounds[name].currentTime = 0;
+            sounds[name].play().catch(e => console.log(`Sound error: ${e.message}`));
+        }
+    }
 });
+
+
+
+

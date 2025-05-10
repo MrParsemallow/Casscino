@@ -1,6 +1,9 @@
 // on opening /chat connect to "Chat Server"
 const ws = new WebSocket('ws://localhost:8080');
 
+// Handles room change
+let currentRoom = 'global'; // Default room on page load
+
 ws.onopen = function () {
     console.log('websocket is connected ...')
 
@@ -10,6 +13,7 @@ ws.onopen = function () {
         message: 'connected',
         // name: 'name'
     }))
+    document.getElementById("currentRoomName").textContent = currentRoom.charAt(0).toUpperCase() + currentRoom.slice(1);
 }
 
 // if a message comes in log the message and execute the addTextMessage function
@@ -20,15 +24,23 @@ ws.onmessage = function (ev) {
 
 // take the value from the input field "text" and pass its value to send it
 function sendMyMessage() {
-    let room = document.getElementById("room").value; // Get current room value
+    let roomToSend = currentRoom; // Get current room value
     let text = document.getElementById("textInput").value; // Get text input value
+
+    // Prevent sending empty messages
+    if (!text.trim()) {
+        console.log("Cannot send empty message.");
+        return;
+    }
+
     let message = {
-        room: room,
+        room: roomToSend,
         message: text,
         // name: 'name'
     }
 
     ws.send(JSON.stringify(message)); // Send message to server
+    document.getElementById("textInput").value = ''; // Clear the input field after sending
 }
 
 // display a text message in the chat area
@@ -40,13 +52,14 @@ function addTextMessage(message) {
 
 // send joinRoom request to server for the selected room
 function join() {
-    let room = document.getElementById("room").value; // Get room input value
+    let room = document.getElementById("room").value.trim(); // Get room input value
+    currentRoom = room;
+
     ws.send(JSON.stringify({joinRoom: room})); // Send joinRoom event
+    document.getElementById("currentRoomName").textContent = currentRoom.charAt(0).toUpperCase() + currentRoom.slice(1);
+    document.getElementById("room").value = '';
+    document.getElementById("messages").innerHTML = '';
 }
-
-
-// Handles room change
-let currentRoom = 'global'; // Default room on page load
 
 // Add click listener to all room items
 document.querySelectorAll('#roomList .list-group-item').forEach(item => {
