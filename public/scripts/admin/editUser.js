@@ -1,7 +1,7 @@
 function togglePassword() {
     const passwordInput = document.getElementById("password");
     const toggleIcon = document.getElementById("toggleIcon");
-
+// password function
     if (passwordInput.type === "password") {
         passwordInput.type = "text";
         toggleIcon.classList.remove("bi-eye");
