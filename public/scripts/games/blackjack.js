@@ -229,7 +229,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // --- Initialize a round: shuffle, deal two cards each, update UI ---
-    function startGame() {
+    async function startGame() {
         gameInProgress = true;
         createDeck();
         playerHand = [deck.pop(), deck.pop()];
@@ -240,6 +240,37 @@ document.addEventListener('DOMContentLoaded', () => {
             setStatus("Your turn. Hit, Stand, or Double?");
         }
     }
+    // --- Check for a Blackjack
+    function checkForBlackjack() {
+        const playerValue = calculateHandValue(playerHand);
+        const dealerValue = calculateHandValue(dealerHand);
+
+        if (playerValue === 21 && playerHand.length === 2) {
+            // Player Blackjack
+            if (dealerValue === 21 && dealerHand.length === 2) {
+                // Push (both have Blackjack)
+                endRound("Push! Both have Blackjack.", 0); // 0 for push
+            } else {
+                // Player wins with Blackjack (usually pays 3:2)
+                endRound("Blackjack! You win!", 1.5); // 1.5 for 3:2 payout
+                playSound('blackjack');
+            }
+            return true; // Game ended
+        }
+        // Only check dealer blackjack if player doesn't have one (dealer reveals later otherwise)
+        // Note: In some rules, dealer checks for BJ immediately if showing Ace or 10.
+        // We'll simplify and check only *after* player BJ check fails here.
+        if (dealerValue === 21 && dealerHand.length === 2) {
+            // Dealer Blackjack (player did not have one)
+            renderHands(true); // Reveal dealer hand
+            endRound("Dealer has Blackjack. You lose.", -1); // -1 for loss
+            playSound("lose")
+            return true; // Game ended
+        }
+
+        return false; // No Blackjack, game continues
+    }
+
 
     // --- Player takes a hit ---
     function hit() {
