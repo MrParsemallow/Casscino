@@ -1,6 +1,9 @@
 // on opening /chat connect to "Chat Server"
 const ws = new WebSocket('ws://localhost:8080');
 
+// Handles room change
+let currentRoom = 'global'; // Default room on page load
+
 ws.onopen = function () {
     console.log('websocket is connected ...')
 
@@ -8,7 +11,10 @@ ws.onopen = function () {
     ws.send(JSON.stringify({
         room: '',
         message: 'connected',
+        name: currentUser.name,
+        senderId: currentUser.id
     }))
+    document.getElementById("currentRoomName").textContent = currentRoom.charAt(0).toUpperCase() + currentRoom.slice(1);
 }
 
 // if a message comes in log the message and execute the addTextMessage function
@@ -19,32 +25,75 @@ ws.onmessage = function (ev) {
 
 // take the value from the input field "text" and pass its value to send it
 function sendMyMessage() {
-    let room = document.getElementById("room").value; // Get current room value
+    let roomToSend = currentRoom; // Get current room value
     let text = document.getElementById("textInput").value; // Get text input value
+
+    // Prevent sending empty messages
+    if (!text.trim()) {
+        console.log("Cannot send empty message.");
+        return;
+    }
+
     let message = {
-        room: room,
+        room: roomToSend,
         message: text,
+        name: currentUser.name,
+        senderId: currentUser.id
     }
 
     ws.send(JSON.stringify(message)); // Send message to server
+    document.getElementById("textInput").value = ''; // Clear the input field after sending
 }
 
 // display a text message in the chat area
 function addTextMessage(message) {
-    let tag = document.createElement("p"); // Create paragraph element
-    tag.innerHTML = message.message; // Set message text
-    document.getElementById("messages").appendChild(tag); // Append to chat area
+    const messagesDiv = document.getElementById("messages");
+
+    // Create a container for the whole message block
+    const messageContainer = document.createElement("div");
+    messageContainer.classList.add("message-container");
+
+    // Create an element for the sender's name
+    const nameElement = document.createElement("span");
+    nameElement.classList.add("sender-name");
+
+    // --- Check if the message is from the current user ---
+    // Display "You" for the current user's messages, otherwise display the sender's name
+    if (message.senderId === currentUser.id) {
+        // This message is from the current user
+        messageContainer.classList.add("current-user-message");
+        nameElement.textContent = "You: "; // Display "You" for your own messages
+    } else {
+        // This message is from another user
+        messageContainer.classList.add("other-user-message");
+        nameElement.textContent = message.name + ": "; // Display sender's name for others' messages
+    }
+
+
+    let textElement  = document.createElement("p"); // Create paragraph element
+    textElement.innerHTML = message.message; // Set message text
+
+
+    // Append name and text to the container
+    messageContainer.appendChild(nameElement);
+    messageContainer.appendChild(textElement);
+
+    // Append the completed messageContainer to the chat area
+    messagesDiv.appendChild(messageContainer);
+
+
 }
 
 // send joinRoom request to server for the selected room
 function join() {
-    let room = document.getElementById("room").value; // Get room input value
+    let room = document.getElementById("room").value.trim(); // Get room input value
+    currentRoom = room;
+
     ws.send(JSON.stringify({joinRoom: room})); // Send joinRoom event
+    document.getElementById("currentRoomName").textContent = currentRoom.charAt(0).toUpperCase() + currentRoom.slice(1);
+    document.getElementById("room").value = '';
+    document.getElementById("messages").innerHTML = '';
 }
-
-
-// Handles room change
-let currentRoom = 'global'; // Default room on page load
 
 // Add click listener to all room items
 document.querySelectorAll('#roomList .list-group-item').forEach(item => {

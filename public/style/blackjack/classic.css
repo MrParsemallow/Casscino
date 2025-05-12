@@ -2,7 +2,8 @@
 
 body {
     font-family: Arial, sans-serif;
-    background-color: #4CAF50; /* Casino green background */
+    background-image: url("https://aldeco.pt/wp-content/uploads/2024/05/T758120776.jpg");
+    background-size: cover;
     margin: 0;
     display: flex;
     justify-content: center;
