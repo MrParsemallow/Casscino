@@ -54,15 +54,15 @@ router.get('/register', (req, res) => {
 router.post('/register', userController.registerUser);
 
 
-router.get('/cookies', (req, res) => {
-    let counter = req.cookies['visitCounter'];
-    console.log('Current counter is ' + counter);
-    if (isNaN(counter)) counter = 0;
-    counter++;
-    console.log('New counter is:' + counter);
-    res.cookie('visitCounter', counter, { maxAge: 2*60*60*1000});
-    res.send('Counter is now at ' + counter);
-})
+//router.get('/cookies', (req, res) => {
+//    let counter = req.cookies['visitCounter'];
+//    console.log('Current counter is ' + counter);
+//  if (isNaN(counter)) counter = 0;
+//    counter++;
+//    console.log('New counter is:' + counter);
+//    res.cookie('visitCounter', counter, { maxAge: 2*60*60*1000});
+//    res.send('Counter is now at ' + counter);
+//})
 
 router.get('/logout', (req, res) => {
     res.clearCookie('jwt', { path: '/' });

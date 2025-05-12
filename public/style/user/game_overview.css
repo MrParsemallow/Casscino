@@ -1,7 +1,11 @@
 /* style/game_overview.css */
 
 /* … existing game‐overview rules … */
+body{
 
+    background-color: #7F1919;
+    background-image: url("../../assets/SuitPattern.png");
+}
 /* Navbar profile section */
 #interactive {
     display: flex !important;
