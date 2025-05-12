@@ -2,6 +2,14 @@
 
 /* … existing game‐overview rules … */
 
+body{
+    background-color: #a32222;
+    background-image: url("../../assets/SuitPattern.png");
+    background-repeat: repeat-y;
+    background-size: cover;
+    background-position: center;
+}
+
 /* Navbar profile section */
 #interactive {
     display: flex !important;
