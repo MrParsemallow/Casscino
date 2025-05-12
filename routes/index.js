@@ -10,11 +10,6 @@ router.get('/', (req, res) => {
     res.render ('index', { title:'Express'});
 })
 
-router.get('/chat', async (req, res, next) => {
-    const user = await userModel.getUser(req.user.id);
-    res.render('user/chat', { user });
-})
-
 router.get('/error', (req, res) => {
     res.render('shared/errorpage')
 })
