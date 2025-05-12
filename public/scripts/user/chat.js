@@ -11,7 +11,8 @@ ws.onopen = function () {
     ws.send(JSON.stringify({
         room: '',
         message: 'connected',
-        // name: 'name'
+        name: currentUser.name,
+        senderId: currentUser.id
     }))
     document.getElementById("currentRoomName").textContent = currentRoom.charAt(0).toUpperCase() + currentRoom.slice(1);
 }
@@ -36,7 +37,8 @@ function sendMyMessage() {
     let message = {
         room: roomToSend,
         message: text,
-        // name: 'name'
+        name: currentUser.name,
+        senderId: currentUser.id
     }
 
     ws.send(JSON.stringify(message)); // Send message to server
@@ -45,9 +47,41 @@ function sendMyMessage() {
 
 // display a text message in the chat area
 function addTextMessage(message) {
-    let tag = document.createElement("p"); // Create paragraph element
-    tag.innerHTML = message.message; // Set message text
-    document.getElementById("messages").appendChild(tag); // Append to chat area
+    const messagesDiv = document.getElementById("messages");
+
+    // Create a container for the whole message block
+    const messageContainer = document.createElement("div");
+    messageContainer.classList.add("message-container");
+
+    // Create an element for the sender's name
+    const nameElement = document.createElement("span");
+    nameElement.classList.add("sender-name");
+
+    // --- Check if the message is from the current user ---
+    // Display "You" for the current user's messages, otherwise display the sender's name
+    if (message.senderId === currentUser.id) {
+        // This message is from the current user
+        messageContainer.classList.add("current-user-message");
+        nameElement.textContent = "You: "; // Display "You" for your own messages
+    } else {
+        // This message is from another user
+        messageContainer.classList.add("other-user-message");
+        nameElement.textContent = message.name + ": "; // Display sender's name for others' messages
+    }
+
+
+    let textElement  = document.createElement("p"); // Create paragraph element
+    textElement.innerHTML = message.message; // Set message text
+
+
+    // Append name and text to the container
+    messageContainer.appendChild(nameElement);
+    messageContainer.appendChild(textElement);
+
+    // Append the completed messageContainer to the chat area
+    messagesDiv.appendChild(messageContainer);
+
+
 }
 
 // send joinRoom request to server for the selected room
