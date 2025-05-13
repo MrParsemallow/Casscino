@@ -10,18 +10,26 @@
 <body>
 
 <div class="lucky-wheel-container">
-    <h1>🎰 Lucky Wheel</h1>
+    <a class="btn btn-primary" href="/user/overview" class="back-button">Back to Home</a>
+
+    <h1>Lucky Wheel</h1>
     <div class="wheel-wrapper">
         <div class="wheel-arrow">▼</div>
         <canvas id="wheelCanvas" width="500" height="500"></canvas>
     </div>
     <div class="result-box" id="result">Spin the wheel to try your luck!</div>
-    <button id="spinButton">SPIN</button>
+
+    <div class="balance-display">
+        Current Balance: <span id="balanceDisplay"><%= user.balance %></span>
+    </div>
+
+    <button id="dailySpinButton" disabled>Daily Free Spin</button>
+    <button id="spinButton">SPIN 10€</button>
 </div>
 
 <script>
     // This variable will be populated by the EJS template with the user's balance
-    const userBalance = <%= user.balance %>;
+    const userBalance1 = "<%= user.balance %>";
 </script>
 <script src="/scripts/games/luckyWheel.js"></script>
 

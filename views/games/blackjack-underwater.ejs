@@ -5,7 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Blackjack</title>
     <link rel="stylesheet" href="/style/blackjack/blackjack.css">
-    <link rel="stylesheet" href="/style/blackjack/underwater.css">
+    <!--    <link rel="stylesheet" href="/style/blackjack/classic.css">-->
+<!--    <link rel="stylesheet" href="/style/blackjack/retro.css">-->
+    <!--    <link rel="stylesheet" href="/style/blackjack/pixel.css">-->
+        <link rel="stylesheet" href="/style/blackjack/underwater.css">
 
 </head>
 <body>
@@ -18,20 +21,23 @@
         <div class="dealer-section">
             <div class="player-header">
                 <div class="avatar-container">
-                    <img src="/assets/avatar-dealer.png" class="avatar">
+                    <img src="/assets/underwaterDealer.png" class="avatar">
                 </div>
                 <h2>Dealer's Hand: <span id="dealer-score">0</span></h2>
             </div>
             <div id="dealer-hand" class="hand"></div>
         </div>
 
-
-
-
         <div class="player-section">
             <div class="player-header">
                 <div class="avatar-container">
-                    <img src="/assets/avatar-you.png" alt="Your Avatar" class="avatar">
+                    <% if (user.profile_picture) { %>
+                        <img src="<%= user.profile_picture %>"
+                             alt="Your Avatar"
+                             class="avatar">
+                    <% } else { %>
+                        <img src="/assets/avatar-you.png" alt="Your Avatar" class="avatar">
+                    <% } %>
                 </div>
                 <h2>Your Hand: <span id="player-score">0</span></h2>
             </div>
@@ -42,8 +48,10 @@
         <div id="status" class="status-message">Place your bet to start!</div>
     </div>
     <div class="controls">
+        <div class="balance">
+            Balance: <span id="balance"><%= user.balance%></span>
+        </div>
         <div class="betting">
-            Balance: <span id="balance"></span>
             <label for="bet-amount">Bet:</label>
             <input type="number" id="bet-amount" value="10" min="10">
             <button id="place-bet-btn">Place Bet</button>
@@ -57,6 +65,13 @@
     </div>
 </div>
 <div class="scanlines"></div>
+<script>
+    window.user = {
+        id: "<%= user.id %>",
+        username: "<%= user.username %>",
+        balance: "<%= user.balance %>"
+    };
+</script>
 <script src="/scripts/games/blackjack.js"></script>
 </body>
 </html>
