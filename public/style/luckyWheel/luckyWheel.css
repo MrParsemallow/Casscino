@@ -78,7 +78,7 @@ h1 {
 }
 
 /* Styling for the spin button */
-button#spinButton {
+button#spinButton, #dailySpinButton {
     margin-top: 30px; /* More space */
     padding: 14px 28px; /* Larger padding */
     font-size: 1.1rem;
@@ -94,13 +94,13 @@ button#spinButton {
 }
 
 /* Hover effect for the spin button */
-button#spinButton:hover {
+button#spinButton:hover, #dailySpinButton:hover {
     background: linear-gradient(45deg, #64dd17, #00c853); /* Reverse gradient on hover */
     box-shadow: 0 5px 15px rgba(100, 221, 23, 0.6);
 }
 
 /* Styling for the spin button when disabled */
-button#spinButton:disabled {
+button#spinButton:disabled, #dailySpinButton:disabled {
     background: #555; /* Darker grey when disabled */
     cursor: not-allowed;
     box-shadow: none;

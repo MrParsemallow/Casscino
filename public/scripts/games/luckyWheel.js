@@ -3,17 +3,19 @@ const canvas = document.getElementById('wheelCanvas');
 const ctx = canvas.getContext('2d');
 const spinButton = document.getElementById('spinButton');
 const resultBox = document.getElementById('result');
+let userBalance = userBalance1
+let balanceDisplay = document.getElementById('balanceDisplay');
 
 // Define the segments of the wheel with colors and text
 const segments = [
-    { text: '100', color: '#FF6347' }, // Tomato
-    { text: '200', color: '#FFD700' },  // Gold
-    { text: 'LOSE', color: '#6495ED' }, // CornflowerBlue
-    { text: '500', color: '#DA70D6' }, // Orchid
-    { text: 'DOUBLE', color: '#32CD32' }, // LimeGreen
+    { text: 'LOSE', color: '#FF6347' }, // Tomato
+    { text: '10', color: '#FFD700' },  // Gold
+    { text: '100', color: '#6495ED' }, // CornflowerBlue
+    { text: '15', color: '#DA70D6' }, // Orchid
+    { text: 'LOSE', color: '#32CD32' }, // LimeGreen
     { text: '50', color: '#FFA07A' },  // LightSalmon
-    { text: 'LOSE', color: '#20B2AA' }, // LightSeaGreen
-    { text: '300', color: '#87CEFA' }  // LightSkyBlue
+    { text: '1', color: '#20B2AA' }, // LightSeaGreen
+    { text: '5', color: '#87CEFA' }  // LightSkyBlue
 ];
 
 const numSegments = segments.length;
@@ -63,6 +65,10 @@ function drawWheel() {
 function spinWheel() {
     // Prevent spinning if already spinning
     if (isSpinning) return;
+    userBalance -= 10;
+    updateBalanceOnWin(userBalance);
+
+
 
     isSpinning = true;
     spinButton.disabled = true; // Disable button during spin
@@ -133,35 +139,23 @@ function spinWheel() {
         if (!isNaN(parseInt(result))) {
             // If the result is a number (a winning amount)
             const winAmount = parseInt(result);
-            userBalance += winAmount; // Update local balance (needs backend sync)
+            userBalance += winAmount;
             resultBox.textContent = `You won ${winAmount}! Your new balance: ${userBalance}`;
             updateBalanceOnWin(userBalance); // Call backend update function to sync balance
-        } else if (result === 'DOUBLE') {
-            // Example: Define what 'DOUBLE' means in terms of winning amount
-            const doubleAmount = 200; // Example amount for 'DOUBLE'
-            userBalance += doubleAmount;
-            resultBox.textContent = `You got DOUBLE! You won ${doubleAmount}! Your new balance: ${userBalance}`;
-            updateBalanceOnWin(userBalance);
         }
         else if (result === 'LOSE') {
             // If the result is 'LOSE'
             resultBox.textContent = `You landed on LOSE! Try again!`;
-            // Optionally deduct a small amount for losing in a real casino scenario
-            // userBalance -= 10; // Example deduction
-            // updateBalanceOnWin(userBalance); // Call backend update if balance is deducted
         }
 
     }, duration); // The timeout duration matches the CSS transition duration
 }
 
-// Function to update balance on the backend (placeholder)
+// Function to update balance on the backend
 function updateBalanceOnWin(newBalance) {
-    // This function simulates the fetch request to your backend.
-    // In a real EJS application, this would communicate with your server
-    // to persist the new user balance in your database.
-    console.log(`Attempting to update balance to: ${newBalance}`);
-    // Example fetch call (uncomment and adjust for your backend endpoint)
-    /*
+    // fetch request to your backend.
+    balanceDisplay.innerText = userBalance;
+
     fetch('/games/update-balance', {
         method: 'POST',
         headers: {
@@ -176,7 +170,7 @@ function updateBalanceOnWin(newBalance) {
             // if you have a separate element for displaying the balance.
         })
         .catch(err => console.error('❌ Balance update failed:', err));
-    */
+
 }
 
 // Initial setup function to draw the wheel and set up event listeners
