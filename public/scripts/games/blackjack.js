@@ -30,6 +30,17 @@ document.addEventListener('DOMContentLoaded', () => {
     const doubleBtn         = document.getElementById('double-btn');
     const restartBtn        = document.getElementById('restart-btn');
 
+    // --- Sounds ---
+    const sounds = {
+        deal: new Audio('/assets/audio/deal.mp3'),
+        card: new Audio('/assets/audio/card_flip.mp3'),
+        win: new Audio('/assets/audio/win.mp3'),
+        lose: new Audio('/assets/audio/lose.mp3'),
+        click: new Audio('/assets/audio/click.mp3'),
+        blackjack: new Audio('/assets/audio/blackjack.mp3')
+    };
+
+
     // --- Update balance on the server ---
     async function updateBalanceInDB(newBalance) {
         try {
@@ -112,6 +123,7 @@ document.addEventListener('DOMContentLoaded', () => {
         dealerHand.forEach((card, index) => {
             // hide dealer’s first card unless revealDealer is true
             dealerHandDiv.appendChild(renderCard(card, index === 0 && !revealDealer));
+            playSound('card')
         });
         dealerScoreSpan.textContent = revealDealer
             ? calculateHandValue(dealerHand)
@@ -217,7 +229,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // --- Initialize a round: shuffle, deal two cards each, update UI ---
-    function startGame() {
+    async function startGame() {
         gameInProgress = true;
         createDeck();
         playerHand = [deck.pop(), deck.pop()];
@@ -228,6 +240,37 @@ document.addEventListener('DOMContentLoaded', () => {
             setStatus("Your turn. Hit, Stand, or Double?");
         }
     }
+    // --- Check for a Blackjack
+    function checkForBlackjack() {
+        const playerValue = calculateHandValue(playerHand);
+        const dealerValue = calculateHandValue(dealerHand);
+
+        if (playerValue === 21 && playerHand.length === 2) {
+            // Player Blackjack
+            if (dealerValue === 21 && dealerHand.length === 2) {
+                // Push (both have Blackjack)
+                endRound("Push! Both have Blackjack.", 0); // 0 for push
+            } else {
+                // Player wins with Blackjack (usually pays 3:2)
+                endRound("Blackjack! You win!", 1.5); // 1.5 for 3:2 payout
+                playSound('blackjack');
+            }
+            return true; // Game ended
+        }
+        // Only check dealer blackjack if player doesn't have one (dealer reveals later otherwise)
+        // Note: In some rules, dealer checks for BJ immediately if showing Ace or 10.
+        // We'll simplify and check only *after* player BJ check fails here.
+        if (dealerValue === 21 && dealerHand.length === 2) {
+            // Dealer Blackjack (player did not have one)
+            renderHands(true); // Reveal dealer hand
+            endRound("Dealer has Blackjack. You lose.", -1); // -1 for loss
+            playSound("lose")
+            return true; // Game ended
+        }
+
+        return false; // No Blackjack, game continues
+    }
+
 
     // --- Player takes a hit ---
     function hit() {
@@ -238,6 +281,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const playerValue = calculateHandValue(playerHand);
         if (playerValue > 21) {
             endRound("Bust! You lose.", -1);
+            playSound('lose');
         } else {
             doubleBtn.disabled = true;
             setStatus("Hit or Stand?");
@@ -265,6 +309,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const playerValue = calculateHandValue(playerHand);
         if (playerValue > 21) {
             endRound(`Bust on double down! You lose ${currentBet}.`, -1);
+            playSound('lose');
         } else {
             updateButtonStates(false, false);
             setStatus(`You have ${playerValue}. Dealer's turn...`);
@@ -288,6 +333,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             if (dealerValue > 21) {
                 endRound("Dealer busts! You win!", 1);
+                playSound('win');
                 return;
             }
         }
@@ -296,8 +342,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const playerValue = calculateHandValue(playerHand);
         if (playerValue > dealerValue) {
             endRound("You win!", 1);
+            playSound('win')
         } else if (playerValue < dealerValue) {
             endRound("Dealer wins.", -1);
+            playSound('lose')
         } else {
             endRound("Push!", 0);
         }
@@ -320,4 +368,17 @@ document.addEventListener('DOMContentLoaded', () => {
     hitBtn.addEventListener('click', hit);
     standBtn.addEventListener('click', stand);
     doubleBtn.addEventListener('click', doubleDown);
+
+
+    // --- Sound Effects ---
+    function playSound(name) {
+        if (sounds[name]) {
+            sounds[name].currentTime = 0;
+            sounds[name].play().catch(e => console.log(`Sound error: ${e.message}`));
+        }
+    }
 });
+
+
+
+

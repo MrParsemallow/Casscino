@@ -145,6 +145,16 @@ async function updateBalance(req, res, next) {
     }
 }
 
+async function getUserChat(req, res, next) {
+    try {
+        const user = await userModel.getUserChat(req.user.id);
+        res.render('user/chat', { user });
+    } catch (err) {
+        res.status(500);
+        next(err);
+    }
+}
+
 
 // Export functions
 module.exports = {
@@ -157,4 +167,5 @@ module.exports = {
     getBalance,
     updateBalance,
     getUserOverview,
+    getUserChat,
 };

@@ -6,11 +6,10 @@ const wss = new WebSocket.Server({ port: 8080 })
 
 // Handle new client connections
 wss.on('connection', ws => {
-    ws.room = ""; // Initialize room for each client
+    ws.room = "global"; // Initialize room for each client
 
     // Handle incoming messages from clients
     ws.on('message', message => {
-        websocketSendToAll(`${message}`); // Broadcast message to relevant clients
         console.log(`Received message => ${message}`)
 
         let msg = JSON.parse(message); // Parse incoming message

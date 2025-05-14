@@ -41,6 +41,7 @@ app.use('/register', usersRouter);
 app.use('/user', usersRouter);
 app.use('/admin', adminRouter);
 app.use('/games',gamesRouter)
+app.use('/chat', indexRouter)
 
 app.use((req, res) => {
     res.status(404).render('shared/errorpage', { error: '404' });

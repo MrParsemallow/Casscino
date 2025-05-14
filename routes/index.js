@@ -5,12 +5,9 @@ const authenticationService = require('../services/authentication');
 const userModel = require('../models/userModels');
 const adminModels = require('../models/adminModels.js')
 
+
 router.get('/', (req, res) => {
     res.render ('index', { title:'Express'});
-})
-
-router.get('/chat', (req, res) => {
-    res.render('user/chat')
 })
 
 router.get('/error', (req, res) => {
