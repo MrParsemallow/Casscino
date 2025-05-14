@@ -97,6 +97,11 @@ async function updateUserBalance(userId, newBalance) {
     await db.execute('UPDATE users SET balance = ? WHERE id = ?', [newBalance, userId]);
 }
 
+async function getStore(){
+    const [product] = await db.execute("SELECT * FROM `casino_store`");
+    return product;
+}
+
 // Export all model functions for use in controllers
 module.exports = {
     getUser,
@@ -107,5 +112,6 @@ module.exports = {
     getUserBalance,
     updateUserBalance,
     getUserOverview,
-    getUserChat
+    getUserChat,
+    getStore
 };

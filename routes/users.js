@@ -31,5 +31,8 @@ router.get('/overview', userController.getUserOverview);
 
 router.get('/chat', userController.getUserChat);
 
+router.get('/store', userController.getStore);
+router.post('/store', userController.updateStore);
+
 
 module.exports = router;

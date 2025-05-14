@@ -51,6 +51,33 @@ header h1 {
     margin-top: 10px;
 }
 
+.sold {
+    font-size: 1em;
+    color: #777;
+}
+
+.name {
+    font-size: 1.2em;
+    color: #333;
+    margin-top: 10px;
+}
+
+.buy-btn {
+    margin-top: 15px;
+    padding: 10px 20px;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 1em;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.buy-btn:hover {
+    background-color: #218838;
+}
+
 /* Responsive adjustments */
 @media (max-width: 600px) {
     body {
@@ -64,5 +91,8 @@ header h1 {
     }
     .price {
         font-size: 1em;
+    }
+    .buy-btn {
+        width: 100%;
     }
 }

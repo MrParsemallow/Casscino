@@ -155,6 +155,30 @@ async function getUserChat(req, res, next) {
     }
 }
 
+async function getStore(req, res, next) {
+    try {
+        const product = await userModel.getStore();
+        console.log(product);
+        res.render('user/store', { product });
+    } catch (err) {
+        res.status(500);
+        next(err);
+    }
+}
+
+async function updateStore(req, res, next) {
+
+    try{
+
+
+
+    }catch(err){
+        res.status(500);
+        next(err);
+    }
+
+}
+
 
 // Export functions
 module.exports = {
@@ -168,4 +192,6 @@ module.exports = {
     updateBalance,
     getUserOverview,
     getUserChat,
+    getStore,
+    updateStore,
 };

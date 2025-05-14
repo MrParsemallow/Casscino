@@ -12,11 +12,14 @@
 </header>
 <main>
     <div class="product-grid">
-        <% products.forEach(function(product) { %>
+        <% product.forEach(function(product) { %>
             <div class="product-card">
-                <img src="<%= product.image %>" alt="<%= product.name %>">
+                <img src="<%= product.url %>" alt="<%= product.name %>">
                 <div class="product-details">
                     <p class="price"><%= product.price %></p>
+                    <p class="sold"><%= product.sold %></p>
+                    <p class="name"><%= product.name %></p>
+                    <div class="buy-btn" href="/user/store">Buy Now</div>
                 </div>
             </div>
         <% }); %>
