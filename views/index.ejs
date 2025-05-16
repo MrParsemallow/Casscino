@@ -16,7 +16,7 @@
         <a class="navbar-brand" href="/">CaSSCino</a>
     </div>
     <div id="interactive">
-        <button class="user-profile" href="/register" aria-label="User Sign Up Button">
+        <button class="user-profile" onclick="window.location.href='/register'"  aria-label="User Sign Up Button">
                 <p>Sign Up</p>
         </button>
 
@@ -35,21 +35,21 @@
             <div class="games">
                 <p class="gameTypeTxt">Our most popular picks</p>
                 <div class="carousel" id="carousel">
-                    <div class="card">
+                    <div class="card card-classic">
                         <a href="/login">
-                            <img class="PPS01" src="/assets/classicKing.png" alt="Classic King">
+                            <img class="PPS01" src="/assets/classicKing.png" alt="Classic Blackjack">
                         </a>
                         <p class="game-name">Game Name</p>
                     </div>
-                    <div class="card">
+                    <div class="card card-retro">
                         <a href="/login">
-                            <img class="PPS01" src="/assets/pixelKing.webp" alt="Pixel King">
+                            <img class="PPS01" src="/assets/retroKing.png" alt="Retro Blackjack">
                         </a>
                         <p class="game-name">Game Name</p>
                     </div>
-                    <div class="card">
+                    <div class="card card-pixel">
                         <a href="/login">
-                            <img class="PPS01" src="/assets/retroKing.png" alt="Retro King">
+                            <img class="PPS01" src="/assets/pixelKing.png" alt="Pixel Blackjack">
                         </a>
                         <p class="game-name">Game Name</p>
                     </div>
@@ -59,11 +59,11 @@
             <div class="games">
                 <p class="gameTypeTxt">Newest additions</p>
                 <div class="carousel" id="carousel2">
-                    <div class="card">
+                    <div class="card card-underwater">
                         <a href="/login">
-                            <img class="PPS01" src="/assets/classicKing.png" alt="Classic King">
+                            <img class="PPS01" src="/assets/underwaterKing.png" alt="Underwater Blackjack">
                         </a>
-                        <p class="game-name">Game Name</p>
+                        <p class="game-name">Blackjack underwater</p>
                     </div>
                     <div class="card">
                         <a href="/login">
