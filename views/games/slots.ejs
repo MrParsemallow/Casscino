@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slots</title>
+    <link rel="stylesheet" href="/style/slots/slots.css">
+</head>
+<body>
+
+<h1>🎰 3x3 Slot Machine</h1>
+
+<div class="grid" id="slotGrid">
+    <!-- 3 Reels -->
+    <% for(let col = 0; col < 3; col++) { %>
+        <div class="reel" id="reel-<%= col %>">
+            <div class="reel-strip" id="strip-<%= col %>">
+                <!-- Symbols will be injected by JS -->
+            </div>
+        </div>
+    <% } %>
+</div>
+
+<button onclick="spin()">Spin</button>
+<div id="message"></div>
+<script src="/scripts/games/slots.js"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding: 40px;
+}
+
+.grid {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.reel {
+    width: 80px;
+    height: 240px; /* 3 slots x 80px */
+    overflow: hidden;
+    border: 2px solid #444;
+    border-radius: 10px;
+    background: #f0f0f0;
+    position: relative;
+}
+
+.reel-strip {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    animation: spin 1s linear infinite;
+}
+
+.symbol {
+    height: 80px;
+    font-size: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+button {
+    font-size: 18px;
+    padding: 10px 25px;
+    cursor: pointer;
+}
+
+#message {
+    margin-top: 20px;
+    font-size: 22px;
+}
+
+.highlight {
+    background-color: gold;
+    box-shadow: 0 0 10px 2px #ffd700;
+    border-radius: 5px;
+}
+
+@keyframes spin {
+    0%   { transform: translateY(0); }
+    100% { transform: translateY(-640px); } /* 8 symbols * 80px */
+}
