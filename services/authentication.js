@@ -1,115 +1,133 @@
-// import jsonwebtoken
+// Import JWT for token generation and bcrypt for password hashing
 const jwt = require('jsonwebtoken')
-const bcrypt = require('bcrypt') // import bcrypt module
+const bcrypt = require('bcrypt')
 
-const ACCESS_TOKEN_SECRET = process.env.ACCESS_TOKEN_SECRET;
-// admins get their own access token
-const ACCESS_TOKEN_SECRET_ADMIN = process.env.ACCESS_TOKEN_SECRET_ADMIN;
+// Secret keys for signing tokens
+const ACCESS_TOKEN_SECRET = process.env.ACCESS_TOKEN_SECRET; // for regular users
+const ACCESS_TOKEN_SECRET_ADMIN = process.env.ACCESS_TOKEN_SECRET_ADMIN; // for admins
 
-// authenticate function for admin login
+/**
+ * Authenticate admin credentials
+ */
 async function authenticateAdmin({username, password}, admins, res){
-
-    const admin = admins.find(a =>{
+    // Find the admin by username
+    const admin = admins.find(a => {
         return a.username === username
-
     })
     console.log(" admin checked");
+
+    // If admin exists and password matches
     if (admin && await checkPassword(password, admin.password)){
-        const accessToken = jwt.sign({id: admin.id, name: admin.name }, ACCESS_TOKEN_SECRET_ADMIN, {expiresIn: '7d'})
+        // Generate admin access token
+        const accessToken = jwt.sign(
+            {id: admin.id, name: admin.username, role: "admin"},
+            ACCESS_TOKEN_SECRET_ADMIN,
+            {expiresIn: '7d'}
+        )
         console.log(" pw checked");
-        res.cookie('accessToken', accessToken);
-        res.redirect('/admin')
+
+        // Set token as HTTP-only cookie
+        res.cookie('jwt', accessToken, {
+            httpOnly: true,
+            secure: false, // set to true if using HTTPS
+            sameSite: 'lax',
+            maxAge: 7 * 24 * 60 * 60 * 1000
+        });
+        res.redirect('/admin/overview');
     }
     else{
+        // If authentication fails, throw error
         throw new Error("Not an admin");
     }
-
 }
-// req-body => {username, password}
+
+
+/**
+ * Authenticate user credentials
+ */
 async function authenticateUser({username, password}, users, res){
-    // check through the users array
+    // Find the user by username
     const user = users.find(u => {
-        // if user in the current iteration passes the check: u.username === username
-        // u.username has to match up with the input fields (name="username") in the login.ejs
-        // return u.email === username && u.password === password;
-        return u.username === username // return that one user in the current iteration, when condition is met
+        return u.username === username
     });
     console.log(" user checked");
-    // if user exists and the checkPassword has successfully returned true
-    // await just means it waits until checkPassword operation has been finished
-    // checkPassword just compares the hashed password with bcrypt library
-    // await because checkPassword takes a bit of time
+
+    // If user exists and password matches
     if(user && await checkPassword(password, user.password)){
-        // Generate an access token
-        // pass id and username in the payload of the
-        const accessToken = jwt.sign({id: user.id, name: user.name }, ACCESS_TOKEN_SECRET, {expiresIn: '7d'})
+        // Generate user access token
+        const accessToken = jwt.sign(
+            {id: user.id, name: user.username, role: "user"},
+            ACCESS_TOKEN_SECRET,
+            {expiresIn: '7d'}
+        )
         console.log(" user pw checked");
-        // set cookie called accessToken with value of accessToken
-        res.cookie('accessToken', accessToken);
-        // res.redirect('/user/' + user.id)
-        const userId = encodeURIComponent(user.id)
-        // pass userId to routing through url
-        // should be changed in the future
-        // could be a security issue if it is not checked if current user matches the id
-        res.redirect('user/overview/'+userId);
 
-    }
-    else{
-        res.redirect('/login?error=true'); //redirect to pop-up
-    }
-}
-
-function authenticateJWT(req, res, next){
-    // save the value of the accessToken cookie into token variable
-    const token = req.cookies['accessToken'];
-    if(token){
-        // if there is a token, verify it, set the user object, and proceed to the next function
-        jwt.verify(token, ACCESS_TOKEN_SECRET, (err, user) => {
-            if (err){
-                return res.redirect('/forbidden');
-            }
-            req.user = user;
-            next();
+        // Set token as HTTP-only cookie
+        res.cookie('jwt', accessToken, {
+            httpOnly: true,
+            secure: false, // set to true if using HTTPS
+            sameSite: 'lax',
+            maxAge: 7 * 24 * 60 * 60 * 1000,
+            path: '/'
         });
+        res.redirect('/user/overview');
     }
     else{
-        // if there is no token send status 401 (unauthorized)
-        res.sendStatus(401);
+        // On failure, redirect to login with error query
+        res.redirect('/login?error=true'); // redirect to pop-up
     }
 }
 
-// jwt authentication for admins
-function authenticateJWTForAdmin(req, res, next){
-    // save the value of the accessToken cookie into a variable
-    const token = req.cookies['accessToken'];
 
-    if(token){
-        jwt.verify(token, ACCESS_TOKEN_SECRET_ADMIN, (err, user) => {
-            if (err){
-                return res.redirect('/forbidden');
-            }
-            req.user = user;
-            next();
-        });
+/**
+ * Middleware to authenticate JWT tokens
+ */
+function authenticateJWTForUser(req, res, next) {
+    let token = req.cookies.jwt;
+    if (!token) {
+        return res.status(401).json({ message: 'No token provided' });
     }
-    else{
-        res.sendStatus(401)
+    try {
+        let decoded = jwt.verify(token, process.env.ACCESS_TOKEN_SECRET);
+        req.user = decoded;
+        return next();
+    } catch (err) {
+        res.status(401);
+        next(err);
     }
 }
 
-// function to check hashed password
+function authenticateJWTForAdmin(req, res, next) {
+    let token = req.cookies.jwt;
+    if (!token) {
+        return res.status(401).json({ message: 'No token provided' });
+    }
+    try {
+        let decoded = jwt.verify(token, process.env.ACCESS_TOKEN_SECRET_ADMIN);
+        req.user = decoded;
+        return next();
+    } catch (err) {
+        res.status(401);
+        next(err);
+    }
+}
+
+
+
+/**
+ * Compare plaintext password with hashed password
+ */
 async function checkPassword(password, hash){
     console.log(" password");
-    // let it compare the password the user provided in the login
-    // with the hash from the database with bcrypt.compare()
     let pw = await bcrypt.compare(password, hash)
-    // return true or false
     return pw;
 }
 
+
+// Export all functions
 module.exports = {
     authenticateUser,
     authenticateAdmin,
-    authenticateJWT,
-    authenticateJWTForAdmin
+    authenticateJWTForAdmin,
+    authenticateJWTForUser
 }

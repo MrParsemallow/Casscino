@@ -1,0 +1,107 @@
+/* Basic body styling with gradient background */
+body {
+    background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+    color: #e0e0e0; /* Light grey text */
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; /* Use min-height for better responsiveness */
+    margin: 0; /* Remove default body margin */
+    padding: 20px; /* Add some padding */
+}
+
+/* Container for the entire lucky wheel game */
+.lucky-wheel-container {
+    text-align: center;
+    background-color: rgba(255, 255, 255, 0.08); /* Semi-transparent white background */
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); /* Stronger shadow */
+    max-width: 90%; /* Limit container width */
+    width: 500px; /* Preferred width */
+}
+
+/* Styling for the main title */
+h1 {
+    font-size: 2.8rem; /* Slightly larger font */
+    color: #ffe600; /* Yellow */
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3); /* Text shadow */
+}
+
+/* Wrapper for the wheel and pointer */
+.wheel-wrapper {
+    position: relative;
+    width: 350px; /* Increased size */
+    height: 350px;
+    margin: 20px auto; /* Adjusted margin */
+}
+
+/* Styling for the canvas element where the wheel is drawn */
+#wheelCanvas {
+    display: block;
+    width: 100%; /* Make canvas responsive within wrapper */
+    height: 100%;
+    border-radius: 50%;
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.3); /* Enhanced shadow */
+    /* Transition for smooth rotation - JS will update the transform property */
+    transition: transform 5s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+/* Styling for the pointer arrow above the wheel */
+.wheel-arrow {
+    position: absolute;
+    top: -45px; /* Position above the wheel */
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 3rem; /* Larger arrow */
+    color: #ff0000; /* Red arrow */
+    z-index: 10;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+/* Styling for the box displaying the result */
+.result-box {
+    background: rgba(0, 0, 0, 0.3); /* Semi-transparent dark background */
+    border: 1px solid rgba(255, 255, 255, 0.2); /* Lighter border */
+    padding: 20px;
+    margin-top: 30px; /* More space */
+    border-radius: 10px;
+    color: #39ff14; /* Neon green for result */
+    font-size: 1.4rem; /* Larger font */
+    min-height: 60px; /* Increased min-height */
+    display: flex; /* Use flexbox for centering */
+    align-items: center;
+    justify-content: center;
+    word-break: break-word; /* Prevent overflow */
+}
+
+/* Styling for the spin button */
+button#spinButton, #dailySpinButton {
+    margin-top: 30px; /* More space */
+    padding: 14px 28px; /* Larger padding */
+    font-size: 1.1rem;
+    background: linear-gradient(45deg, #00c853, #64dd17); /* Gradient button */
+    color: white;
+    border: none;
+    border-radius: 30px; /* Pill shape */
+    cursor: pointer;
+    transition: all 0.3s ease; /* Smooth transition */
+    box-shadow: 0 5px 15px rgba(0, 200, 83, 0.4); /* Button shadow */
+    text-transform: uppercase; /* Uppercase text */
+    font-weight: bold;
+}
+
+/* Hover effect for the spin button */
+button#spinButton:hover, #dailySpinButton:hover {
+    background: linear-gradient(45deg, #64dd17, #00c853); /* Reverse gradient on hover */
+    box-shadow: 0 5px 15px rgba(100, 221, 23, 0.6);
+}
+
+/* Styling for the spin button when disabled */
+button#spinButton:disabled, #dailySpinButton:disabled {
+    background: #555; /* Darker grey when disabled */
+    cursor: not-allowed;
+    box-shadow: none;
+}

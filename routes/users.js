@@ -1,32 +1,35 @@
-const express = require ('express');
+const express = require('express');
 const router = express.Router();
-// const { upload, ...userController } = require('../controllers/userController');
-// const userModel = require("../models/userModels");
+
 const userController = require('../controllers/userController');
 const upload = require('../services/multer');
-
-// require authenticationService from the authentication file
-const authenticationService = require('../services/authentication.js')
-const adminController = require("../controllers/adminController");
-
-// prevent unauthorized access to user routes
-// will be checked everytime the user wants to access any of the routes that are "defined" afterwards
-
-router.use(authenticationService.authenticateJWT)
-
-router.get('/overview/:id', (req, res) =>{
-    res.render('user/gameOverview', {userId: req.params.id})
-})
-router.get('/:id', userController.getUser);
-router.get('/edit-user/:id',userController.editUser);
-router.get('/edit-profile/:id', userController.editUserForm);
-router.post('/delete-user/:id', userController.deleteUser);
-
-router.post('/edit-profile/:id', userController.editUser);
+const authenticationService = require('../services/authentication.js');
+const userModel = require("../models/userModels");
 
 
-router.post("/:id/upload", upload.single("image"), userController.uploadImage);
+router.use(authenticationService.authenticateJWTForUser)
 
+//  Authenticated user's profile (replaces insecure '/:id')
+router.get('/profile', userController.getUser);
+
+//  Edit own profile (GET + POST)
+router.get('/edit-profile', userController.editUserForm);
+router.post('/edit-profile', userController.editUser);
+
+//  Upload profile picture
+router.post('/upload', upload.single("image"), userController.uploadImage);
+
+//  Delete own account
+router.post('/delete', userController.deleteUser);
+
+//  Get and update balance (authenticated only)
+router.get('/balance', userController.getBalance);
+router.post('/balance', userController.updateBalance);
+
+//  Optional: game overview per user (still needs auth if sensitive)
+router.get('/overview', userController.getUserOverview);
+
+router.get('/chat', userController.getUserChat);
 
 
 module.exports = router;

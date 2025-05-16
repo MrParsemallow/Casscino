@@ -41,20 +41,17 @@ app.use('/register', usersRouter);
 app.use('/user', usersRouter);
 app.use('/admin', adminRouter);
 app.use('/games',gamesRouter)
+app.use('/chat', indexRouter)
 
-function errorHandler(err, req, res, next){
-    // pass err to error
-    res.render('error', {error: err});
-}
-// the app adds the errorHandler function at the end of all requests
-app.use(errorHandler)
-
-app.get('/', (req, res) => {
-    res.send('Hello Planet!');
+app.use((req, res) => {
+    res.status(404).render('shared/errorpage', { error: '404' });
 });
 
 app.listen(port, () => {
-    console.log(`Server läuft auf http://localhost:${port}`);
+    console.log(`Server runs on http://localhost:${port}`);
 });
 
-
+function errorHandler(err, req, res, next) {
+    res.render('shared/errorpage', { error: err });
+}
+app.use(errorHandler)

@@ -1,28 +1,39 @@
+// Import the WebSocket library
 const WebSocket = require('ws')
 
 // Establish websocket server, tell on which port this server will run
 const wss = new WebSocket.Server({ port: 8080 })
 
+// Handle new client connections
 wss.on('connection', ws => {
-    ws.room = ""; // this websocket.room is currently empty
+    ws.room = "global"; // Initialize room for each client
+
+    // Handle incoming messages from clients
     ws.on('message', message => {
-        // websocketSendToAll(`${message}`);
         console.log(`Received message => ${message}`)
-        // parse incoming message into JSON
-        let msg = JSON.parse(message);
-        // if the user wants to join a room set the room of this socket correspondingly
-        if (msg.joinRoom) {ws.room = msg.joinRoom}
-        // if the user is already in a room send the message to this room
-        if (msg.room) {websocketSendToAll(JSON.stringify(msg))}
+
+        let msg = JSON.parse(message); // Parse incoming message
+
+        // If client is joining a room, assign the room
+        if (msg.joinRoom) { ws.room = msg.joinRoom }
+
+        // If message includes a room field, rebroadcast to all clients in that room
+        if (msg.room) { websocketSendToAll(JSON.stringify(msg)) }
     })
-        // stringify response
-        ws.send(JSON.stringify({message: 'Hello! Message From Server!!'}))
+
+    // Send welcome message to the client after connection is established
+    ws.send(JSON.stringify({message: 'Hello! Message From Server!!'}))
 })
+
+
+/**
+ * Broadcast messages only to clients in the same room
+ */
 function websocketSendToAll(text) {
     wss.clients.forEach(function each(client) {
-        // if client is ready and websocket is open then proceed
+        // Ensure client is connected
         if (client.readyState === WebSocket.OPEN) {
-            // send the message only to the clients who are also in the same room
+            // Only send to clients in the same room
             if (client.room === JSON.parse(text).room) {
                 client.send(text);
             }

@@ -6,291 +6,152 @@
     box-sizing: border-box;
 }
 
-body, html {
-    height: 100%;
+html, body {
     width: 100%;
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
+    height: 100%;
     font-size: 16px;
-    overflow-x: hidden;
+    overflow-x: hidden;  /* Keep horizontal overflow hidden */
+    overflow-y: auto;    /* Enable vertical scrolling */
+    scroll-behavior: smooth;
+    text-align: center;
 }
 
 a {
     text-decoration: none;
 }
 
-#background-container {
-    flex: 1;
-    background-attachment: fixed;
-    height: 100%;
-    background-color: #7F1919;
-    /*background-image: url('../assets/SuitPattern.png');*/
-    /*background-repeat: repeat-y;*/
-    /*background-size: cover;*/
-    /*background-position: center;*/
-}
-
+/* =================== Navbar =================== */
 #nav {
-    width: 100vw;
+    width: 100%;
     height: 56px;
-    position: fixed;
-    display: flex;
     background-color: #7F1919;
-    z-index: 1000;
-    box-shadow: 0 -20px 40px 11px black;
-    padding: 0 3vw;
-    justify-content: space-between;
+    display: flex;
     align-items: center;
-}
-
-/*.container {*/
-/*    width: 100vw;*/
-/*    height: 50px;*/
-/*    display: flex;*/
-/*    margin-left: 3vw;*/
-/*    margin-right: 3vw;*/
-/*    flex-direction: row;*/
-/*    flex-wrap: nowrap;*/
-/*    justify-content: space-between;*/
-/*    align-content: space-around;*/
-/*    align-items: center;*/
-/*    text-decoration: none;*/
-/*}*/
-
-hr{
-    width: 90%;
-}
-
-.navbar-brand {
-    font-size: 40px;
-    font-family: HelveticaNeue-BoldExt;
-    color: whitesmoke;
-    align-self: start;
-    align-self: center;
-}
-
-.navbar-brand:hover {
-    color: whitesmoke;
+    justify-content: space-between;
+    padding: 0 3vw;
+    position: fixed;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.5);
 }
 
 #interactive {
-    width: max-content;
     display: flex;
-    gap: 40px;
+    align-items: center;
+    gap: 20px;
 }
 
-#about-us {
-    /*margin-right: 1vw;*/
-    /*padding-right: 1vw;*/
-    /*height: 2vw;*/
-    /*border-right: solid goldenrod;*/
+.navbar-brand {
+    font-family: HelveticaNeue-BoldExt;
+    font-size: 36px;
+    color: whitesmoke;
+    text-decoration: none;
 }
 
 .user-profile {
-    width: 131px;
-    height: 40px;
-    border-radius: 15px;
-    cursor: pointer;
-    transition: 0.3s ease;
-    background: linear-gradient(to bottom right, gold 0%, rgba(46, 142, 255, 0) 30%);
-    background-color: rgba(46, 142, 255, 0.2);
+    width: 120px;
+    height: 36px;
+    border-radius: 12px;
+    background: linear-gradient(to bottom right, gold 0%, rgba(255, 215, 0, 0.5) 50%);
     display: flex;
     align-items: center;
     justify-content: center;
-}
-
-.user-profile p {
-    font-family: HelveticaNeue-Light;
-    margin: 0;
-}
-
-.user-profile:hover,
-.user-profile:focus {
-    background-color: gold;
-    box-shadow: 0 0 3vh gold;
-    outline: none;
+    transition: background 0.3s;
+    cursor: pointer;
 }
 
 .user-profile-inner {
-    width: 131px;
-    height: 40px;
-    border-radius: 15px;
-    background-color: #551018;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: clamp(15px, 2vw, 70px);
-    color: #fff;
-    transition: 0.3s ease;
-    /*font-weight: 600;*/
-    font-size: 24px;
+    font-size: 18px;
+    color: white;
+    width: 100%;
+    height: 100%;
 }
 
-.user-profile-inner svg {
-    width: clamp(50px, 7vw, 200px);
-    fill: #fff;
+.user-profile:hover {
+    background: gold;
 }
 
-.user-profile-inner p {
-
+.menu-button {
+    display: none;
+    font-size: 32px;
+    color: white;
+    cursor: pointer;
 }
 
-#signup-User {
-    background-color: goldenrod;
-}
-
-#login-User {
-    border: solid darkgoldenrod;
-    color: darkgoldenrod;
-}
-
-#homepage-container {
-    margin-top: 50px;
-    background-color: #ffffff;
-    display: flex;
-    flex-direction: row;
-    margin-left: 300px;
-}
-
+/* =================== Sidebar / Menu =================== */
 #menu {
     position: fixed;
-    display: flex;
+    top: 0;
+    left: -100%;
     width: 300px;
     height: 100%;
+    display: flex;
     flex-direction: column;
     background-color: #981f1f;
-    box-shadow: -8px -20px 40px 4px black;
-    z-index: 1;
-    align-items: start;
+    box-shadow: -8px 0 40px 4px black;
+    z-index: 2000;
+    transition: left 0.4s ease;
 }
 
-.menu-button{
-    display: none;
+.menu-open {
+    left: 0;
 }
-
-@media (max-width: 1000px) {
-    #menu {
-        display: none; /* Hide the menu */
-        position: fixed;
-        width: clamp(350px,40vw,550px);/* Full width when shown */
-        height: 100%;
-        top:0;
-        left:0;
-        box-shadow: none; /* Adjust as needed */
-        z-index: 1001; /* Above other content */
-        animation: slideIn 0.3s ease-in-out forwards; /* Add animation */
-    }
-
-    .menu-button {
-        display: flex;
-        width: clamp(120px, 7vw, 200px);
-        font-size: clamp(40px, 4vw, 80px);
-        top: 10px; /* Adjust as needed */
-        left: 10px; /* Adjust as needed */
-        color: white;
-        padding-right: 50px;
-        cursor: pointer;
-        z-index: 2; /* Above the menu */
-    }
-
-    #closeMenu{
-        margin-left: 100px;
-    }
-
-    #homepage-container {
-        margin-left: 0; /* Reset margin */
-        width: 100%; /* Take full width */
-    }
-}
-
-@keyframes slideIn {
-    from { left: -30%; }
-    to { left: 0; }
-}
-
-@keyframes slideOut {
-    from { left: 0; }
-    to { left: -30%; }
-}
-
 
 #user-display {
     padding: 10%;
-    height: 300px;
-    width: 250px;
-    display: flex;
-    flex-direction: column;
     margin-top: 11vh;
-    margin-bottom: 1vw;
-    align-items: center;
     background-color: #751e1e;
     border-radius: 10%;
-    align-self: center;
-    justify-content: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 #profile-picture-place-holder {
-    /* ratio 1,207:1*/
     height: 160px;
     width: 160px;
-    margin-bottom: 5vh;
     border-radius: 100%;
-}
-
-.break {
-    margin-top: 85px;
-    width: 85%;
-    height: 0.3vh;
-    background-color: beige;
-    background-size: cover;
-    border-radius: 30%;
-    align-self: center;
+    margin-bottom: 20px;
 }
 
 #pages {
-    margin-top: 70px;
-    width: clamp(350px,40vw,550px);
-}
-
-#tabs {
-    display: flex;
-    flex-direction: column;
+    margin-top: 50px;
     width: 100%;
-    justify-content: center;
 }
 
 .tab {
-    margin: 15px;
     display: flex;
-    flex-direction: row;
     align-items: center;
-    font-size: 24px;
+    margin: 15px;
 }
 
 .icon {
     width: 60px;
+    margin-right: 20px;
 }
 
 .tab-text {
     font-family: HelveticaNeue-Extended;
     color: beige;
-    transition: 0.4s ease-out;
+    font-size: 24px;
 }
 
-.tab-text:hover {
-    text-decoration: underline;
-    transform: translateY(-20px);
-    transition: 0.4s ease-out;
-}
-
-
-#home-view {
+/* =================== Homepage view =================== */
+#homepage-container {
+    margin-top: 56px; /* Adjusted to avoid navbar overlap */
     display: flex;
     flex-direction: column;
-    height: 100%;
-    width: 100%;
+    min-height: calc(100vh - 56px); /* Ensure the homepage takes the full height */
+}
 
+#home-view {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto; /* Allow scrolling in this section */
 }
 
 #sign-up-bonus {
@@ -301,122 +162,212 @@ hr{
     background-position: center;
 }
 
-
 #preview {
+    padding: 20px;
     display: flex;
     flex-direction: column;
     align-items: center;
 }
 
 .games {
-    display: flex;
-    flex-direction: column;
     width: 100%;
 }
 
 .gameTypeTxt {
-    margin-left: 5%;
-    margin-top: 5%;
-    margin-bottom: 3%;
     font-family: HelveticaNeue-Extended;
-    color: #1a1a1a;
     font-size: clamp(36px, 2vw, 60px);
-    text-align: left;
+    margin: 40px 0 20px 5%;
 }
 
-.PPS01 {
-    /*Optimal Ratio: 0.6887:1 = */
-    border-radius: 5%;
-    width: 275px;
-    height: 400px;
-    margin: 0 50px;
-}
-
-@media (max-width: 1500px) {
-    .PPS01 {
-        width: 213px;
-        height: 320px;
-    }
-}
-
-#carousel {
+/* =================== Carousel =================== */
+.carousel {
     display: flex;
-    justify-content: center;
-    margin-bottom: 6vh;
+    flex-wrap: nowrap;
+    overflow-x: auto;  /* Enables horizontal scrolling */
+    scroll-snap-type: x mandatory; /* Ensures snap behavior */
+    gap: 20px;
+    padding: 20px;
+    -webkit-overflow-scrolling: touch; /* Ensures smooth scrolling on mobile devices */
+    width: 100%;  /* Ensure the carousel fills the width */
+    justify-content: flex-start;  /* Align items to the left */
+    scroll-behavior: smooth;  /* Smooth scrolling */
 }
 
 .card {
+    flex: 0 0 auto;
+    scroll-snap-align: center;  /* Ensures each card is centered when scrolled */
+    width: 275px;  /* Set a fixed width for the cards */
+    margin-right: 20px;
     display: flex;
     flex-direction: column;
-    transition: 0.4s ease-out;
     align-items: center;
-    /*left: 10px;*/
-}
-
-.card:not(:first-child) {
-    margin-left: -50px;
+    border-radius: 5%;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    background-color: #f4f4f4;
+    padding: 5px;
+    transition: transform 0.3s ease;
 }
 
 .card:hover {
-    transform: translateY(-20px);
-    transition: 0.4s ease-out;
+    transform: translateY(-10px); /* Hover effect */
+    transform: scale(105%);
 }
 
-.card:hover ~ .card {
-    left: 50px;
-    transition: 0.4s ease-out;
+.PPS01 {
+    width: 100%;
+    height: auto;
+    border-radius: 5%;
 }
 
 .game-name {
-    padding-top: 20px;
+    /*padding-top: 10px;*/
     font-family: HelveticaNeue-Thin;
     font-size: 24px;
+    /*color: #333;*/
 }
 
-#overviewBreak {
-    margin-top: 3vh;
-    margin-bottom: 3vh;
-    background-color: #1a2530;
+hr {
+    width: 90%;
+    margin: 40px auto;
 }
 
+.break {
+    margin-top: 85px;
+    width: 85%;
+    height: 0.3vh;
+    background-color: beige;
+    border-radius: 30%;
+    align-self: center;
+}
+
+.card-classic{
+    background-color: #f7ead6;
+}
+.card-retro{
+    background-color: #0b061c;
+    color: white;
+}
+.card-pixel{
+    background-color: #db9f38;
+}
+.card-underwater{
+    background-color: #1f898b;
+}
+
+
+
+
+/* =================== Footer =================== */
 footer {
-    display: flex;
     background-color: #7F1919;
     color: whitesmoke;
-    width: 100%;
-    text-align: center;
-    justify-content: center;
-    padding-bottom: 0.5%;
-    align-items: center;
-}
-
-footer > div {
-    margin-left: 550px;
-    width: 100%;
     display: flex;
     justify-content: center;
-    align-items: center;
+    padding: 20px 10px;
+    text-align: center;
+}
+
+footer .light {
+    display: flex;
     flex-direction: column;
+    align-items: center;
 }
 
 footer p {
-    margin: 0.3em 0;
     font-family: HelveticaNeue-Thin;
     font-size: 12px;
-    letter-spacing: 1px;
-    font-weight: lighter;
 }
 
-@media (max-width: 2025px){
-    footer{
-        height: clamp(50px, 7vw, 110px);
-    }
-    footer > div {
-        margin-left: 0px;
-        width: 100vw;
-        height: clamp(50px, 7vw, 100px);
-        display: flex;
+/* =================== Animations =================== */
+@keyframes slideIn {
+    from { left: -100%; }
+    to { left: 0; }
+}
+
+@keyframes slideOut {
+    from { left: 0; }
+    to { left: -100%; }
+}
+
+/* =================== Responsive Breakpoints =================== */
+@media (max-width: 1200px) {
+    #homepage-container {
+        margin-left: 0;
+        flex-direction: row;
         align-items: center;
-        text-decoration: none;
+    }
+
+    .PPS01 {
+        width: 220px;
+        height: 320px;
+    }
+
+    .card {
+        width: 220px;
+    }
+}
+
+@media (max-width: 768px) {
+    #nav {
+        height: 50px;
+        padding: 0 5vw;
+    }
+
+    .navbar-brand {
+        font-size: 28px;
+    }
+
+    .menu-button {
+        display: block;
+    }
+
+    #interactive {
+        gap: 10px;
+    }
+
+    .user-profile {
+        width: 90px;
+        height: 30px;
+    }
+
+    .user-profile-inner {
+        font-size: 14px;
+    }
+
+    #menu {
+        width: 250px;
+    }
+
+    .gameTypeTxt {
+        font-size: 24px;
+        text-align: center;
+    }
+
+    footer p {
+        font-size: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .PPS01 {
+        width: 160px;
+        height: 240px;
+    }
+
+    .card {
+        width: 160px;
+    }
+
+    .navbar-brand {
+        font-size: 20px;
+    }
+
+    .user-profile {
+        width: 80px;
+        height: 28px;
+    }
+
+    .user-profile-inner {
+        font-size: 12px;
     }
 }

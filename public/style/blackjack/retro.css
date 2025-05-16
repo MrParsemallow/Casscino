@@ -72,7 +72,6 @@ body::before {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 20px;
     background: rgba(10, 10, 10, 0.8); /* Darker, slightly green transparent background */
     border-radius: 10px; /* Slightly less round */
     border: 3px solid #ff00ff;
@@ -81,15 +80,12 @@ body::before {
     width: 850px;
     z-index: 3; /* Ensure container is above scanlines */
     position: relative; /* Needed for potential inner effects */
-    /* Optional: Subtle screen curvature */
-    /* transform: perspective(1000px) rotateX(1deg); */
 }
 
 /* --- Typography & General Elements --- */
 h1 {
     color: var(--retro-fg);
     text-shadow: 0 0 5px var(--retro-fg), 0 0 10px var(--retro-fg); /* Glowing title */
-    margin-bottom: 15px;
     font-size: 1.8em; /* Adjust size as needed */
     animation: flicker 5s infinite alternate;
 }
@@ -334,7 +330,6 @@ h2 {
 
 /* --- Avatar --- */
 .avatar-container {
-    margin-bottom: 10px; /* Space below avatar */
     width: 100%;
     display: flex;
     justify-content: start;

@@ -13,6 +13,7 @@ body {
 .container {
     background-color: #fff;
     padding: 30px;
+    gap: 0;
     border-radius: 8px;
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
     width: 80%;
@@ -22,7 +23,8 @@ body {
 h1 {
     text-align: center;
     color: #333;
-    margin-bottom: 20px;
+    margin-bottom: 15px;
+
 }
 
 .controls {
@@ -151,7 +153,6 @@ h1 {
 }
 /* --- Avatar --- */
 .avatar-container {
-    margin-bottom: 10px; /* Space below avatar */
     width: 100%;
     display: flex;
     justify-content: start;
@@ -172,7 +173,7 @@ h1 {
     align-items: center;
     justify-content: center;
     position: relative;
-    margin-bottom: 10px;
+
 
 }
 
