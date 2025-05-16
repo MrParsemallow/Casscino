@@ -2,7 +2,7 @@
 const WebSocket = require('ws')
 
 // Establish websocket server, tell on which port this server will run
-const wss = new WebSocket.Server({ port: 8080 })
+const wss = new WebSocket.Server({ port: 10639 })//8080
 
 // Handle new client connections
 wss.on('connection', ws => {

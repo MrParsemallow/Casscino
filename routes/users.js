@@ -4,7 +4,6 @@ const router = express.Router();
 const userController = require('../controllers/userController');
 const upload = require('../services/multer');
 const authenticationService = require('../services/authentication.js');
-const userModel = require("../models/userModels");
 
 
 router.use(authenticationService.authenticateJWTForUser)

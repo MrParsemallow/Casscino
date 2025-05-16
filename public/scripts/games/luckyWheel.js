@@ -64,6 +64,11 @@ function drawWheel() {
 // Function to handle the wheel spinning animation and result
 function spinWheel() {
     // Prevent spinning if already spinning
+    if(userBalance < 10) {
+        resultBox.textContent = 'No Money';
+        return;
+
+    }
     if (isSpinning) return;
     userBalance -= 10;
     updateBalanceOnWin(userBalance);

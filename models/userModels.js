@@ -47,7 +47,7 @@ async function registerUser(username, email, password, date_of_birth, country, f
 
     // Insert new user into the database
     const [results] = await db.execute(
-        "INSERT INTO casino_users (username, email, password, date_of_birth, country, firstname, lastname) VALUES (?, ?, ?, ?, ?, ?, ?)",
+        "INSERT INTO casino_users (username, email, password, date_of_birth, country, firstname, lastname, balance) VALUES (?, ?, ?, ?, ?, ?, ?,100)",
         [username, email, hash, date_of_birth, country, firstname, lastname]
     );
 
