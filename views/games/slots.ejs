@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="/style/slots/slots.css">
 </head>
 <body>
-
+<div class="container">
 <h1>🎰 3x3 Slot Machine</h1>
 
 <div class="grid" id="slotGrid">
@@ -20,9 +20,33 @@
         </div>
     <% } %>
 </div>
+    <% const spinOptions = [1, 10, 20, 30, 100]; %>
 
-<button onclick="spin()">Spin</button>
+    <% spinOptions.forEach(amount => { %>
+        <button
+                id="spin<%= amount %>"
+                onclick="spin(<%= amount %>)"
+                <%= user.balance < amount ? 'disabled' : '' %>>
+            Spin <%= amount %>€
+        </button>
+    <% }); %>
+
 <div id="message"></div>
+    <div class="controls">
+        <div class="balance">
+            Balance: <span id="balance"> <%= user.balance%></span>
+        </div>
+    </div>
+</div>
+
+</div>
+<script>
+    window.user = {
+        id: "<%= user.id%>",
+        username: "<%= user.username%>",
+        balance: "<%= user.balance%>",
+    }
+</script>
 <script src="/scripts/games/slots.js"></script>
 </body>
 </html>

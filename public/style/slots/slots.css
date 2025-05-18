@@ -2,8 +2,18 @@ body {
     font-family: Arial, sans-serif;
     text-align: center;
     padding: 40px;
+    display: flex;
+    align-items: center;
 }
-
+.container {
+    background-color: #fff;
+    padding: 30px;
+    gap: 0;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    /*max-width: 960px;*/
+}
 .grid {
     display: flex;
     justify-content: center;
