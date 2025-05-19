@@ -112,7 +112,7 @@
         updateBalanceDisplay();
 
         const message = document.getElementById("message");
-        message.textContent = "";
+        message.textContent = "Good Luck!";
 
         for (let col = 0; col < cols; col++) {
             const strip = document.getElementById(`strip-${col}`);
