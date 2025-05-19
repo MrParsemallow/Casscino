@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slots</title>
+    <link rel="stylesheet" href="/style/slots/slots.css">
+</head>
+<body>
+<a href="/user/overview" class="back-button">⬅️ Go Back</a>
+<div class="container">
+<h1>🎰 3x3 Slot Machine</h1>
+
+<div class="grid" id="slotGrid">
+    <!-- 3 Reels -->
+    <% for(let col = 0; col < 3; col++) { %>
+        <div class="reel" id="reel-<%= col %>">
+            <div class="reel-strip" id="strip-<%= col %>">
+                <!-- Symbols will be injected by JS -->
+            </div>
+        </div>
+    <% } %>
+</div>
+    <% const spinOptions = [1, 10, 20, 30, 100]; %>
+
+    <% spinOptions.forEach(amount => { %>
+        <button
+                id="spin<%= amount %>"
+                onclick="spin(<%= amount %>)"
+                <%= user.balance < amount ? 'disabled' : '' %>>
+            Spin <%= amount %>€
+        </button>
+    <% }); %>
+
+<div id="message"></div>
+    <div class="controls">
+        <div class="balance-display">
+            💰 Balance: <span id="balance"><%= user.balance %></span> €
+        </div>
+    </div>
+</div>
+
+</div>
+<audio id="spinSound" src="/assets/audio/slots_spin.wav" preload="auto"></audio>
+<audio id="startSound" src="/assets/audio/coin_insert.wav" preload="auto"></audio>
+<audio id="winSound" src="/assets/audio/win.mp3" preload="auto"></audio>
+
+<script>
+    window.user = {
+        id: "<%= user.id%>",
+        username: "<%= user.username%>",
+        balance: "<%= user.balance%>",
+    }
+</script>
+<script src="/scripts/games/slots.js"></script>
+</body>
+</html>

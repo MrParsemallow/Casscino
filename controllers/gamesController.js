@@ -44,6 +44,8 @@ async function getGamer(req, res, next) {
                 return res.render('games/blackjack-underwater', { user });
             case 'lucky-wheel':
                 return res.render('games/lucky-wheel', { user });
+            case 'slots':
+                return res.render('games/slots', { user });
             default:
                 // If gameName is unrecognized, show 404 error page
                 return res.status(404).render('error', { message: 'Game not found' });
