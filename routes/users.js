@@ -4,7 +4,6 @@ const router = express.Router();
 const userController = require('../controllers/userController');
 const upload = require('../services/multer');
 const authenticationService = require('../services/authentication.js');
-const userModel = require("../models/userModels");
 
 
 router.use(authenticationService.authenticateJWTForUser)
@@ -30,6 +29,9 @@ router.post('/balance', userController.updateBalance);
 router.get('/overview', userController.getUserOverview);
 
 router.get('/chat', userController.getUserChat);
+
+router.get('/store', userController.getStore);
+router.post('/store', userController.updateStore);
 
 
 module.exports = router;

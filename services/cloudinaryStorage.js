@@ -1,4 +1,4 @@
-const cloudinary = require('./Cloudinary.js');
+const cloudinary = require('./cloudinary.js');
 const { CloudinaryStorage } = require('multer-storage-cloudinary');
 
 

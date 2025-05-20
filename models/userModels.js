@@ -47,7 +47,7 @@ async function registerUser(username, email, password, date_of_birth, country, f
 
     // Insert new user into the database
     const [results] = await db.execute(
-        "INSERT INTO casino_users (username, email, password, date_of_birth, country, firstname, lastname) VALUES (?, ?, ?, ?, ?, ?, ?)",
+        "INSERT INTO casino_users (username, email, password, date_of_birth, country, firstname, lastname, balance) VALUES (?, ?, ?, ?, ?, ?, ?,100)",
         [username, email, hash, date_of_birth, country, firstname, lastname]
     );
 
@@ -97,6 +97,11 @@ async function updateUserBalance(userId, newBalance) {
     await db.execute('UPDATE users SET balance = ? WHERE id = ?', [newBalance, userId]);
 }
 
+async function getStore(){
+    const [product] = await db.execute("SELECT * FROM `casino_store`");
+    return product;
+}
+
 // Export all model functions for use in controllers
 module.exports = {
     getUser,
@@ -107,5 +112,6 @@ module.exports = {
     getUserBalance,
     updateUserBalance,
     getUserOverview,
-    getUserChat
+    getUserChat,
+    getStore
 };
