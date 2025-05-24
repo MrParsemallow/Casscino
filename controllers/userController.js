@@ -8,10 +8,11 @@ const userModel = require('../models/userModels');
 async function getUser(req, res, next) {
     try {
         const user = await userModel.getUser(req.user.id);
+        const history = await userModel.getHistory(req.user.id);
         if (!req.user || !req.user.id) {
             return res.redirect('/login');
         }
-        res.render('user/profile', { user });
+        res.render('user/profile', { user, history });
 
     } catch (err) {
         res.status(500);
@@ -157,9 +158,10 @@ async function getUserChat(req, res, next) {
 
 async function getStore(req, res, next) {
     try {
+        const user = await userModel.getUser(req.user.id);
         const product = await userModel.getStore();
-        console.log(product);
-        res.render('user/store', { product });
+
+        res.render('user/store', { product , user });
     } catch (err) {
         res.status(500);
         next(err);
@@ -167,11 +169,21 @@ async function getStore(req, res, next) {
 }
 
 async function updateStore(req, res, next) {
+    const { newBalance, userId, productId, productState, productName } = req.body;
+    if (typeof newBalance !== 'number') {
+        return res.status(400).json({ error: 'Invalid balance value' });
+    }
 
     try{
+        await userModel.updateUserBalance(userId, newBalance);
+        console.log({message: 'Balance updated'});
+        await userModel.addProductUser(userId, productId, productName);
+        console.log({message: 'Product updated'});
+        await userModel.updatePicstate(productId,productState);
+        console.log({message: 'ProductState updated'});
 
 
-
+        res.json({message: 'all updated'});
     }catch(err){
         res.status(500);
         next(err);
