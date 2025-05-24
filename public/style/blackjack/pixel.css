@@ -49,6 +49,59 @@ body {
     z-index: 1; /* Reset z-index */
     position: relative;
 }
+.header-row {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 10px;
+}
+.header-row .left {
+    justify-self: start;
+}
+
+
+.header-row .center {
+    text-align: center;
+}
+.header-row .right {
+    visibility: hidden; /* Für optisch perfekte Zentrierung */
+}
+
+.header-row h1 {
+    margin: 0;
+    font-size: 1.6em;
+    color: var(--pixel-panel-border);
+    text-shadow: 1px 1px 0px var(--pixel-fg);
+}
+
+.back-button {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.8em;
+    padding: 10px 12px;
+    margin: 0;
+    border: 2px solid var(--pixel-shadow);
+    cursor: pointer;
+    background-color: var(--pixel-red);
+    color: var(--pixel-fg);
+    box-shadow: 2px 2px 0px 0px var(--pixel-shadow);
+    text-transform: uppercase;
+    border-radius: 0;
+    text-align: center;
+    min-width: 70px;
+    transform: translate(0, 0);
+}
+
+.back-button:hover {
+    background-color: #ec7063;
+    color: var(--pixel-shadow);
+}
+
+.back-button:active {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0px 0px var(--pixel-shadow);
+    background-color: #cb4335;
+}
 
 /* --- Typography --- */
 h1, h2, .balance, .betting label {

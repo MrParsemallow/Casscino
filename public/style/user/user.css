@@ -29,7 +29,6 @@ body {
     border: 1px solid var(--border-color);
     box-shadow: 0 8px 32px 0 var(--box-shadow-color);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
-
 }
 
 .glass-card:hover {
@@ -89,9 +88,29 @@ body {
     .glass-card {
         margin-bottom: 20px;
     }
+
+    /* Navbar Anpassungen */
+    .navbar-toggler {
+        display: none;  /* Burger-Menü wird entfernt */
+    }
+
+    .navbar-nav {
+        display: flex; /* Navbar als horizontale Leiste */
+        width: 100%;
+        justify-content: center; /* Die Links werden zentriert */
+    }
+
+    .nav-item {
+        display: inline-block;
+    }
+
+    .nav-item a {
+        display: block;
+        padding: 10px;
+    }
 }
 
-/* From Uiverse.io by Yaya12085 */
+/* Card für PopUp */
 .card {
     overflow: hidden;
     position: relative;
@@ -186,4 +205,34 @@ body {
 
 button {
     cursor: pointer;
+}
+
+/* Styles für die Last Wins & Losses Card */
+.badge-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.badge {
+    font-size: 0.85rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 10px;
+}
+
+.list-group-item {
+    background: var(--background-color);
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    margin-bottom: 0.5rem;
+    border-radius: 8px;
+}
+
+.list-group-item:hover {
+    background-color: var(--highlight-color);
+    cursor: pointer;
+}
+
+.text-light {
+    color: var(--text-color) !important;
 }

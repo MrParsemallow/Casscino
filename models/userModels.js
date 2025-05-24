@@ -13,6 +13,12 @@ async function getUser(id) {
     const [rows] = await db.execute("SELECT * FROM casino_users WHERE id = ?", [id]);
     return rows[0] || null; // Return user or null if not found
 }
+
+async function getHistory(id) {
+    const [history] = await db.execute("SELECT * FROM game_results WHERE player_id = ? ORDER BY created_at DESC LIMIT 3", [id]);
+    return history;
+}
+
 async function getUserOverview(id) {
     const [rows] = await db.execute("SELECT * FROM casino_users WHERE id = ?", [id]);
     return rows[0] || null; // Return user or null if not found
@@ -71,10 +77,7 @@ async function deleteUser(id) {
  * @returns {Object} - SQL update result
  */
 async function saveProfilePicture(id, imageUrl) {
-    const [results] = await db.execute(
-        "UPDATE casino_users SET profile_picture=? WHERE id=?",
-        [imageUrl, id]
-    );
+    const [results] = await db.execute("UPDATE casino_users SET profile_picture=? WHERE id=?",[imageUrl, id]);
     return results;
 }
 
@@ -84,7 +87,7 @@ async function saveProfilePicture(id, imageUrl) {
  * @returns {number|null} - User balance or null if not found
  */
 async function getUserBalance(userId) {
-    const [rows] = await db.execute('SELECT balance FROM users WHERE id = ?', [userId]);
+    const [rows] = await db.execute('SELECT balance FROM casino_users WHERE id = ?', [userId]);
     return rows[0] ? rows[0].balance : null;
 }
 
@@ -94,12 +97,26 @@ async function getUserBalance(userId) {
  * @param {number} newBalance - New balance to set
  */
 async function updateUserBalance(userId, newBalance) {
-    await db.execute('UPDATE users SET balance = ? WHERE id = ?', [newBalance, userId]);
+    await db.execute('UPDATE casino_users SET balance = ? WHERE id = ?', [newBalance, userId]);
 }
 
 async function getStore(){
     const [product] = await db.execute("SELECT * FROM `casino_store`");
     return product;
+}
+
+async function addProductUser( userId, productId, productName) {
+
+        // Insert new user into the database
+    await db.execute("INSERT INTO casino_productuser (userId, productId, productName) VALUES (?, ?, ?)",
+        [userId, productId, productName]
+    );
+
+}
+
+async function updatePicstate(productId, productState) {
+    console.log(productState);
+    await db.execute("UPDATE casino_store SET sold = ? WHERE id = ?", [productState,productId]);
 }
 
 // Export all model functions for use in controllers
@@ -113,5 +130,8 @@ module.exports = {
     updateUserBalance,
     getUserOverview,
     getUserChat,
-    getStore
+    getStore,
+    addProductUser,
+    updatePicstate,
+    getHistory,
 };
