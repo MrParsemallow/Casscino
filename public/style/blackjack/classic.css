@@ -14,7 +14,9 @@ body {
 }
 
 .container {
-    background-color: #f8f8f8;
+    background-color: #683535;
+    background-image: url("../../assets/SuitPattern.png");
+    background-size: cover;
     padding: 30px;
     border-radius: 10px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
@@ -38,8 +40,12 @@ body {
     gap: 25px;
 }
 
+
+.dealer-section,
 .player-section {
-    background-color: #fff;
+    background-color: #7F1919;
+    background-image: url("../../assets/SuitPattern.png");
+    background-size: cover;
     padding: 20px;
     border-radius: 8px;
     border: 1px solid #ddd;
@@ -72,6 +78,39 @@ body {
     font-size: 1.8em;
     color: #333;
 }
+.header-row {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.header-row .center {
+    text-align: center;
+}
+
+.header-row h1 {
+    margin: 0;
+    font-size: 2.5em;
+    color: #222;
+}
+
+.back-button {
+    background-color: #7F1919;
+    color: #ffc6c6;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-size: 1em;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    transition: background-color 0.3s ease;
+}
+
+.back-button:hover {
+    background-color: #5e1212;
+}
+
 
 .score {
     text-align: center;
@@ -132,7 +171,9 @@ body {
     justify-content: center;
     gap: 20px;
     padding: 20px;
-    background-color: #f0f0f0;
+    background-color: #7F1919;
+    background-image: url("../../assets/SuitPattern.png");
+    background-size: cover;
     border-radius: 8px;
     border-top: 1px solid #ddd;
 }
@@ -145,7 +186,7 @@ body {
 
 .balance {
     font-size: 1.1em;
-    color: #444;
+    color: #ffc6c6;
 }
 
 .betting {
@@ -156,7 +197,7 @@ body {
 
 .betting label {
     font-weight: bold;
-    color: #333;
+    color: #ffc6c6;
 }
 
 .betting input[type="number"] {
@@ -196,11 +237,13 @@ body {
 }
 
 .status-message {
+    background-color: #7F1919;
+    background-image: url("../../assets/SuitPattern.png");
+    background-size: cover;
     text-align: center;
     padding: 15px;
-    background-color: #e9ecef;
     border: 1px solid #ced4da;
     border-radius: 6px;
-    color: #495057;
+    color: #e8cece;
     font-weight: bold;
 }

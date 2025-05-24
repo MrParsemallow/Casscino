@@ -81,6 +81,51 @@ body::before {
     z-index: 3; /* Ensure container is above scanlines */
     position: relative; /* Needed for potential inner effects */
 }
+.header-row {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.header-row .left {
+    justify-self: start;
+}
+
+.header-row .center {
+    text-align: center;
+    justify-self: center;
+}
+
+.header-row .right {
+    visibility: hidden;
+}
+
+.retro-back-button {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.75em;
+    padding: 10px 16px;
+    background-color: var(--retro-red);
+    color: #fff;
+    border: 2px solid #aa0000;
+    box-shadow: 2px 2px 0 var(--retro-shadow);
+    cursor: pointer;
+    border-radius: 4px;
+    text-transform: uppercase;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.retro-back-button:hover {
+    background-color: #ff7777;
+    color: #000;
+    box-shadow: 0 0 8px #ff7777;
+}
+
+.retro-back-button:active {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0 var(--retro-shadow);
+}
 
 /* --- Typography & General Elements --- */
 h1 {
