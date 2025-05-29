@@ -7,8 +7,14 @@ const ejs = require('ejs');
 const db = require('./services/database')
 const ws = require('./services/websockets')
 
-//make the files in /public accessible to the public user
-app.use(express.static('public'))
+app.listen(port, () => {
+    console.log(`Server runs on http://localhost:${port}`);
+});
+
+// It tells Express to serve static files from the 'public' directory.
+// When a request comes in for a static file (like /style/general.css),
+// Express will look inside the 'public' folder.
+app.use(express.static(path.join(__dirname, 'public')));
 
 const cookieParser = require('cookie-parser');
 app.use(cookieParser());
@@ -24,10 +30,12 @@ app.set('view engine', 'ejs');
 
 const indexRouter = require('./routes/index');
 const usersRouter = require('./routes/users');
+const adminRouter =require('./routes/admin');
 
 //tell the server what router to use
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
+app.use('/admin', adminRouter);
 
 //proper Error handling with error page,
 function errorHandler(err, req, res, next) {
@@ -35,24 +43,3 @@ function errorHandler(err, req, res, next) {
 }
 app.use(errorHandler);
 
-app.get('/', (req, res) => {
-    res.send('Hello World from the index.js router!');
-});
-
-app.listen(port, () => {
-    console.log(`Example app listening at
-http://localhost:${port}`);
-});
-
-app.get('/', function (req, res) {
-    res.send('Hello World!')
-})
-app.post('/', function (req, res) {
-    res.send('Got a POST request')
-})
-app.put('/user', function (req, res) {
-    res.send('Got a PUT request at /user')
-})
-app.delete('/user', function (req, res) {
-    res.send('Got a DELETE request at /user')
-})
