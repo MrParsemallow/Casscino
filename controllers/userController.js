@@ -1,12 +1,6 @@
 const userModel = require("../models/userModel");
 //menu controller takes the request, response and next object
 //erklärbär
-function getUsers(req, res, next) {
-    userModel.getUsers()
-        .then(users => res.render('users', {users}))
-        //go to next function
-        .catch(err => next(err))
-}
 
 function getUserById(req, res, next) {
     //get me the user from the request, via the parameter id
@@ -29,7 +23,6 @@ function updateUser(req, res, next) {
 }
 
 module.exports = {
-    getUsers,
     getUserById,
     editUser,
     updateUser

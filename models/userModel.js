@@ -1,17 +1,6 @@
 const db = require('../services/database.js').config
 const bcrypt = require('bcrypt')
 
-let getUsers = () => new Promise((resolve, reject) => {
-    db.query("SELECT * FROM users", function (err, users, fields) {
-        if (err) {
-            reject(err)
-        } else {
-            console.log(users);
-            resolve(users)
-        }
-    })
-})
-
 
 let getUserById = (id) => new Promise((resolve, reject) => {
     //WHERE filters the results to only include rows where the id column matches a specific value;
@@ -63,7 +52,6 @@ VALUES (` +
 })
 
 module.exports = {
-    getUsers,
     getUserById,
     updateUser,
     addUser

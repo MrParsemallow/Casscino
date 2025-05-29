@@ -30,16 +30,17 @@ app.set('view engine', 'ejs');
 
 const indexRouter = require('./routes/index');
 const usersRouter = require('./routes/users');
-const adminRouter =require('./routes/admin');
+const adminRouter = require('./routes/admin');
 
 //tell the server what router to use
 app.use('/', indexRouter);
-app.use('/users', usersRouter);
+app.use('/user', usersRouter);
 app.use('/admin', adminRouter);
 
 //proper Error handling with error page,
 function errorHandler(err, req, res, next) {
     res.render('error', {error: err});
 }
+
 app.use(errorHandler);
 

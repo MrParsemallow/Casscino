@@ -1,12 +1,21 @@
 <!DOCTYPE html>
 <html>
 <head>
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All users</title>
+    <link rel="stylesheet" href="/style/general.css">
 </head>
 <body>
-<h1> Users </h1>
-<% for (var i = 0; i < users.length; i++) { %>
-    <p><%= users[i].name %></p>
-<% } %>
+<div id="center">
+    <a id="return" href="/"> Log out</a>
+    <div id="content">
+        <h1> Users </h1>
+        <% for (var i = 0; i < users.length; i++) { %>
+            <p><%= users[i].name %> <%= users[i].surname %> is <%= users[i].username%></p>
+
+        <% } %>
+    </div>
+</div>
 </body>
 </html>
