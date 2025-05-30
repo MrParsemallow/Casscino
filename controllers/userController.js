@@ -124,6 +124,7 @@ async function getBalance(req, res, next) {
     } catch (err) {
         console.error("Error fetching balance:", err);
         res.status(500).json({ error: 'Failed to fetch balance' });
+        next(err);
     }
 }
 
@@ -143,6 +144,7 @@ async function updateBalance(req, res, next) {
     } catch (err) {
         console.error("Error updating balance:", err);
         res.status(500).json({ error: 'Failed to update balance' });
+        next(err);
     }
 }
 
