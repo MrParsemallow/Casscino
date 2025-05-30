@@ -7,6 +7,8 @@ router.get('/', (req,res)=>{
     res.render ('admin/adminHome')
 })
 
+// router.get('/')
+
 router.get('/users', adminController.getUsers);
 
 module.exports = router;

@@ -3,6 +3,15 @@ const router = express.Router();
 const userController = require('../controllers/userController')
 
 
+router.get('/', (req,res)=>{
+    res.render('user/userHome')
+})
+
+router.get('/userProfile', (req,res)=>{
+    res.render('user/userProfile')
+})
+
+
 //router.get('/', userController.getUsers)
 router.get('/:id', userController.getUserById)
 

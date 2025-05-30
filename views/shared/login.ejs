@@ -11,10 +11,32 @@
     <a id="return" href="/">Return</a>
     <div id="content">
         <h1>Log in</h1>
-        <p></p>
-        <button>Log in</button>
-        <p> Dont have an account yet?</p>
-        <button onclick="window.location.href='/register'"> Register</button>
+        <div class="loginForm">
+            <% if (error) { %>
+                <div id="alert" >
+                    <strong>Oops!</strong> Invalid username or password.
+                </div>
+            <% } %>
+
+            <form action="/login" method="POST">
+                <div class="input-container">
+                    <input type="text" id="username" name="username" required="">
+                    <label for="input" class="label">Username</label>
+                    <div class="underline"></div>
+                </div>
+
+                <div class="input-container">
+                    <input type="password" id="password" name="password" required="">
+                    <label for="password" class="label">Password</label>
+                    <div class="underline"></div>
+                </div>
+                <p class="forgor"> Forgot password?</p>
+                <button id="loginBtn" type="submit" class="loginBtn">Login</button>
+            </form>
+
+            <p> Dont have an account yet?</p>
+            <button onclick="window.location.href='/register'"> Register</button>
+        </div>
     </div>
 </div>
 </body>

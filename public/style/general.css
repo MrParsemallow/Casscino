@@ -32,6 +32,9 @@ body {
 #return {
     align-self: flex-start;
 }
+#alert{
+    color:red;
+}
 
 button {
     margin: 0.5%;

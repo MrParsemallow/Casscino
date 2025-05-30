@@ -8,7 +8,7 @@ async function registerUser(name, surname, username, email, password) {
 
     // Insert new user into the database
     const [results] = await db.execute(
-        "INSERT INTO codeReview_users (name, surname, username, email, password) VALUES (?, ?, ?, ?, ?)",
+        "INSERT INTO codeReview_admin (name, surname, username, email, password) VALUES (?, ?, ?, ?, ?)",
         [name, surname, username, email, hash]
     );
 
@@ -19,7 +19,7 @@ async function registerUser(name, surname, username, email, password) {
 let getUserById = (id) => new Promise((resolve, reject) => {
     //WHERE filters the results to only include rows where the id column matches a specific value;
     // the ? is a placeholder. the [i] array is the actual value that will replace the placeholder.
-    db.query("SELECT * FROM users WHERE id = ?", [id], function (err, user, fields) {
+    db.query("SELECT * FROM codeReview_users WHERE id = ?", [id], function (err, user, fields) {
         if (err) {
             reject(err)
         } else {
@@ -30,7 +30,7 @@ let getUserById = (id) => new Promise((resolve, reject) => {
 })
 
 let updateUser = (id, name, surname, email, info, password) => new Promise((resolve, reject) => {
-    db.query("UPDATE users SET name=?, surname=?, hero=?, email=?, info=?, password=? WHERE id=?",
+    db.query("UPDATE codeReview_users SET name=?, surname=?, hero=?, email=?, info=?, password=? WHERE id=?",
         [name, surname, email, info, password, id],
         (err, results) => {
             if (err) {
