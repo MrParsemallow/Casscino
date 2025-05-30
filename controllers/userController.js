@@ -1,5 +1,5 @@
 const userModel = require("../models/userModel");
-//menu controller takes the request, response and next object
+
 //erklärbär
 
 function getUserById(req, res, next) {
@@ -8,7 +8,6 @@ function getUserById(req, res, next) {
         .then(user => res.render('userProfile', {user})) //If successful, it renders the user view, passing the retrieved user object.
         .catch(err => next(err)) // Else, 500 Internal Server Error
 }
-
 
 function editUser(req, res, next) {
     userModel.getUserById(req.params.id)
@@ -22,8 +21,20 @@ function updateUser(req, res, next) {
         .catch(err => next(err))
 }
 
+async function registerUser(req, res, next) {
+    const { name, surname, username, email, password } = req.body;
+    try {
+        await userModel.registerUser(name, surname, username, email, password );
+        res.redirect('/');
+    } catch (err) {
+        res.status(500);
+        next(err);
+    }
+}
+
 module.exports = {
     getUserById,
     editUser,
-    updateUser
+    updateUser,
+    registerUser
 }

@@ -1,16 +1,11 @@
-const db = require('../services/database.js').config
+const db = require('../services/database.js')
 const bcrypt = require('bcrypt')
 
-let getUsers = () => new Promise((resolve, reject) => {
-    db.query("SELECT * FROM codeReview_users", function (err, users, fields) {
-        if (err) {
-            reject(err)
-        } else {
-            console.log(users);
-            resolve(users)
-        }
-    })
-})
+async function getUsers() {
+    const [users] = await db.execute("SELECT * FROM codeReview_users");
+    return users;
+}
+
 
 module.exports = {
     getUsers

@@ -1,23 +1,30 @@
-// dotenv node module uses process to access variables from the .env file
+// Load environment variables
 require('dotenv').config();
 
-const mysql = require('mysql2');
+// Use mysql2 *promise* API
+const mysql = require('mysql2/promise');
 
-// configuration using mysql module
-// config data for database
-const config = mysql.createConnection({
+// Create a connection pool
+const pool = mysql.createPool({
     host: 'atp.fhstp.ac.at',
     port: 8007,
     user: process.env.DB_USERNAME,
     password: process.env.DB_PASSWORD,
-    database: 'cc241036'
+    database: 'cc241036',
+    waitForConnections: true,
+    connectionLimit: 10,   // max concurrent connections
+    queueLimit: 0          // no limit on queued requests
 });
 
-// connect to the database using the config
-config.connect(function(err) {
-    if (err) throw err;
-    console.log("Connected!");
-});
+// Optional: test connection on startup
+pool.getConnection()
+    .then(conn => {
+        console.log("✅ Connected to MySQL via pool");
+        conn.release();
+    })
+    .catch(err => {
+        console.error("❌ DB connection error:", err.message);
+    });
 
-module.exports = {config}
+module.exports = pool; // ✅ export the pool directly
 

@@ -1,5 +1,19 @@
-const db = require('../services/database.js').config
+const db = require('../services/database.js')
 const bcrypt = require('bcrypt')
+
+
+async function registerUser(name, surname, username, email, password) {
+    // Hash the password securely
+    const hash = await bcrypt.hash(password, 10);
+
+    // Insert new user into the database
+    const [results] = await db.execute(
+        "INSERT INTO codeReview_users (name, surname, username, email, password) VALUES (?, ?, ?, ?, ?)",
+        [name, surname, username, email, hash]
+    );
+
+    return results.insertId; // Return new user's ID
+}
 
 
 let getUserById = (id) => new Promise((resolve, reject) => {
@@ -28,31 +42,8 @@ let updateUser = (id, name, surname, email, info, password) => new Promise((reso
 });
 
 
-
-let addUser = (userData) => new Promise( async (resolve, reject) => {
-    userData.password = await bcrypt.hash(userData.password, 10);
-    let sql = `INSERT INTO ${users} (name, surname, hero, email, info, password)
-VALUES (` +
-        db.escape(userData.name) + ", " +
-        db.escape(userData.surname) + ", " +
-        db.escape(userData.hero) + ", " +
-        db.escape(userData.email) + ", " +
-        db.escape(userData.info) + ", " +
-        db.escape(userData.password) + ")";
-
-    console.log(sql);
-
-    db.query(sql, function (err, result, fields) {
-        if (err) {
-            reject(err)
-        }
-        // console.log(result.affectedRows + " rows have been affected")
-        resolve(userData)
-    })
-})
-
 module.exports = {
     getUserById,
     updateUser,
-    addUser
+    registerUser
 }
