@@ -10,13 +10,13 @@ async function checkPassword(password, hash) {
     return pw;
 }
 
-async function authenticateAdmin({username, password}, adminUsers, res){
+async function authenticateAdmin({username, password}, admins, res){
     // Find the admin by username
-    const admin = adminUsers.find(a => {
+    const admin = admins.find(a => {
         return a.username === username
     })
     console.log(" admin checked");
-    console.log(admin);
+    //console.log(admin);
 
     // If admin exists and password matches
     if (admin && await checkPassword(password, admin.password)){
@@ -68,7 +68,7 @@ async function authenticateUser({username, password}, users, res){
             maxAge: 7 * 24 * 60 * 60 * 1000,
             path: '/'
         });
-        res.redirect('user/');
+        res.redirect('user/userHome');
     }
     else{
         // On failure, redirect to login with error query

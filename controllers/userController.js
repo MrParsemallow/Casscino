@@ -1,26 +1,6 @@
 const userModel = require("../models/userModel");
 
 //erklärbär
-
-function getUserById(req, res, next) {
-    //get me the user from the request, via the parameter id
-    userModel.getUserById(req.params.id) //retrieve the user’s details from the database
-        .then(user => res.render('userProfile', {user})) //If successful, it renders the user view, passing the retrieved user object.
-        .catch(err => next(err)) // Else, 500 Internal Server Error
-}
-
-function editUser(req, res, next) {
-    userModel.getUserById(req.params.id)
-        .then(user => res.render('editUser', {user}))
-        .catch(err => next(err))
-}
-
-function updateUser(req, res, next) {
-    userModel.updateUser(req.body)
-        .then(user => res.render('userProfile', {user}))
-        .catch(err => next(err))
-}
-
 async function registerUser(req, res, next) {
     const { name, surname, username, email, password } = req.body;
     try {
@@ -32,9 +12,71 @@ async function registerUser(req, res, next) {
     }
 }
 
+/**
+ * Controller: Get a user Homepage (including JWT)
+ */
+async function getUserHome(req, res, next) {
+    try {
+        const user = await userModel.getUserHome(req.user.id);
+        console.log(user.username)
+        res.render('user/userHome', { user });
+    } catch (err) {
+        res.status(500);
+        next(err);
+    }
+}
+
+/**
+ * Controller: Get a user's profile (based on JWT)
+ */
+async function getUser(req, res, next) {
+    try {
+        const user = await userModel.getUser(req.user.id);
+        if (!req.user || !req.user.id) {
+            return res.redirect('/login');
+        }
+        res.render('user/userProfile', { user });
+
+    } catch (err) {
+        res.status(500);
+        next(err);
+    }
+}
+
+/**
+ * Controller: Show profile edit form (uses JWT ID)
+ */
+async function editUserForm(req, res, next) {
+    try {
+        const user = await userModel.getUser(req.user.id);
+        if (!user) return res.status(404).send("User not found");
+        res.render('user/editUser', {user});
+    } catch (err) {
+        res.status(500);
+        next(err);
+    }
+}
+
+/**
+ * Controller: Save edited user profile (uses JWT ID)
+ */
+async function editUser(req, res, next) {
+    const {username, firstname, lastname, email} = req.body;
+    try {
+        await userModel.editUser(req.user.id, username, firstname, lastname, email);
+        res.redirect('/user/userHome');
+    } catch (err) {
+        res.status(500);
+        next(err);
+    }
+}
+
+
+
 module.exports = {
-    getUserById,
-    editUser,
-    updateUser,
-    registerUser
+    registerUser,
+    getUserHome,
+    getUser,
+    editUserForm,
+    editUser
 }

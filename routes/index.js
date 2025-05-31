@@ -20,7 +20,6 @@ router.route('/login')
     .post(async (req, res, next) => {
         try {
             const adminUsers = await adminModels.getAdmins();
-            console.log(adminUsers)
 
             // Try authenticating as admin
             return await authenticationService.authenticateAdmin(req.body, adminUsers, res);
@@ -44,6 +43,12 @@ router.route('/login')
 router.get('/chat', (req, res) => {
     res.render('shared/chat')
 })
+
+router.get('/logout', (req, res) => {
+    res.clearCookie('jwt', { path: '/' });
+    res.redirect('/');
+});
+
 
 
 module.exports = router;
