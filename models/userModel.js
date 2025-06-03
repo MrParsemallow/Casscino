@@ -7,6 +7,11 @@ async function getUser(id) {
     return rows[0] || null; // Return user or null if not found
 }
 
+
+async function getAllUsers() {
+    const [users] = await db.execute("SELECT * FROM codeReview_users");
+    return users;
+}
 /**
 * Register a new User
 */
@@ -16,7 +21,7 @@ async function registerUser(name, surname, username, email, password) {
 
     // Insert new user into the database
     const [results] = await db.execute(
-        "INSERT INTO codeReview_admin (name, surname, username, email, password) VALUES (?, ?, ?, ?, ?)",
+        "INSERT INTO codeReview_users (name, surname, username, email, password) VALUES (?, ?, ?, ?, ?)",
         [name, surname, username, email, hash]
     );
 
@@ -48,10 +53,30 @@ async function editUser(id, username, name, surname, email) {
     return results; // Return DB update result
 }
 
+/**
+ * Delete a user from the database.
+ * @param {number} id - The user's ID
+ * @returns {Promise<Object>} - Result of the deletion
+ */
+async function deleteUser(id) {
+    const [results] = await db.execute("DELETE FROM codeReview_users WHERE id=?", [id]);
+    console.log(results)
+    return results;
+}
+
+async function getUserChat(id) {
+    const [rows] = await db.execute("SELECT * FROM codeReview_users WHERE id = ?", [id]);
+    return rows[0] || null; // Return user or null if not found
+}
+
+
 
 module.exports = {
     getUser,
+    getAllUsers,
     getUserHome,
     editUser,
-    registerUser
+    registerUser,
+    deleteUser,
+    getUserChat
 }

@@ -26,6 +26,13 @@ async function getUserHome(req, res, next) {
     }
 }
 
+function getAllUsers(req, res, next) {
+    userModel.getAllUsers()
+        .then(users => res.render('user/allUsers', {users}))
+        //go to next function
+        .catch(err => next(err))
+}
+
 /**
  * Controller: Get a user's profile (based on JWT)
  */
@@ -64,19 +71,43 @@ async function editUser(req, res, next) {
     const {username, firstname, lastname, email} = req.body;
     try {
         await userModel.editUser(req.user.id, username, firstname, lastname, email);
-        res.redirect('/user/userHome');
+        res.redirect('/user/');
     } catch (err) {
         res.status(500);
         next(err);
     }
 }
 
+/**
+ * Controller: Delete a user by ID (admin only).
+ */
+async function deleteUser(req, res, next) {
+    try {
+        await userModel.deleteUser(req.params.id);
+        res.redirect('/logout');
+    } catch (err) {
+        res.status(500);
+        next(err);
+    }
+}
 
+async function getUserChat(req, res, next) {
+    try {
+        const user = await userModel.getUserChat(req.user.id);
+        res.render('user/chat', { user });
+    } catch (err) {
+        res.status(500);
+        next(err);
+    }
+}
 
 module.exports = {
     registerUser,
     getUserHome,
     getUser,
+    getAllUsers,
     editUserForm,
-    editUser
+    editUser,
+    deleteUser,
+    getUserChat
 }
