@@ -66,8 +66,8 @@ async function registerUser(username, email, password, date_of_birth, country, f
  * @returns {Object} - SQL delete result
  */
 async function deleteUser(id) {
-    const [results] = await db.execute("DELETE FROM casino_users WHERE id = ?", [id]);
-    return results;
+    await db.execute("DELETE FROM casino_users WHERE id = ?", [id]);
+
 }
 
 /**
@@ -77,8 +77,8 @@ async function deleteUser(id) {
  * @returns {Object} - SQL update result
  */
 async function saveProfilePicture(id, imageUrl) {
-    const [results] = await db.execute("UPDATE casino_users SET profile_picture=? WHERE id=?",[imageUrl, id]);
-    return results;
+        await db.execute("UPDATE casino_users SET profile_picture=? WHERE id=?",[imageUrl, id]);
+
 }
 
 /**
@@ -107,15 +107,13 @@ async function getStore(){
 
 async function addProductUser( userId, productId, productName) {
 
-        // Insert new user into the database
-    await db.execute("INSERT INTO casino_productuser (userId, productId, productName) VALUES (?, ?, ?)",
-        [userId, productId, productName]
-    );
+        // Insert new user into the database and the product
+    await db.execute("INSERT INTO casino_productuser (userId, productId, productName) VALUES (?, ?, ?)",[userId, productId, productName]);
 
 }
 
 async function updatePicstate(productId, productState) {
-    console.log(productState);
+
     await db.execute("UPDATE casino_store SET sold = ? WHERE id = ?", [productState,productId]);
 }
 

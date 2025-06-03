@@ -6,7 +6,8 @@ const storage = new CloudinaryStorage({
     cloudinary: cloudinary,
     params: (req, file) => { // Use a function for params to access the request object
         // Generate a predictable public_id based on the user ID from the route params
-        const userId = req.params.id;
+        const userId = req.user.id;
+        console.log(userId);
         const publicId = `user_profile_${userId}`; // Consistent ID for this user's profile pic
 
         // Define the transformations
