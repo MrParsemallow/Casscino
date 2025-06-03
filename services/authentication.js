@@ -5,10 +5,7 @@ const ACCESS_TOKEN_SECRET = process.env.ACCESS_TOKEN_SECRET; // for regular user
 const ACCESS_TOKEN_SECRET_ADMIN = process.env.ACCESS_TOKEN_SECRET_ADMIN; // for admins
 
 
-async function checkPassword(password, hash) {
-    let pw = await bcrypt.compare(password, hash);
-    return pw;
-}
+
 
 async function authenticateAdmin({username, password}, admins, res){
     // Find the admin by username
@@ -16,10 +13,12 @@ async function authenticateAdmin({username, password}, admins, res){
         return a.username === username
     })
     console.log(" admin checked");
-    //console.log(admin);
+    console.log(admin)
 
     // If admin exists and password matches
     if (admin && await checkPassword(password, admin.password)){
+       //console.log(" pw checked");
+        console.log(admin.id, admin.username)
         // Generate admin access token
         const accessToken = jwt.sign(
             {id: admin.id, name: admin.username, role: "admin"},
@@ -68,32 +67,11 @@ async function authenticateUser({username, password}, users, res){
             maxAge: 7 * 24 * 60 * 60 * 1000,
             path: '/'
         });
-        res.redirect('user/userHome');
+        res.redirect('user/');
     }
     else{
         // On failure, redirect to login with error query
         res.redirect('/login?error=true'); // redirect to pop-up
-    }
-}
-
-
-function authenticateJWT(req, res, next) {
-    const token = req.cookies ['accessToken'];
-
-    if (token) {
-        jwt.verify(token, ACCESS_TOKEN_SECRET, (err, user) => {
-            if (err) {
-                res.sendStatus(403);
-                // res.status(403;
-                // next(err)
-            }
-            console.log(user);
-            req.user = user;
-            next();
-        })
-    } else {
-        res.sendStatus(401);
-    //.catch(err => next(err))
     }
 }
 
@@ -128,6 +106,12 @@ function authenticateJWTForAdmin(req, res, next) {
         res.status(401);
         next(err);
     }
+}
+
+async function checkPassword(password, hash) {
+    let pw = await bcrypt.compare(password, hash);
+    console.log('passwort gechekt')
+    return pw;
 }
 
 

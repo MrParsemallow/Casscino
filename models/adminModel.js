@@ -1,9 +1,9 @@
 const db = require('../services/database.js')
-const bcrypt = require('bcrypt')
+//const bcrypt = require('bcrypt')
 
 
 async function getAdmins() {
-    const [users] = await db.execute("SELECT * FROM codeReview_admin");
+    const [users] = await db.execute("SELECT * FROM casino_admin");
     return users;
 }
 

@@ -5,7 +5,7 @@ const authenticationService =require('../services/authentication');
 
 router.use(authenticationService.authenticateJWTForUser)
 
-router.get('/userHome', userController.getUserHome);
+router.get('/', userController.getUserHome);
 
 router.get('/userProfile', userController.getUser)
 

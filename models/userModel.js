@@ -16,7 +16,7 @@ async function registerUser(name, surname, username, email, password) {
 
     // Insert new user into the database
     const [results] = await db.execute(
-        "INSERT INTO codeReview_users (name, surname, username, email, password) VALUES (?, ?, ?, ?, ?)",
+        "INSERT INTO codeReview_admin (name, surname, username, email, password) VALUES (?, ?, ?, ?, ?)",
         [name, surname, username, email, hash]
     );
 
