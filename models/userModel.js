@@ -3,6 +3,7 @@ const bcrypt = require('bcrypt')
 
 //getUser by ID
 async function getUser(id) {
+    //difference between query and execute, execute is safer against SQL injections
     const [rows] = await db.execute("SELECT * FROM codeReview_users WHERE id = ?", [id]);
     return rows[0] || null; // Return user or null if not found
 }
@@ -17,7 +18,7 @@ async function getAllUsers() {
 */
 async function registerUser(name, surname, username, email, password) {
     // Hash the password securely
-    const hash = await bcrypt.hash(password, 10);
+    const hash = await bcrypt.hash(password, 10);//saltrounds
 
     // Insert new user into the database
     const [results] = await db.execute(
@@ -64,11 +65,6 @@ async function deleteUser(id) {
     return results;
 }
 
-async function getUserChat(id) {
-    const [rows] = await db.execute("SELECT * FROM codeReview_users WHERE id = ?", [id]);
-    return rows[0] || null; // Return user or null if not found
-}
-
 
 
 module.exports = {
@@ -78,5 +74,4 @@ module.exports = {
     editUser,
     registerUser,
     deleteUser,
-    getUserChat
 }

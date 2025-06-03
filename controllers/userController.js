@@ -39,6 +39,7 @@ function getAllUsers(req, res, next) {
 async function getUser(req, res, next) {
     try {
         const user = await userModel.getUser(req.user.id);
+        //in case we have no authentication
         if (!req.user || !req.user.id) {
             return res.redirect('/login');
         }
@@ -93,7 +94,7 @@ async function deleteUser(req, res, next) {
 
 async function getUserChat(req, res, next) {
     try {
-        const user = await userModel.getUserChat(req.user.id);
+        const user = await userModel.getUser(req.user.id);
         res.render('user/chat', { user });
     } catch (err) {
         res.status(500);

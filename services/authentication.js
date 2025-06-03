@@ -23,11 +23,10 @@ async function authenticateUser({username, password}, users, res){
 
         // Set token as HTTP-only cookie
         res.cookie('jwt', accessToken, {
-            httpOnly: true,
+            httpOnly: true, //only for security can not be looked at by JavaScript
             secure: false, // set to true if using HTTPS
-            sameSite: 'lax',
-            maxAge: 7 * 24 * 60 * 60 * 1000,
-            path: '/'
+            sameSite: 'lax', //Secured against CSRF, Cross site request forgery, a type of attack, no PUT requests from elsewhere
+            maxAge: 7 * 24 * 60 * 60 * 1000, //Ms
         });
         res.redirect('user/');
     }
@@ -48,6 +47,7 @@ function authenticateJWTForUser(req, res, next) {
     try {
         let decoded = jwt.verify(token, process.env.ACCESS_TOKEN_SECRET);
         req.user = decoded;
+        console.log(req.user);
         return next();
     } catch (err) {
         res.status(401);

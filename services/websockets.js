@@ -5,6 +5,7 @@ const wss = new WebSocket.Server({port: 8080})
 wss.on('connection', ws => {
     //we define that we are in no room yet
     ws.room = "";
+
     ws.on('message', message => {
 // websocketSendToAll(message);
         console.log(`Received message => ${message}`)

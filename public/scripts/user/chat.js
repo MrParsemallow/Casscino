@@ -22,7 +22,6 @@ function sendMyMessage() {
         message: text,
         name: currentUser.name,
         senderId: currentUser.id
-
     }
     ws.send(JSON.stringify(message))
     document.getElementById("textInput").value = '';
