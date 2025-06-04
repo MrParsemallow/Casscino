@@ -16,12 +16,12 @@ async function authenticateUser({username, password}, users, res){
         // Generate user access token
         const accessToken = jwt.sign(
             {id: user.id, name: user.username, role: "user"},
-            ACCESS_TOKEN_SECRET,
+            ACCESS_TOKEN_SECRET,//secret Salt
             {expiresIn: '7d'}
         )
         console.log(" user pw checked");
 
-        // Set token as HTTP-only cookie
+        // Set token as HTTP-only cookie and send its as a cookie to the frontend
         res.cookie('jwt', accessToken, {
             httpOnly: true, //only for security can not be looked at by JavaScript
             secure: false, // set to true if using HTTPS

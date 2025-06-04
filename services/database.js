@@ -1,4 +1,4 @@
-// Load environment variables
+// Load environment variables, allows us to read .env file
 require('dotenv').config();
 
 // Use mysql2 *promise* API
