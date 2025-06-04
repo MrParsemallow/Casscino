@@ -16,7 +16,7 @@ router.route('/register')
 
 router.route('/login')
     .get((req, res, next) => {
-        //if ther is an error we load error in the URL and we can load a frontend message containing 'username or password wrong)
+        //if the is an error we load error in the URL and we can load a frontend message containing 'username or password wrong)
         res.render('shared/login', { error: req.query.error === 'true' });
     })
     .post(async (req, res, next) => {

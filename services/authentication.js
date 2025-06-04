@@ -9,7 +9,7 @@ async function authenticateUser({username, password}, users, res){
     const user = users.find(u => {
         return u.username === username
     });
-    console.log(" user checked");
+    console.log(user);
 
     // If user exists and password matches
     if(user && await checkPassword(password, user.password)){

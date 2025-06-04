@@ -5,7 +5,7 @@ require('dotenv').config();
 const mysql = require('mysql2/promise');
 
 // Create a connection pool
-//allows us to have more people on the site, and allows us to use the same DB connection more times instead of always loading it new, better perfomrance
+//allows us to have more people on the site, and allows them to use the same DB connection more times instead of always loading it new, better performance
 const pool = mysql.createPool({
     host: 'atp.fhstp.ac.at',
     port: 8007,

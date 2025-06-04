@@ -5,7 +5,7 @@ async function registerUser(req, res, next) {
     const { name, surname, username, email, password } = req.body;
     try {
         await userModel.registerUser(name, surname, username, email, password );
-        res.redirect('/');
+        res.redirect(`/`);
     } catch (err) {
         res.status(500);
         next(err);
@@ -17,8 +17,7 @@ async function registerUser(req, res, next) {
  */
 async function getUserHome(req, res, next) {
     try {
-        const user = await userModel.getUserHome(req.user.id);
-        console.log(user.username)
+        const user = await userModel.getUser(req.user.id);
         res.render('user/userHome', { user });
     } catch (err) {
         res.status(500);

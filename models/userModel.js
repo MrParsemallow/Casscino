@@ -3,16 +3,19 @@ const bcrypt = require('bcrypt')
 
 //getUser by ID
 async function getUser(id) {
-    //difference between query and execute, execute is safer against SQL injections
+    //WHERE filters the results to only include rows where the id column matches a specific value;
+    // the ? is a placeholder. the [i] array is the actual value that will replace the placeholder.
     const [rows] = await db.execute("SELECT * FROM codeReview_users WHERE id = ?", [id]);
     return rows[0] || null; // Return user or null if not found
 }
 
-
 async function getAllUsers() {
+    //we put users into an array, because otherwise we also get the reference rows, an empty table structure, we have to do this because of db.execute
+    //db.execute prevents SQL injections, is safer than query,also less resources are used
     const [users] = await db.execute("SELECT * FROM codeReview_users");
     return users;
 }
+
 /**
 * Register a new User
 */
@@ -21,24 +24,15 @@ async function registerUser(name, surname, username, email, password) {
     const hash = await bcrypt.hash(password, 10);//saltrounds
 
     // Insert new user into the database
-    const [results] = await db.execute(
+    // const [results] =
+    await db.execute(
         "INSERT INTO codeReview_users (name, surname, username, email, password) VALUES (?, ?, ?, ?, ?)",
         [name, surname, username, email, hash]
     );
 
-    return results.insertId; // Return new user's ID
+    // console.log(results.insertId)
+    // return results.insertId; // Return new user's ID
 }
-
-/**
- * Access user Homepage
- */
-async function getUserHome(id) {
-    //WHERE filters the results to only include rows where the id column matches a specific value;
-    // the ? is a placeholder. the [i] array is the actual value that will replace the placeholder.
-    const [rows] = await db.execute("SELECT * FROM codeReview_users WHERE id = ?", [id]);
-    return rows[0] || null; // Return user or null if not found
-}
-
 
 /**
  * Edit user details by ID.
@@ -70,7 +64,6 @@ async function deleteUser(id) {
 module.exports = {
     getUser,
     getAllUsers,
-    getUserHome,
     editUser,
     registerUser,
     deleteUser,
