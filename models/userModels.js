@@ -88,6 +88,7 @@ async function saveProfilePicture(id, imageUrl) {
  */
 async function getUserBalance(userId) {
     const [rows] = await db.execute('SELECT balance FROM casino_users WHERE id = ?', [userId]);
+    //if there is something in the array on point 0 then it returns the balance of that object
     return rows[0] ? rows[0].balance : null;
 }
 

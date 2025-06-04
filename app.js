@@ -5,6 +5,7 @@ const cors = require('cors');
 require('dotenv').config();
 const ws = require('./services/websocket')
 
+//allow Cross-Origin-requests=> allows request from other domains
 app.use(cors());
 
 
@@ -14,18 +15,21 @@ const path = require('path');
 const ejs = require('ejs');
 
 
-
+//absolute path => __dirname
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'ejs');
 
 const cookieParser = require('cookie-parser');
+// to save the cookie and work with cookies
 app.use(cookieParser());
 
 
 const bodyParser = require('body-parser');
+// refactoring JSON-file from body
 app.use(bodyParser.json());
+// refactoring Files from HTML-forms, extended=> so more complex Objects can be proceeded
 app.use(bodyParser.urlencoded({ extended: true }));
-
+//gives file directly to browser
 app.use(express.static('public'));
 
 

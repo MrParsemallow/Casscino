@@ -6,6 +6,7 @@ const db = require('../services/database');
 
 // Why db.execute => cause performance, safety and faster than .query
 // async/ await cause readability, error handling, debugging
+// the Brackets are use to only get the [0] when we get a second variable it would be the field [1]
 
 /**
  * Get all admins from the database.

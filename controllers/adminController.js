@@ -34,6 +34,7 @@ async function editUser(req, res, next) {
  */
 async function addUser(req, res, next) {
     //thats what we send in the form to the server
+
     const { username, status, balance } = req.body;
 
     try {

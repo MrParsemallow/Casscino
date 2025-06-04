@@ -99,28 +99,7 @@ async function deleteUser(req, res, next) {
 }
 
 
-/**
- * Controller: Upload a profile picture (based on JWT)
- */
-async function uploadImage(req, res, next) {
-    try {
-        // comming from multer-upload
-        if (!req.file) {
-            return res.status(400).redirect('/user/profile?error=No file selected');
-        }
-        // the path for the image is stored in the req.file object
-        const imageUrl = req.file.path;
-        if (!imageUrl) {
-            return res.status(500).send('Upload succeeded but failed to get image URL.');
-        }
-        // getting from token the req.user / from the middleware
-        await userModel.saveProfilePicture(req.user.id, imageUrl);
-        res.redirect('/user/profile');
-    } catch (err) {
-        res.status(500);
-        next(err);
-    }
-}
+
 
 
 /**
@@ -211,6 +190,29 @@ async function updateStore(req, res, next) {
         next(err);
     }
 
+}
+
+/**
+ * Controller: Upload a profile picture (based on JWT)
+ */
+async function uploadImage(req, res, next) {
+    try {
+        // comming from multer-upload
+        if (!req.file) {
+            return res.status(400).redirect('/user/profile?error=No file selected');
+        }
+        // the path for the image is stored in the req.file object
+        const imageUrl = req.file.path;
+        if (!imageUrl) {
+            return res.status(500).send('Upload succeeded but failed to get image URL.');
+        }
+        // getting from token the req.user / from the middleware
+        await userModel.saveProfilePicture(req.user.id, imageUrl);
+        res.redirect('/user/profile');
+    } catch (err) {
+        res.status(500);
+        next(err);
+    }
 }
 
 

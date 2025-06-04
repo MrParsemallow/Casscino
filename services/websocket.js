@@ -29,13 +29,13 @@ wss.on('connection', ws => {
 /**
  * Broadcast messages only to clients in the same room
  */
-function websocketSendToAll(text) {
+function websocketSendToAll(msg) {
     wss.clients.forEach(function each(client) {
         // Ensure client is connected
         if (client.readyState === WebSocket.OPEN) {
             // Only send to clients in the same room
-            if (client.room === JSON.parse(text).room) {
-                client.send(text);
+            if (client.room === JSON.parse(msg).room) {
+                client.send(msg);
             }
         }
     });
