@@ -52,8 +52,7 @@ async function registerUser(username, email, password, date_of_birth, country, f
     const hash = await bcrypt.hash(password, 10);
 
     // Insert new user into the database
-    const [results] = await db.execute(
-        "INSERT INTO casino_users (username, email, password, date_of_birth, country, firstname, lastname, balance) VALUES (?, ?, ?, ?, ?, ?, ?,100)",
+    const [results] = await db.execute("INSERT INTO casino_users (username, email, password, date_of_birth, country, firstname, lastname, balance) VALUES (?, ?, ?, ?, ?, ?, ?,100)",
         [username, email, hash, date_of_birth, country, firstname, lastname]
     );
 
