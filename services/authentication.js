@@ -14,7 +14,6 @@ async function authenticateAdmin({username, password}, admins, res){
     const admin = admins.find(a => {
         return a.username === username
     })
-    console.log(" admin checked");
 
     // If admin exists and password matches
     if (admin && await checkPassword(password, admin.password)){
@@ -24,7 +23,6 @@ async function authenticateAdmin({username, password}, admins, res){
             ACCESS_TOKEN_SECRET_ADMIN,//Secret
             {expiresIn: '7d'}
         )
-        console.log(" pw checked");
 
         // Set token as HTTP-only cookie
         res.cookie('jwt', accessToken, {
@@ -50,7 +48,6 @@ async function authenticateUser({username, password}, users, res){
     const user = users.find(u => {
         return u.username === username
     });
-    console.log(" user checked");
 
     // If user exists and password matches
     if(user && await checkPassword(password, user.password)){
@@ -60,7 +57,6 @@ async function authenticateUser({username, password}, users, res){
             ACCESS_TOKEN_SECRET,
             {expiresIn: '7d'}
         )
-        console.log(" user pw checked");
 
         // Set token as HTTP-only cookie
         res.cookie('jwt', accessToken, {
@@ -86,6 +82,7 @@ function authenticateJWTForUser(req, res, next) {
     //Checking cookie if exists
     let token = req.cookies.jwt;
     if (!token) {
+        res.redirect('/login');
         return res.status(401).json({ message: 'No token provided' });
     }
     try {
@@ -103,6 +100,7 @@ function authenticateJWTForAdmin(req, res, next) {
     //Checking cookie if exists
     let token = req.cookies.jwt;
     if (!token) {
+        res.redirect('/login');
         return res.status(401).json({ message: 'No token provided' });
     }
     try {

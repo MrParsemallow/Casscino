@@ -112,7 +112,6 @@ async function getBalance(req, res, next) {
         if (balance === null) return res.status(404).json({ error: 'User not found' });
         res.json({ balance });
     } catch (err) {
-        console.error("Error fetching balance:", err);
         res.status(500).json({ error: 'Failed to fetch balance' });
         next(err);
     }
@@ -134,7 +133,6 @@ async function updateBalance(req, res, next) {
         await userModel.updateUserBalance(req.user.id, newBalance);
         res.json({ message: 'Balance updated' });
     } catch (err) {
-        console.error("Error updating balance:", err);
         res.status(500).json({ error: 'Failed to update balance' });
         next(err);
     }
@@ -175,13 +173,10 @@ async function updateStore(req, res, next) {
     try{
         //update UserBalance
         await userModel.updateUserBalance(userId, newBalance);
-        console.log({message: 'Balance updated'});
         //add it to a new database called product_user
         await userModel.addProductUser(userId, productId, productName);
-        console.log({message: 'Product updated'});
         //uipdate the vaiability of the product in the database
         await userModel.updatePicstate(productId,productState);
-        console.log({message: 'ProductState updated'});
 
 
         res.json({message: 'all updated'});
