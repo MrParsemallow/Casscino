@@ -2,7 +2,7 @@
 const WebSocket = require('ws')
 
 // Establish websocket server, tell on which port this server will run
-const wss = new WebSocket.Server({ port: 10639 })//8080
+const wss = new WebSocket.Server({ port: 8080 })//8080 //10639
 
 // Handle new client connections
 wss.on('connection', ws => {
@@ -29,13 +29,13 @@ wss.on('connection', ws => {
 /**
  * Broadcast messages only to clients in the same room
  */
-function websocketSendToAll(text) {
+function websocketSendToAll(msg) {
     wss.clients.forEach(function each(client) {
         // Ensure client is connected
         if (client.readyState === WebSocket.OPEN) {
             // Only send to clients in the same room
-            if (client.room === JSON.parse(text).room) {
-                client.send(text);
+            if (client.room === JSON.parse(msg).room) {
+                client.send(msg);
             }
         }
     });

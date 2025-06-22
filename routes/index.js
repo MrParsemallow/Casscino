@@ -19,10 +19,12 @@ router.get('/forbidden', (req, res) => {
 
 router.route('/login')
     .get((req, res, next) => {
+        // If error query param is present(URL), show error message
         res.render('shared/login', { error: req.query.error === 'true' });
     })
     .post(async (req, res, next) => {
         try {
+            // Get all admins from database
             const adminUsers = await adminModels.getAdmins();
 
             // Try authenticating as admin
@@ -62,6 +64,7 @@ router.post('/register', userController.registerUser);
 //})
 
 router.get('/logout', (req, res) => {
+    //clear cookie and redirect to login page
     res.clearCookie('jwt', { path: '/' });
     res.redirect('/login');
 });

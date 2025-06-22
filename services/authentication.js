@@ -20,18 +20,18 @@ async function authenticateAdmin({username, password}, admins, res){
     if (admin && await checkPassword(password, admin.password)){
         // Generate admin access token
         const accessToken = jwt.sign(
-            {id: admin.id, name: admin.username, role: "admin"},
-            ACCESS_TOKEN_SECRET_ADMIN,
+            {id: admin.id, name: admin.username, role: "admin"},//Payload
+            ACCESS_TOKEN_SECRET_ADMIN,//Secret
             {expiresIn: '7d'}
         )
         console.log(" pw checked");
 
         // Set token as HTTP-only cookie
         res.cookie('jwt', accessToken, {
-            httpOnly: true,
-            secure: false, // set to true if using HTTPS
-            sameSite: 'lax',
-            maxAge: 7 * 24 * 60 * 60 * 1000
+            httpOnly: true, // only for security / cannot be lookup by JS
+            secure: false, // set to true if using HTTPS or not sending in insecure http
+            sameSite: 'lax',  //against Cross-Site Request Forgery (CSRF) attacks
+            maxAge: 7 * 24 * 60 * 60 * 1000 //Expiration date in Milliseconds
         });
         res.redirect('/admin/overview');
     }
@@ -83,11 +83,13 @@ async function authenticateUser({username, password}, users, res){
  * Middleware to authenticate JWT tokens
  */
 function authenticateJWTForUser(req, res, next) {
+    //Checking cookie if exists
     let token = req.cookies.jwt;
     if (!token) {
         return res.status(401).json({ message: 'No token provided' });
     }
     try {
+        //decode token and check if it is valid
         let decoded = jwt.verify(token, process.env.ACCESS_TOKEN_SECRET);
         req.user = decoded;
         return next();
@@ -98,11 +100,13 @@ function authenticateJWTForUser(req, res, next) {
 }
 
 function authenticateJWTForAdmin(req, res, next) {
+    //Checking cookie if exists
     let token = req.cookies.jwt;
     if (!token) {
         return res.status(401).json({ message: 'No token provided' });
     }
     try {
+        //decode token and check if it is valid
         let decoded = jwt.verify(token, process.env.ACCESS_TOKEN_SECRET_ADMIN);
         req.user = decoded;
         return next();
@@ -119,6 +123,8 @@ function authenticateJWTForAdmin(req, res, next) {
  */
 async function checkPassword(password, hash){
     console.log(" password");
+    // compare the password with the hash
+    // with salt new hash and then compare the new hash with the old hash
     let pw = await bcrypt.compare(password, hash)
     return pw;
 }

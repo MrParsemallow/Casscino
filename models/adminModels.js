@@ -4,14 +4,18 @@ const bcrypt = require("bcrypt");
 // Import the promise-based MySQL pool (no .config)
 const db = require('../services/database');
 
+// Why db.execute => cause performance, safety and faster than .query
+// async/ await cause readability, error handling, debugging
+// the Brackets are use to only get the [0] when we get a second variable it would be the field [1]
 
 /**
  * Get all admins from the database.
  * @returns {Promise<Array>} - List of admin user records
  */
 async function getAdmins() {
-    const [users] = await db.execute("SELECT * FROM casino_admin");
-    return users;
+    //getting all admin from that table
+    const [admins] = await db.execute("SELECT * FROM casino_admin");
+    return admins;
 }
 
 
@@ -32,6 +36,7 @@ async function getUsers() {
  */
 async function editUser(id) {
     const [user] = await db.execute("SELECT * FROM casino_users WHERE id=?", [id]);
+    // Return the first row if exists, otherwise null, safety
     return user[0] || null;
 }
 
@@ -41,14 +46,11 @@ async function editUser(id) {
  * @param {string} username - The username
  * @param {string} status - The user's status (e.g., 'active')
  * @param {number} balance - Starting balance
- * @returns {Promise<number>} - Inserted user ID
+
  */
 async function addUser(username, status, balance) {
-    const [results] = await db.execute(
-        "INSERT INTO casino_users (username, status, balance) VALUES (?, ?, ?)",
-        [username, status, balance]
-    );
-    return results.insertId;
+    await db.execute("INSERT INTO casino_users (username, status, balance) VALUES (?, ?, ?)",[username, status, balance]);
+
 }
 
 
@@ -58,8 +60,8 @@ async function addUser(username, status, balance) {
  * @returns {Promise<Object>} - Result of the deletion
  */
 async function deleteUser(id) {
-    const [results] = await db.execute("DELETE FROM casino_users WHERE id=?", [id]);
-    return results;
+    await db.execute("DELETE FROM casino_users WHERE id=?", [id]);
+
 }
 
 
@@ -68,7 +70,7 @@ async function deleteUser(id) {
  * Password is hashed if not already hashed.
  * @param {string} username
  * @param {string} email
- * @param {string} password - Raw or already hashed password
+ * @param {string} password - Already hashed password
  * @param {string} date_of_birth
  * @param {string} firstname
  * @param {string} lastname
@@ -104,6 +106,7 @@ async function updateUser(username, email, password, date_of_birth, firstname, l
  * @returns {boolean}
  */
 function isHashed(password) {
+    // Check if the password starts with '$2' and is 60 characters long and return true if so, otherwise false
     return typeof password === 'string' && password.startsWith('$2') && password.length === 60;
 }
 

@@ -10,6 +10,7 @@ async function updateBalance(userId, newBalance) {
     // SQL query to update the balance field for a specific user
     const sql = `UPDATE casino_users SET balance = ? WHERE id = ?`;
     // Execute the query, passing in newBalance and userId as parameters
+    //Just another version of the same query
     await db.execute(sql, [newBalance, userId]);
 }
 
@@ -21,10 +22,7 @@ async function updateBalance(userId, newBalance) {
  */
 async function getGamer(id) {
     // Execute SELECT to retrieve all columns from casino_users for the given id
-    const [rows] = await db.execute(
-        "SELECT * FROM casino_users WHERE id = ?",
-        [id]
-    );
+    const [rows] = await db.execute("SELECT * FROM casino_users WHERE id = ?",[id]);
     // Return the first row if exists, otherwise null
     return rows[0] || null;
 }
@@ -41,10 +39,7 @@ async function getGamer(id) {
  */
 async function saveGameResult({ roomId, playerId, playerCards, dealerCards, result }) {
     // SQL INSERT to record the game outcome and the cards in JSON form
-    const sql = `
-        INSERT INTO game_results (room_id, player_id, player_cards, dealer_cards, result)
-        VALUES (?, ?, ?, ?, ?)
-    `;
+    const sql = `INSERT INTO game_results (room_id, player_id, player_cards, dealer_cards, result)VALUES (?, ?, ?, ?, ?)`;
     try {
         // Convert card arrays to JSON strings and execute the insert
         await db.execute(sql, [

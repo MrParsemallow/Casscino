@@ -15,7 +15,7 @@ router.get('/profile', userController.getUser);
 router.get('/edit-profile', userController.editUserForm);
 router.post('/edit-profile', userController.editUser);
 
-//  Upload profile picture
+//  Upload profile picture / upload.single expect a single file "image"=> name
 router.post('/upload', upload.single("image"), userController.uploadImage);
 
 //  Delete own account

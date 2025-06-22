@@ -20,6 +20,7 @@ async function getUsers(req, res, next) {
 async function editUser(req, res, next) {
     try {
         const user = await adminModel.editUser(req.params.id); // Get user by ID
+        // if user is not found, send 404
         if (!user) return res.status(404).send("User not found");
         res.render('admin/editUser', { user });
     } catch (err) {
@@ -32,6 +33,8 @@ async function editUser(req, res, next) {
  * Controller: Add a new user from admin panel.
  */
 async function addUser(req, res, next) {
+    //thats what we send in the form to the server
+
     const { username, status, balance } = req.body;
 
     try {
@@ -48,6 +51,7 @@ async function addUser(req, res, next) {
  */
 async function deleteUser(req, res, next) {
     try {
+        //req.params.id takes id from url :id
         await adminModel.deleteUser(req.params.id);
         res.redirect('/admin/overview');
     } catch (err) {
@@ -60,33 +64,12 @@ async function deleteUser(req, res, next) {
  * Controller: Update user info from admin form submission.
  */
 async function updateUser(req, res, next) {
-    const {
-        username,
-        email,
-        password,
-        date_of_birth,
-        firstname,
-        lastname,
-        country,
-        vip_level,
-        balance
-    } = req.body;
-
+    const {username,email,password,date_of_birth,firstname,lastname,country,vip_level,balance} = req.body;
+    //takes id from url :id
     const { id } = req.params;
 
     try {
-        await adminModel.updateUser(
-            username,
-            email,
-            password,
-            date_of_birth,
-            firstname,
-            lastname,
-            country,
-            vip_level,
-            balance,
-            id
-        );
+        await adminModel.updateUser(username,email,password,date_of_birth,firstname,lastname,country,vip_level,balance,id);
 
         res.redirect(`/admin/edit-user/${id}`);
     } catch (err) {

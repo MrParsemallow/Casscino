@@ -21,11 +21,12 @@ async function updateBalance(req, res, next) {
 
 // Render the appropriate game view for the logged-in user
 async function getGamer(req, res, next) {
-    // Determine which game from the URL param
+    // Determine which game from the URL param :name
     const gameName = req.params.name;
 
     try {
         // If user isn’t authenticated, redirect to login
+        //getting from token the req.user / from the middleware
         if (!req.user || !req.user.id) {
             return res.redirect('/login');
         }
@@ -64,13 +65,7 @@ function saveResult(req, res, next) {
     const { roomId, playerId, playerCards, dealerCards, result } = req.body;
 
     // Persist the result via the model, returns a promise
-    gamesModels.saveGameResult({
-        roomId,
-        playerId,
-        playerCards,
-        dealerCards,
-        result
-    })
+    gamesModels.saveGameResult({roomId,playerId,playerCards,dealerCards,result})
         .then(() => {
             // On success, send back a simple JSON confirmation
             res.status(200).json({ message: 'Game result saved' });
