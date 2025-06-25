@@ -216,6 +216,23 @@ a {
     transform: scale(105%);
 }
 
+.SdCard {
+    flex: 0 0 auto;
+    scroll-snap-align: center;  /* Ensures each card is centered when scrolled */
+    width: 275px;  /* Set a fixed width for the cards */
+    margin-right: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.3s ease;
+}
+
+.SdCard:hover {
+    transform: translateY(-10px); /* Hover effect */
+    transform: scale(105%);
+}
+
+
 .PPS01 {
     width: 100%;
     height: auto;
