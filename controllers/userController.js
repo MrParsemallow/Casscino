@@ -11,11 +11,18 @@ async function getUser(req, res, next) {
         const user = await userModel.getUser(req.user.id);
         //getting the last 3 entries of the user's history
         const history = await userModel.getHistory(req.user.id);
+        // get all productsIds the user has bought from the store;
+        const productIdObjects = await userModel.getProductIdByUser(req.user.id);
+        const productPromises = productIdObjects.map(obj =>
+             userModel.getProducts(obj.productId)
+        );
+        // wait for all products to be fetched
+        const products = await Promise.all(productPromises);
         //we check if the user is logged in, if not we redirect him to the login page
         if (!req.user || !req.user.id) {
             return res.redirect('/login');
         }
-        res.render('user/profile', { user, history });
+        res.render('user/profile', { user, history, products });
 
     } catch (err) {
         res.status(500);

@@ -106,10 +106,20 @@ async function getStore(){
 }
 
 async function addProductUser( userId, productId, productName) {
-
-        // Insert new user into the database and the product
+    // Insert new user into the database and the product
     await db.execute("INSERT INTO casino_productuser (userId, productId, productName) VALUES (?, ?, ?)",[userId, productId, productName]);
 
+}
+
+async function getProductIdByUser(userId) {
+    // Get all products the user has bought from the store
+    const [productsIDs] = await db.execute("SELECT productId FROM casino_productuser WHERE userId = ?", [userId]);
+    return productsIDs;
+}
+
+async function getProducts(productId) {
+    const [product] = await db.execute("SELECT * FROM casino_store WHERE id = ?", [productId]);
+    return product[0];
 }
 
 async function updatePicstate(productId, productState) {
@@ -132,4 +142,6 @@ module.exports = {
     addProductUser,
     updatePicstate,
     getHistory,
+    getProductIdByUser,
+    getProducts,
 };
